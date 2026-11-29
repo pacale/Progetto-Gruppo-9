@@ -5,27 +5,58 @@ import it.unisa.diem.oop.exception.ValidazioneException;
 
 /**
  * @brief Modella un'aula universitaria immutabile.
+ *
+ * Un'aula è identificata dal codice, confrontato senza distinzione tra
+ * maiuscole e minuscole. Essendo immutabile, la modifica di un'aula
+ * avviene sostituendo l'istanza (vedi GestioneAule::modifica) e propagando la
+ * nuova istanza alle prenotazioni tramite Prenotazione::conAula.
+ *
+ * @invariant codice != null && !codice.isEmpty() && codice è in forma normalizzata
+ * @invariant nome != null && !nome.trim().isEmpty()
+ * @invariant edificio != null && !edificio.trim().isEmpty()
+ * @invariant capienza > 0
+ * @invariant i campi non cambiano dopo la costruzione (classe immutabile)
+ *
+ * @see it.unisa.diem.oop.service.GestioneAule
+ * @see Prenotazione#conAula(Aula)
  */
 public class Aula implements Serializable  {
+    /// @brief Versione di serializzazione, necessaria per la persistenza su file.
     private static final long serialVersionUID = 1L;
-
+    
+    /// @brief Codice identificativo univoco, in forma normalizzata (chiave dell'aula).
     private final String codice;
+    /// @brief Nome descrittivo dell'aula (es. "Aula Magna").
     private final String nome;
+    /// @brief Edificio di appartenenza.
     private final String edificio;
+    /// @brief Piano dell'edificio (può essere negativo o zero).
     private final int piano;
+    /// @brief Numero massimo di posti, strettamente positivo.
     private final int capienza;
     
-    /**
+    /*!
      * @brief Costruisce una nuova aula validandone i campi.
-     * @param codice codice identificativo univoco (non vuoto, confrontato case-insensitive).
-     * @param nome nome dell'aula (non vuoto).
-     * @param edificio edificio di appartenenza (non vuoto).
-     * @param piano piano dell'edificio.
-     * @param capienza numero massimo di posti (strettamente positivo).
+     *
+     * @param[in] codice   codice identificativo univoco (non vuoto, confrontato case-insensitive).
+     * @param[in] nome     nome dell'aula (non vuoto).
+     * @param[in] edificio edificio di appartenenza (non vuoto).
+     * @param[in] piano    piano dell'edificio.
+     * @param[in] capienza numero massimo di posti (strettamente positivo).
+     *
+     * @pre  nessuna: i vincoli sui parametri sono verificati dal costruttore.
+     *
+     * @post getCodice() restituisce il codice normalizzato
+     * @post getNome(), getEdificio(), getPiano(), getCapienza() restituiscono i valori forniti
+     *
      * @throws ValidazioneException se uno o più campi non rispettano i vincoli.
+     *
+     * @see validaCampi(String, String, String, int)
+     * @see normalizzaCodice(String)
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
-        this.codice = codice;
+        validaCampi(codice, nome, edificio, capienza);
+        this.codice = normalizzaCodice(codice);
         this.nome = nome;
         this.edificio = edificio;
         this.piano = piano;
@@ -33,88 +64,115 @@ public class Aula implements Serializable  {
     }
     
     /** 
-     * @brief Restituisce il codice identificativo normalizzato dell'aula. 
-     * @return codice dell'aula. 
+     * @brief Restituisce il codice identificativo normalizzato dell'aula.
+     * 
+     * @return codice dell'aula, mai null. 
      */
     public String getCodice() {
         return codice; 
     }
 
     /** 
-     * @brief Restituisce il nome dell'aula. 
-     * @return nome dell'aula. 
+     * @brief Restituisce il nome dell'aula.
+     * 
+     * @return nome dell'aula, mai null.  
      */
     public String getNome() {
         return nome;
     }
 
     /**  
-     * @brief Restituisce l'edificio in cui si trova l'aula. 
-     * @return nome dell'edificio. 
+     * @brief Restituisce l'edificio in cui si trova l'aula.
+     * 
+     * @return nome dell'edificio, mai null.  
      */
     public String getEdificio() {
         return edificio;
     }
 
     /** 
-     * @brief Restituisce il piano dell'aula. 
-     * @return numero di piano. 
+     * @brief Restituisce il piano dell'aula.
+     * 
+     * @return numero di piano.  
      */
     public int getPiano() { 
         return piano;
     }
 
     /** 
-     * @brief Restituisce la capienza dell'aula. 
-     * @return numero di posti disponibili. 
+     * @brief Restituisce la capienza dell'aula.
+     * 
+     * @return numero di posti disponibili, sempre > 0. 
      */
     public int getCapienza() {
         return capienza;
     }
     
     /**
-     * @brief Confronta due aule in base al codice identificativo. 
-     * @param obj oggetto da confrontare. 
-     * @return true se uguali. 
+     * @brief Confronta due aule in base al solo codice identificativo.
+     * 
+     * @param[in] obj oggetto da confrontare.
+     * 
+     * @pre  nessuna.
+     * 
+     * @post il metodo non modifica né this né obj.
+     * 
+     * @return true se obj è un'Aula con lo stesso codice normalizzato, false altrimenti.
      */
     @Override
     public boolean equals(Object obj) { 
         throw new UnsupportedOperationException("TODO"); 
     }
 
-    /** 
-     * @brief Calcola l'hash code coerente con equals. 
-     * @return valore hash. 
+    /**
+     * @brief Calcola l'hash code coerente con equals (basato sul solo codice).
+     * 
+     * @post
+     * 
+     * @return valore hash.
      */
     @Override
     public int hashCode() { 
         throw new UnsupportedOperationException("TODO"); 
     }
 
-    /** 
-     * @brief Restituisce una rappresentazione testuale leggibile dell'aula. 
-     * @return stringa descrittiva. 
+     /**
+     * @brief Restituisce una rappresentazione testuale leggibile dell'aula.
+     * 
+     * @return stringa descrittiva, mai null.
      */
     @Override
     public String toString() { 
         throw new UnsupportedOperationException("TODO"); 
     }
     
-    /**
+     /**
      * @brief Verifica che codice, nome ed edificio non siano vuoti e che la capienza sia positiva.
-     * @param codice codice identificativo da validare.
-     * @param nome nome dell'aula da validare.
-     * @param edificio edificio da validare.
-     * @param capienza capienza da validare (> 0).
-     * @throws ValidazioneException se almeno un vincolo è violato.
+     * 
+     * @param[in] codice   codice identificativo da validare.
+     * @param[in] nome     nome dell'aula da validare.
+     * @param[in] edificio edificio da validare.
+     * @param[in] capienza capienza da validare.
+     * 
+     * @pre  nessuna.
+     * 
+     * @post se il metodo termina normalmente, tutti i parametri rispettano.
+     * 
+     * @throws ValidazioneException se almeno un vincolo è violato; il messaggio indica il primo campo errato.
      */
     private void validaCampi(String codice, String nome, String edificio, int capienza) {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+     /**
      * @brief Normalizza il codice aula (trim e formato uniforme) per il confronto case-insensitive.
-     * @param codice codice grezzo inserito.
+     * 
+     * @param[in] codice codice grezzo inserito dall'utente.
+     * 
+     * @pre  codice != null
+     * 
+     * @post il risultato non ha spazi iniziali/finali ed è in un formato uniforme di maiuscole/minuscole
+     * 
      * @return codice normalizzato.
      */
     private String normalizzaCodice(String codice) {
