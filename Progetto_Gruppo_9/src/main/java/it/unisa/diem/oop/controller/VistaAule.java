@@ -11,7 +11,7 @@ import it.unisa.diem.oop.model.Aula;
  * @author francesco cioffi
  */
 
-/**
+/*!
  * @brief Operazioni della vista Aule invocate da AulaController.
  *
  * @see it.unisa.diem.oop.controller.AulaController
@@ -20,7 +20,7 @@ import it.unisa.diem.oop.model.Aula;
 
 public interface VistaAule {
     
-    /**
+    /*!
      * @brief Sostituisce il contenuto della tabella con l'elenco fornito.
      * 
      * @param[in] aule aule da visualizzare.
@@ -31,14 +31,14 @@ public interface VistaAule {
      */
     void mostraAule(List<Aula> aule);
     
-    /**
+    /*!
      * @brief Svuota i campi di ricerca della sezione.
      * 
      * @post i campi nome, codice e capienza minima sono vuoti.
      */
     void pulisciFiltri();
     
-    /**
+    /*!
      * @brief Apre il form di inserimento o di modifica di un'aula.
      *
      * @param[in] aulaDaModificare aula da precompilare, oppure null per un nuovo inserimento.

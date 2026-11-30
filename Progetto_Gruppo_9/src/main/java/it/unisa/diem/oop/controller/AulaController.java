@@ -41,7 +41,7 @@ public class AulaController {
     /// @brief Vista della sezione Aule.
     private final VistaAule vista;
     
-    /**
+    /*!
      * @brief Crea il controller collegandolo al servizio e alle viste.
      * 
      * @param[in] gestioneAule  servizio aule.
@@ -56,7 +56,7 @@ public class AulaController {
         this.vista = vista;
     }
     
-    /**
+    /*!
      * @brief Mostra nella vista l'elenco completo delle aule.
      * 
      * @post la vista mostra la lista restituita da
@@ -69,7 +69,7 @@ public class AulaController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Esegue la ricerca con i filtri digitati dall'utente.
      * 
      * @param[in] nome                filtro sul nome, eventualmente vuoto.
@@ -86,7 +86,7 @@ public class AulaController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Azzera i filtri e mostra di nuovo l'elenco completo.
      * 
      * @post i filtri della vista sono vuoti e la tabella contiene tutte le aule.
@@ -97,7 +97,7 @@ public class AulaController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Apre il form vuoto per l'inserimento di una nuova aula.
      * 
      * @see it.unisa.diem.oop.controller.VistaAule#apriFormAula
@@ -106,7 +106,7 @@ public class AulaController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Apre il form precompilato per la modifica dell'aula selezionata.
      * 
      * @param[in] aulaSelezionata aula selezionata in tabella, oppure null se nessuna.
@@ -117,7 +117,7 @@ public class AulaController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Chiede conferma e cancella l'aula selezionata.
      * 
      * @param[in] aulaSelezionata aula da cancellare, oppure null se nessuna.
@@ -132,7 +132,7 @@ public class AulaController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Converte i dati del form e inserisce o modifica l'aula.
      * 
      * @param[in] codiceOriginale codice dell'aula in modifica, oppure null per un inserimento.
@@ -152,11 +152,11 @@ public class AulaController {
      * @see it.unisa.diem.oop.service.GestioneAule#modifica
      * @see it.unisa.diem.oop.view.AulaFormDialog#mostraErroreValidazione
      */
-    public void salvaAula(String codiceOriginale, String codice, String nome, String edificio, String pianoTesto, String capienzaTesto) {
+    public boolean salvaAula(String codiceOriginale, String codice, String nome, String edificio, String pianoTesto, String capienzaTesto) {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Converte un testo facoltativo in intero.
      * 
      * @param[in] testo     testo da convertire, eventualmente null o vuoto.
@@ -170,7 +170,7 @@ public class AulaController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Converte un testo obbligatorio in intero.
      * 
      * @param[in] testo     testo da convertire.
@@ -184,7 +184,7 @@ public class AulaController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Ricarica la tabella dopo un'operazione andata a buon fine.
      * 
      * @post la vista mostra lo stato aggiornato dell'archivio.

@@ -9,7 +9,7 @@ package it.unisa.diem.oop.controller;
  * @author francesco cioffi
  */
 
-/**
+/*!
  * @brief Risposta dell'utente quando cancella un'occorrenza di una serie ricorrente.
  *
  * @invariant descrizione != null per ogni valore
@@ -26,7 +26,7 @@ public enum SceltaCancellazioneSerie {
     /// @brief Testo del pulsante mostrato nel dialogo.
     private final String descrizione;
 
-    /**
+    /*!
      * @brief Costruttore privato dell'enum: associa il testo del pulsante al valore.
      * 
      * @param[in] descrizione testo da mostrare all'utente.

@@ -11,7 +11,7 @@ import it.unisa.diem.oop.service.GestioneDocenti;
  * @author francesco cioffi
  */
 
-/**
+/*!
  * @brief Gestisce le interazioni della sezione Docenti delegando la logica a GestioneDocenti.
  *
  * Responsabilità: elenco ordinato, ricerca, ripristino filtri, apertura del
@@ -35,7 +35,7 @@ public class DocenteController {
     /// @brief Vista della sezione Docenti. 
     private final VistaDocenti vista;
     
-    /**
+    /*!
      * @brief Crea il controller collegandolo al servizio e alle viste.
      *
      * @param[in] gestioneDocenti servizio docenti.
@@ -50,7 +50,7 @@ public class DocenteController {
         this.vista = vista;
     }
     
-    /**
+    /*!
      * @brief Mostra nella vista l'elenco dei docenti ordinato per cognome e nome.
      * 
      * @see it.unisa.diem.oop.service.GestioneDocenti#elencaOrdinati()
@@ -59,7 +59,7 @@ public class DocenteController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Esegue la ricerca per cognome e/o e-mail.
      *
      * @param[in] cognome filtro sul cognome, eventualmente vuoto.
@@ -73,7 +73,7 @@ public class DocenteController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Azzera i filtri e mostra di nuovo l'elenco completo.
      * 
      * @see it.unisa.diem.oop.controller.VistaDocenti#pulisciFiltri()
@@ -82,7 +82,7 @@ public class DocenteController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Apre il form vuoto per l'inserimento di un nuovo docente.
      * 
      * @see it.unisa.diem.oop.controller.VistaDocenti#apriFormDocente
@@ -91,7 +91,7 @@ public class DocenteController {
         throw new UnsupportedOperationException("TODO");
     }
     
-    /**
+    /*!
      * @brief Apre il form precompilato per la modifica del docente selezionato.
      *
      * @param[in] docenteSelezionato docente selezionato in tabella, oppure null se nessuno.
@@ -102,7 +102,7 @@ public class DocenteController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Chiede conferma e cancella il docente selezionato.
      *
      * @param[in] docenteSelezionato docente da cancellare, oppure null se nessuno.
@@ -116,7 +116,7 @@ public class DocenteController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Crea il docente dai dati del form e lo inserisce o lo modifica.
      *
      * @param[in] emailOriginale e-mail del docente in modifica, oppure null per un inserimento.
@@ -130,11 +130,11 @@ public class DocenteController {
      * @see it.unisa.diem.oop.service.GestioneDocenti#inserisci
      * @see it.unisa.diem.oop.service.GestioneDocenti#modifica
      */
-    public void salvaDocente(String emailOriginale, String nome, String cognome, String email) {
+    public boolean salvaDocente(String emailOriginale, String nome, String cognome, String email) {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Ricarica la tabella dopo un'operazione andata a buon fine.
      */
     private void notificaAggiornamentoVista() {

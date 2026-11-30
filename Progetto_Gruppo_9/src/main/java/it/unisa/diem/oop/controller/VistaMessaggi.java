@@ -9,7 +9,7 @@ package it.unisa.diem.oop.controller;
  * @author francesco cioffi
  */
 
-/**
+/*!
  * @brief Operazioni di dialogo con l'utente usate da tutti i controller.
  *
  * Disaccoppia i controller da JavaFX: nei test JUnit si può fornire
@@ -21,7 +21,7 @@ package it.unisa.diem.oop.controller;
 
 public interface VistaMessaggi {
     
-    /**
+    /*!
      * @brief Mostra un messaggio di errore all'utente.
      * 
      * @param[in] messaggio testo dell'errore in italiano.
@@ -32,7 +32,7 @@ public interface VistaMessaggi {
      */
     void mostraErrore(String messaggio);
     
-    /**
+    /*!
      * @brief Mostra un messaggio informativo.
      * 
      * @param[in] messaggio testo informativo in italiano.
@@ -41,7 +41,7 @@ public interface VistaMessaggi {
      */
     void mostraInfo(String messaggio);
     
-    /**
+    /*!
      * @brief Chiede all'utente di confermare un'operazione.
      *
      * @param[in] titolo    titolo della finestra di conferma.

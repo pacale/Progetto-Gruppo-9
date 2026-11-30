@@ -20,7 +20,7 @@ import it.unisa.diem.oop.service.GestionePrenotazioni;
  * @author francesco cioffi
  */
 
-/**
+/*!
  * @brief Gestisce ricerca disponibilità, inserimento, filtro e cancellazione delle prenotazioni.
  *
  * Usa GestioneAule e GestioneDocenti per popolare form e filtri e per
@@ -49,7 +49,7 @@ public class PrenotazioneController {
     /// @brief Vista della sezione Ricerca disponibilità. 
     private final VistaDisponibilita vistaDisponibilita;
 
-    /**
+    /*!
      * @brief Crea il controller collegandolo a servizi e viste.
      *
      * @param[in] gestionePrenotazioni servizio prenotazioni.
@@ -70,7 +70,7 @@ public class PrenotazioneController {
         this.vistaDisponibilita = vistaDisponibilita;
     }
 
-    /**
+    /*!
      * @brief Mostra tutte le prenotazioni in ordine cronologico e aggiorna i selettori di filtro.
      * 
      * @see it.unisa.diem.oop.controller.PrenotazioneController#aggiornaSelettoriEFiltri()
@@ -79,7 +79,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Applica i filtri scelti dall'utente all'elenco delle prenotazioni.
      *
      * @param[in] codiceAula     codice dell'aula, oppure null per tutte.
@@ -97,7 +97,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Azzera i filtri e mostra di nuovo tutte le prenotazioni.
      * 
      * @see it.unisa.diem.oop.controller.VistaPrenotazioni#pulisciFiltri()
@@ -106,7 +106,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Cerca le aule libere nella data e fascia oraria indicate.
      *
      * @param[in] data                data della ricerca.
@@ -123,7 +123,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Apre il form di nuova prenotazione se esistono almeno un'aula e un docente.
      *
      * @post se aule o docenti sono assenti viene mostrato un errore; altrimenti il form è aperto.
@@ -134,7 +134,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Cancella la prenotazione selezionata, chiedendo la modalità se appartiene a una serie.
      *
      * @param[in] prenotazioneSelezionata prenotazione selezionata, oppure null se nessuna.
@@ -151,7 +151,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Converte i dati del form e registra una prenotazione singola o ricorrente.
      *
      * @param[in] aula           aula selezionata.
@@ -177,7 +177,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Converte un testo obbligatorio nel formato HH:mm in LocalTime.
      *
      * @param[in] testo     testo da convertire.
@@ -191,7 +191,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Converte un testo facoltativo nel formato HH:mm in LocalTime.
      *
      * @param[in] testo     testo da convertire, eventualmente null o vuoto.
@@ -207,7 +207,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Converte la capienza minima facoltativa in intero.
      *
      * @param[in] testo testo da convertire, eventualmente null o vuoto.
@@ -220,7 +220,7 @@ public class PrenotazioneController {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /**
+    /*!
      * @brief Aggiorna i selettori di filtro con aule e docenti correnti e ricarica la tabella.
      * 
      * @see it.unisa.diem.oop.controller.VistaPrenotazioni#aggiornaSelettoriFiltro

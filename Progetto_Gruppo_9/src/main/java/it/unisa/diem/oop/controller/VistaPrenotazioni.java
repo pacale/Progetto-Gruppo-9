@@ -14,7 +14,7 @@ import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.model.Prenotazione;
 
-/**
+/*!
  * @brief Operazioni della vista Prenotazioni invocate da PrenotazioneController.
  *
  * @see it.unisa.diem.oop.controller.PrenotazioneController
@@ -22,7 +22,7 @@ import it.unisa.diem.oop.model.Prenotazione;
  */
 public interface VistaPrenotazioni {
 
-    /**
+    /*!
      * @brief Sostituisce il contenuto della tabella con le prenotazioni fornite.
      * 
      * @param[in] prenotazioni prenotazioni da visualizzare, già in ordine cronologico.
@@ -31,7 +31,7 @@ public interface VistaPrenotazioni {
      */
     void mostraPrenotazioni(List<Prenotazione> prenotazioni);
 
-    /**
+    /*!
      * @brief Aggiorna le voci dei selettori di filtro per aula e docente.
      *
      * @param[in] aule    aule attualmente in archivio.
@@ -41,12 +41,12 @@ public interface VistaPrenotazioni {
      */
     void aggiornaSelettoriFiltro(List<Aula> aule, List<Docente> docenti);
 
-    /**
+    /*!
      * @brief Svuota tutti i filtri (aula, docente, data, fascia oraria).
      */
     void pulisciFiltri();
 
-    /**
+    /*!
      * @brief Chiede all'utente come cancellare un'occorrenza appartenente a una serie.
      *
      * @param[in] prenotazione occorrenza selezionata.
@@ -59,7 +59,7 @@ public interface VistaPrenotazioni {
      */
     SceltaCancellazioneSerie chiediModalitaCancellazioneSerie(Prenotazione prenotazione);
 
-    /**
+    /*!
      * @brief Apre il form di inserimento di una nuova prenotazione.
      *
      * @param[in] aule    aule selezionabili nel form.
