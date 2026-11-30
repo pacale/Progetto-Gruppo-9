@@ -28,7 +28,7 @@ import it.unisa.diem.oop.model.TipoAttivita;
  * @see ArchivioService
  * @see it.unisa.diem.oop.controller.PrenotazioneController
  */
-public class GestionePrenotazioni {
+public class GestionePrenotazione {
 
     /// @brief Servizio di archivio condiviso con gli altri servizi. */
     private final ArchivioService archivio;
@@ -40,7 +40,7 @@ public class GestionePrenotazioni {
      *
      * @pre  archivio != null
      */
-    public GestionePrenotazioni(ArchivioService archivio) {
+    public GestionePrenotazione(ArchivioService archivio) {
         this.archivio = archivio;
     }
 
