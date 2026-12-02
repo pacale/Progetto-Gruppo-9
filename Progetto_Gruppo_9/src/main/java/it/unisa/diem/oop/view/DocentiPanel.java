@@ -7,7 +7,7 @@ package it.unisa.diem.oop.view;
 
 /**
  *
- * @author cicciopasticcio
+ * @author francesco cioffi
  */
 public class DocentiPanel {
     

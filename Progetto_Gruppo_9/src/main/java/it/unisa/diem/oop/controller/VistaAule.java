@@ -48,4 +48,14 @@ public interface VistaAule {
      * @see it.unisa.diem.oop.controller.AulaController#salvaAula
      */
     void apriFormAula(Aula aulaDaModificare);
+    
+    /*!
+     * @brief Mostra un messaggio di errore all'interno del form aula aperto.
+    *
+    * @param[in] messaggio descrizione del campo o del vincolo violato.
+    *
+    * @pre il form è stato aperto tramite apriFormAula
+    * @post alla successiva visualizzazione il form mostra messaggio e mantiene i dati digitati.
+    */
+    void mostraErroreForm(String messaggio);
 }

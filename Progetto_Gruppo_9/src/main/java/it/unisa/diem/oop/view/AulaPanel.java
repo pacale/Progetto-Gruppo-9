@@ -88,6 +88,10 @@ public class AulaPanel extends VBox implements VistaAule {
     public void mostraAule(List<Aula> aule) {
         tabellaAule.setItems(FXCollections.observableArrayList(aule));
     }
+    
+    public void mostraErroreForm(String messaggio){
+        
+    }
 
     @Override
     public void pulisciFiltri() {
