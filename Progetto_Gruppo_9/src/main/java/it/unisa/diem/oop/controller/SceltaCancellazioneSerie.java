@@ -36,4 +36,13 @@ public enum SceltaCancellazioneSerie {
     private SceltaCancellazioneSerie(String descrizione) {
         this.descrizione = descrizione;
     }
+    
+    /*!
+     * @brief Restituisce il testo del pulsante associato alla scelta.
+     *
+     * @return testo da mostrare all'utente nel dialogo di cancellazione.
+     */
+    public String getDescrizione() {
+        return descrizione;
+    }
 }
