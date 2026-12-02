@@ -72,4 +72,6 @@ public interface VistaPrenotazioni {
      * @see it.unisa.diem.oop.controller.PrenotazioneController#salvaPrenotazione
      */
     void apriFormPrenotazione(List<Aula> aule, List<Docente> docenti);
+    
+    
 }
