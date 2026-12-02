@@ -55,10 +55,10 @@ public class AulaFormDialog extends Stage {
     /// @brief true se l'ultima chiusura del form è avvenuta tramite il pulsante Salva.
     private boolean confermato = false;
 
-    /**
+    /*!
      * @brief Crea il form caricando il layout da AulaFormDialog.fxml.
      *
-     * @param[in] o
+     * @param[in] owner finestra principale proprietaria del dialogo.
      * @param[in] titolo titolo della finestra.
      *
      * @pre  owner != null
@@ -78,12 +78,10 @@ public class AulaFormDialog extends Stage {
         initOwner(owner);
         initModality(Modality.WINDOW_MODAL);
         setResizable(false);
-        // Solo il flag: l'etichetta NON va azzerata qui, altrimenti cancellerebbe
-        // l'errore scritto dal controller mentre il form era nascosto.
         setOnShowing(evento -> confermato = false);
     }
 
-    /**
+    /*!
      * @brief Compila i campi con i dati attuali di un'aula (modalità modifica).
      *
      * @param[in] aula aula da cui prendere i valori.
@@ -99,7 +97,7 @@ public class AulaFormDialog extends Stage {
         campoCapienza.setText(String.valueOf(aula.getCapienza()));
     }
 
-    /**
+    /*!
      * @brief Mostra un messaggio di errore di validazione nel form.
      *
      * @param[in] messaggio descrizione del campo o del vincolo violato.
@@ -173,9 +171,9 @@ public class AulaFormDialog extends Stage {
         close();
     }
 
-    /**
-     * @brief Gestore del pulsante Annulla: chiude il form senza conferma.
-     */
+    
+    ///@brief Gestore del pulsante Annulla: chiude il form senza conferma.
+    
     @FXML
     private void onAnnulla() {
         confermato = false;
