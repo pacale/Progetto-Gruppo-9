@@ -1,3 +1,5 @@
+package it.unisa.diem.oop.view;
+
 import it.unisa.diem.oop.controller.AulaController;
 import it.unisa.diem.oop.controller.VistaAule;
 import it.unisa.diem.oop.model.Aula;
