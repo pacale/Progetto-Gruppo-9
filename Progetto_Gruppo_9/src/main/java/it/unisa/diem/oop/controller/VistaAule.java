@@ -7,9 +7,6 @@ package it.unisa.diem.oop.controller;
 
 import java.util.List;
 import it.unisa.diem.oop.model.Aula;
-/**
- * @author francesco cioffi
- */
 
 /*!
  * @brief Operazioni della vista Aule invocate da AulaController.

@@ -7,9 +7,6 @@ package it.unisa.diem.oop.controller;
 
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.service.GestioneDocenti;
-/**
- * @author francesco cioffi
- */
 
 /*!
  * @brief Gestisce le interazioni della sezione Docenti delegando la logica a GestioneDocenti.

@@ -11,9 +11,6 @@ import it.unisa.diem.oop.exception.ValidazioneException;
 import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.service.GestioneAule;
 
-/**
- * @author francesco cioffi
- */
 
 /**
  * @brief Gestisce le interazioni della sezione Aule delegando la logica a GestioneAule.

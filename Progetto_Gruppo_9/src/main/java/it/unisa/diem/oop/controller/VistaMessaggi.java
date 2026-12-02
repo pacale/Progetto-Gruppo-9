@@ -5,10 +5,6 @@
  */
 package it.unisa.diem.oop.controller;
 
-/**
- * @author francesco cioffi
- */
-
 /*!
  * @brief Operazioni di dialogo con l'utente usate da tutti i controller.
  *

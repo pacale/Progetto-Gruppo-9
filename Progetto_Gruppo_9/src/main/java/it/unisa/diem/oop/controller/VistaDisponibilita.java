@@ -5,10 +5,6 @@
  */
 package it.unisa.diem.oop.controller;
 
-/**
- * @author francesco cioffi
- */
-
 import java.util.List;
 import it.unisa.diem.oop.model.Aula;
 

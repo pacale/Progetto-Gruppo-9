@@ -16,9 +16,6 @@ import it.unisa.diem.oop.service.GestioneAule;
 import it.unisa.diem.oop.service.GestioneDocenti;
 import it.unisa.diem.oop.service.GestionePrenotazioni;
 
-/**
- * @author francesco cioffi
- */
 
 /*!
  * @brief Gestisce ricerca disponibilità, inserimento, filtro e cancellazione delle prenotazioni.
