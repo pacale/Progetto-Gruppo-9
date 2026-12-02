@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+
+<fx:root maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="600.0" prefWidth="960.0" spacing="12.0" type="VBox" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+   <children>
+      <HBox alignment="CENTER">
+         <children>
+            <Label alignment="CENTER" text="GESTIONE DOCENTI" textAlignment="CENTER" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+               <children>
+                  <Label minWidth="-Infinity" text="Cognome:" />
+                  <TextField fx:id="campoCognome" prefWidth="180.0" promptText="Cerca per cognome..." />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+               <children>
+                  <Label minWidth="-Infinity" text="E-mail:" />
+                  <TextField fx:id="campoEmail" prefWidth="220.0" promptText="Cerca per e-mail..." />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Button fx:id="btnCerca" mnemonicParsing="false" onAction="#onCerca" text="Cerca" />
+                  <Button fx:id="btnRipristina" mnemonicParsing="false" onAction="#onRipristina" text="Ripristina Filtri" />
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+      <TableView fx:id="tabellaDocenti" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colCognome" prefWidth="150.0" text="Cognome" />
+            <TableColumn fx:id="colNome" prefWidth="150.0" text="Nome" />
+            <TableColumn fx:id="colEmail" prefWidth="250.0" text="E-mail" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+         <effect>
+            <ColorAdjust brightness="-0.1" />
+         </effect>
+      </TableView>
+      <HBox alignment="CENTER_RIGHT" spacing="20.0">
+         <children>
+            <Button fx:id="btnInserisci" mnemonicParsing="false" onAction="#onInserisci" text="Nuovo Docente" />
+            <Button fx:id="btnModifica" mnemonicParsing="false" onAction="#onModifica" text="Modifica" />
+            <Button fx:id="btnCancella" mnemonicParsing="false" onAction="#onCancella" text="Cancella" />
+         </children>
+      </HBox>
+   </children>
+</fx:root>
