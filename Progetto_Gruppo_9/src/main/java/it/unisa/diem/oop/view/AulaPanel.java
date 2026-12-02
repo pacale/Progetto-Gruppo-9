@@ -39,7 +39,7 @@ public class AulaPanel extends VBox implements VistaAule {
     private AulaController controller;
     
     public AulaPanel() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("AulePanel.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("AulaPanel.fxml"));
         loader.setRoot(this);
         loader.setController(this);
         try {
