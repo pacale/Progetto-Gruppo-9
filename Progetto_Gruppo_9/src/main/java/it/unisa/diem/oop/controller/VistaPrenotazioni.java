@@ -72,4 +72,14 @@ public interface VistaPrenotazioni {
      * @see it.unisa.diem.oop.controller.PrenotazioneController#salvaPrenotazione
      */
     void apriFormPrenotazione(List<Aula> aule, List<Docente> docenti);
+    
+    /*!
+     * @brief Mostra un messaggio di errore all'interno del form prenotazione aperto.
+    *
+    * @param[in] messaggio descrizione del campo o del vincolo violato.
+    *
+    * @pre il form è stato aperto tramite apriFormPrenotazione
+    * @post alla successiva visualizzazione il form mostra messaggio e mantiene i dati digitati.
+    */
+    void mostraErroreForm(String messaggio);
 }

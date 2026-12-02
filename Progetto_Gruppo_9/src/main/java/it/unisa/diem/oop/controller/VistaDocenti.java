@@ -48,5 +48,15 @@ public interface VistaDocenti {
      * @see it.unisa.diem.oop.controller.DocenteController#salvaDocente
      */
     void apriFormDocente(Docente docenteDaModificare);
+    
+    /*!
+    * @brief Mostra un messaggio di errore all'interno del form docente aperto.
+    *
+    * @param[in] messaggio descrizione del campo o del vincolo violato.
+    *
+    * @pre il form è stato aperto tramite apriFormDocente
+    * @post alla successiva visualizzazione il form mostra messaggio e mantiene i dati digitati.
+    */
+    void mostraErroreForm(String messaggio);
 }
 
