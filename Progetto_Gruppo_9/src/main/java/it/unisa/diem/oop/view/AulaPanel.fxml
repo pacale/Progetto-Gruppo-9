@@ -52,7 +52,7 @@
             <Insets />
          </VBox.margin>
       </HBox>
-      <TableView id="tabellaAule" prefHeight="506.0" prefWidth="1080.0" VBox.vgrow="ALWAYS">
+      <TableView fx:id="tabellaAule" prefHeight="506.0" prefWidth="1080.0" VBox.vgrow="ALWAYS">
         <columns>
           <TableColumn fx:id="colCodice" prefWidth="75.0" text="Codice" />
           <TableColumn id="colNome" fx:id="colNome" prefWidth="75.0" text="Nome" />
