@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+
+<fx:root maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="600.0" prefWidth="960.0" spacing="12.0" type="VBox" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+   <children>
+      <HBox alignment="CENTER">
+         <children>
+            <Label alignment="CENTER" text="GESTIONE PRENOTAZIONI" textAlignment="CENTER" />
+         </children>
+      </HBox>
+      <VBox spacing="8.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="6.0">
+                     <children>
+                        <Label minWidth="-Infinity" text="Aula:" />
+                        <ComboBox fx:id="comboFiltroAula" prefWidth="200.0" promptText="Tutte le aule" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="6.0">
+                     <children>
+                        <Label minWidth="-Infinity" text="Docente:" />
+                        <ComboBox fx:id="comboFiltroDocente" prefWidth="220.0" promptText="Tutti i docenti" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="6.0">
+                     <children>
+                        <Label minWidth="-Infinity" text="Data:" />
+                        <DatePicker fx:id="pickerDataFiltro" prefWidth="150.0" promptText="Tutte le date" />
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="6.0">
+                     <children>
+                        <Label minWidth="-Infinity" text="Ora inizio:" />
+                        <TextField fx:id="campoOraInizioFiltro" prefWidth="90.0" promptText="HH:mm" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="6.0">
+                     <children>
+                        <Label minWidth="-Infinity" text="Ora fine:" />
+                        <TextField fx:id="campoOraFineFiltro" prefWidth="90.0" promptText="HH:mm" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Button fx:id="btnFiltra" mnemonicParsing="false" onAction="#onFiltra" text="Filtra" />
+                        <Button fx:id="btnRipristina" mnemonicParsing="false" onAction="#onRipristina" text="Ripristina Filtri" />
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <TableView fx:id="tabellaPrenotazioni" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colData" prefWidth="95.0" text="Data" />
+            <TableColumn fx:id="colOraInizio" prefWidth="70.0" text="Inizio" />
+            <TableColumn fx:id="colOraFine" prefWidth="70.0" text="Fine" />
+            <TableColumn fx:id="colAula" prefWidth="130.0" text="Aula" />
+            <TableColumn fx:id="colDocente" prefWidth="160.0" text="Docente" />
+            <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
+            <TableColumn fx:id="colDenominazione" prefWidth="180.0" text="Denominazione" />
+            <TableColumn fx:id="colRicorrente" prefWidth="85.0" text="Ricorrente" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+         <effect>
+            <ColorAdjust brightness="-0.1" />
+         </effect>
+      </TableView>
+      <HBox alignment="CENTER_RIGHT" spacing="20.0">
+         <children>
+            <Button fx:id="btnNuova" mnemonicParsing="false" onAction="#onNuova" text="Nuova Prenotazione" />
+            <Button fx:id="btnCancella" mnemonicParsing="false" onAction="#onCancella" text="Cancella" />
+         </children>
+      </HBox>
+   </children>
+</fx:root>

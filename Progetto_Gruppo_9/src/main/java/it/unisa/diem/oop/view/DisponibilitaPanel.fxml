@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+
+<fx:root maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="600.0" prefWidth="960.0" spacing="12.0" type="VBox" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+   <children>
+      <HBox alignment="CENTER">
+         <children>
+            <Label alignment="CENTER" text="RICERCA DISPONIBILITÀ AULE" textAlignment="CENTER" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+               <children>
+                  <Label minWidth="-Infinity" text="Data:" />
+                  <DatePicker fx:id="pickerData" prefWidth="150.0" promptText="Seleziona data" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+               <children>
+                  <Label minWidth="-Infinity" text="Ora inizio:" />
+                  <TextField fx:id="campoOraInizio" prefWidth="90.0" promptText="HH:mm" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+               <children>
+                  <Label minWidth="-Infinity" text="Ora fine:" />
+                  <TextField fx:id="campoOraFine" prefWidth="90.0" promptText="HH:mm" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+               <children>
+                  <Label minWidth="-Infinity" text="Capienza minima:" />
+                  <TextField fx:id="campoCapienzaMin" prefWidth="80.0" promptText="es. 50" />
+               </children>
+            </HBox>
+            <Button fx:id="btnCerca" mnemonicParsing="false" onAction="#onCerca" text="Cerca" />
+         </children>
+      </HBox>
+      <TableView fx:id="tabellaRisultati" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colCodice" prefWidth="100.0" text="Codice" />
+            <TableColumn fx:id="colNome" prefWidth="200.0" text="Nome" />
+            <TableColumn fx:id="colEdificio" prefWidth="150.0" text="Edificio" />
+            <TableColumn fx:id="colPiano" prefWidth="80.0" text="Piano" />
+            <TableColumn fx:id="colCapienza" prefWidth="100.0" text="Capienza" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+         <effect>
+            <ColorAdjust brightness="-0.1" />
+         </effect>
+      </TableView>
+   </children>
+</fx:root>
