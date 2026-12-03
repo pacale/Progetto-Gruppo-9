@@ -20,6 +20,9 @@ import java.io.Serializable;
 public class Docente implements Serializable, Comparable<Docente>{
     /// @brief Versione di serializzazione, necessaria per la persistenza su file.
     private static final long serialVersionUID = 1L;
+    
+    /// @brief Formato accettato per l'e-mail normalizzata: parte locale senza spazi, dominio @unisa.it.
+    private static final String FORMATO_EMAIL = "[a-z0-9._%+-]+@unisa\\.it";
 
     /// @brief Nome del docente
     private final String nome;
@@ -44,7 +47,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @see validaCampi(String, String, String)
      * @see normalizzaEmail(String)
      */
-    public Docente(String email, String nome, String cognome) {
+    public Docente(String email, String nome, String cognome) throws ValidazioneException {
         validaCampi(email, nome, cognome);
         this.email = normalizzaEmail(email);
         this.nome = nome;
@@ -92,10 +95,12 @@ public class Docente implements Serializable, Comparable<Docente>{
      */
     @Override
     public int compareTo(Docente altro) { 
-        throw new UnsupportedOperationException("TODO"); 
+        int c = cognome.compareToIgnoreCase(altro.cognome);
+        if (c == 0) c = nome.compareToIgnoreCase(altro.nome);
+        return c != 0 ? c : email.compareTo(altro.email);
     }
 
-    /**
+    /*!
      * @brief Confronta due docenti in base alla sola e-mail normalizzata.
      *
      * @param[in] obj oggetto da confrontare.
@@ -104,7 +109,12 @@ public class Docente implements Serializable, Comparable<Docente>{
      */
     @Override
     public boolean equals(Object obj) { 
-        throw new UnsupportedOperationException("TODO"); 
+        if (obj == null) return false;
+        if (this == obj) return true;
+        if (this.getClass() != obj.getClass()) return false;
+
+        Docente d = (Docente) obj;
+        return this.email.equals(d.email);
     }
 
     /**
@@ -114,7 +124,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      */
     @Override
     public int hashCode() { 
-        throw new UnsupportedOperationException("TODO"); 
+        return email.hashCode(); 
     }
 
     /** 
@@ -124,7 +134,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      */
     @Override
     public String toString() { 
-        throw new UnsupportedOperationException("TODO"); 
+        return cognome + " " + nome + " (" + email + ")"; 
     }
 
     /*!
@@ -140,8 +150,13 @@ public class Docente implements Serializable, Comparable<Docente>{
      *
      * @see isEmailValida(String)
      */
-    private void validaCampi(String email, String nome, String cognome) {
-        throw new UnsupportedOperationException("TODO");
+    private void validaCampi(String email, String nome, String cognome) throws ValidazioneException{
+        if (!isEmailValida(email))
+            throw new ValidazioneException("L'e-mail deve essere un indirizzo istituzionale valido (@unisa.it).");
+        if (nome == null || nome.trim().isEmpty())
+            throw new ValidazioneException("Il nome del docente non può essere vuoto.");
+        if (cognome == null || cognome.trim().isEmpty())
+            throw new ValidazioneException("Il cognome del docente non può essere vuoto.");
     }
 
     /*!
@@ -152,7 +167,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @return true se email non è null e rispetta il formato atteso, false altrimenti.
      */
     private boolean isEmailValida(String email) {
-        throw new UnsupportedOperationException("TODO");
+        return email != null && normalizzaEmail(email).matches(FORMATO_EMAIL);
     }
 
     /*!
@@ -167,6 +182,6 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @return e-mail normalizzata.
      */
     private String normalizzaEmail(String email) {
-        throw new UnsupportedOperationException("TODO");
+        return email.trim().toLowerCase();
     }   
 }
