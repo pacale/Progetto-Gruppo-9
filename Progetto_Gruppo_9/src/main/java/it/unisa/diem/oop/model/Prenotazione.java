@@ -226,7 +226,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see it.unisa.diem.oop.service.ArchivioService#getIstanteCorrente()
      */
     public boolean isAttivaOFutura(LocalDateTime riferimento) {
-        throw new UnsupportedOperationException("TODO");
+        return getFineDateTime().isAfter(riferimento);
     }
 
     /*!
@@ -245,7 +245,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see confliggeCon(Prenotazione)
      */
     public boolean siSovrapponeA(LocalDate altraData, LocalTime altroInizio, LocalTime altraFine) {
-        throw new UnsupportedOperationException("TODO");
+        return data.equals(altraData) && oraInizio.isBefore(altraFine) && altroInizio.isBefore(oraFine);
     }
 
     /*!
@@ -262,7 +262,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see it.unisa.diem.oop.exception.ConflittoPrenotazioneException
      */
     public boolean confliggeCon(Prenotazione altra) {
-        throw new UnsupportedOperationException("TODO");
+         return siSovrapponeA(altra.data, altra.oraInizio, altra.oraFine) && (aula.equals(altra.aula) || docente.equals(altra.docente));
     }
 
     /*!
@@ -280,7 +280,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalTime, LocalTime)
      */
     public boolean eCompresaIn(LocalDate dataFiltro, LocalTime oraInizioFiltro, LocalTime oraFineFiltro) {
-        throw new UnsupportedOperationException("TODO");
+        if (dataFiltro != null && !data.equals(dataFiltro)) return false;
+        if (oraInizioFiltro == null) return true;   // per precondizione anche oraFineFiltro è null
+        return !oraInizio.isBefore(oraInizioFiltro) && !oraFine.isAfter(oraFineFiltro);
     }
 
     /*!
@@ -294,7 +296,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     @Override
     public int compareTo(Prenotazione altra) {
-        throw new UnsupportedOperationException("TODO");
+        int c = data.compareTo(altra.data);
+        if (c == 0) c = oraInizio.compareTo(altra.oraInizio);
+        return c != 0 ? c : id.compareTo(altra.id);
     }
 
     /*!
@@ -316,7 +320,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see it.unisa.diem.oop.service.GestioneAule#modifica(String, Aula)
      */
     public Prenotazione conAula(Aula nuovaAula) throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+        return new Prenotazione(id, serieId, nuovaAula, docente, tipoAttivita, denominazione, data, oraInizio, oraFine, dataTermineSerie);
     }
 
     /*!
@@ -335,7 +339,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see it.unisa.diem.oop.service.GestioneDocenti#modifica(String, Docente)
      */
     public Prenotazione conDocente(Docente nuovoDocente) throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+        return new Prenotazione(id, serieId, aula, nuovoDocente, tipoAttivita, denominazione, data, oraInizio, oraFine, dataTermineSerie);
     }
 
     /*!
@@ -355,10 +359,31 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @throws ValidazioneException se almeno un vincolo è violato.
      */
-    private void validaDati(String id, Aula aula, Docente docente, TipoAttivita tipoAttivita,
-                            String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine)
-            throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+    private void validaDati(String id, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
+        
+        if (id == null || id.trim().isEmpty())
+            throw new ValidazioneException("L'identificativo della prenotazione non può essere vuoto.");
+        
+        if (aula == null)
+            throw new ValidazioneException("L'aula della prenotazione è obbligatoria.");
+        
+        if (docente == null)
+            throw new ValidazioneException("Il docente della prenotazione è obbligatorio.");
+        
+        if (tipoAttivita == null)
+            throw new ValidazioneException("Il tipo di attività è obbligatorio.");
+        
+        if (denominazione == null || denominazione.trim().isEmpty())
+            throw new ValidazioneException("La denominazione dell'attività non può essere vuota.");
+        
+        if (data == null)
+            throw new ValidazioneException("La data della prenotazione è obbligatoria.");
+        
+        if (oraInizio == null || oraFine == null)
+            throw new ValidazioneException("Ora di inizio e ora di fine sono obbligatorie.");
+        
+        if (!oraInizio.isBefore(oraFine))
+            throw new ValidazioneException("L'ora di fine deve essere successiva all'ora di inizio.");
     }
     
 }
