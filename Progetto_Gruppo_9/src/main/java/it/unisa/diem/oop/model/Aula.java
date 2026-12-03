@@ -54,7 +54,7 @@ public class Aula implements Serializable  {
      * @see validaCampi(String, String, String, int)
      * @see normalizzaCodice(String)
      */
-    public Aula(String codice, String nome, String edificio, int piano, int capienza) {
+    public Aula(String codice, String nome, String edificio, int piano, int capienza) throws ValidazioneException {
         validaCampi(codice, nome, edificio, capienza);
         this.codice = normalizzaCodice(codice);
         this.nome = nome;
@@ -108,7 +108,7 @@ public class Aula implements Serializable  {
         return capienza;
     }
     
-    /**
+    /*!
      * @brief Confronta due aule in base al solo codice identificativo.
      * 
      * @param[in] obj oggetto da confrontare.
@@ -121,7 +121,12 @@ public class Aula implements Serializable  {
      */
     @Override
     public boolean equals(Object obj) { 
-        throw new UnsupportedOperationException("TODO"); 
+        if (obj == null) return false;
+        if (this == obj) return true;
+        if (this.getClass() != obj.getClass()) return false;
+
+        Aula a = (Aula) obj;
+        return this.codice.equals(a.codice);
     }
 
     /**
@@ -133,7 +138,7 @@ public class Aula implements Serializable  {
      */
     @Override
     public int hashCode() { 
-        throw new UnsupportedOperationException("TODO"); 
+        return codice.hashCode();
     }
 
      /**
@@ -143,10 +148,10 @@ public class Aula implements Serializable  {
      */
     @Override
     public String toString() { 
-        throw new UnsupportedOperationException("TODO"); 
+        return codice + " - " + nome + " (" + edificio + ", piano " + piano + ", " + capienza + " posti)";
     }
     
-     /**
+     /*!
      * @brief Verifica che codice, nome ed edificio non siano vuoti e che la capienza sia positiva.
      * 
      * @param[in] codice   codice identificativo da validare.
@@ -160,8 +165,15 @@ public class Aula implements Serializable  {
      * 
      * @throws ValidazioneException se almeno un vincolo è violato; il messaggio indica il primo campo errato.
      */
-    private void validaCampi(String codice, String nome, String edificio, int capienza) {
-        throw new UnsupportedOperationException("TODO");
+    private void validaCampi(String codice, String nome, String edificio, int capienza) throws ValidazioneException{
+        if (codice == null || codice.trim().isEmpty())
+            throw new ValidazioneException("Il codice dell'aula non può essere vuoto.");
+        if (nome == null || nome.trim().isEmpty())
+            throw new ValidazioneException("Il nome dell'aula non può essere vuoto.");
+        if (edificio == null || edificio.trim().isEmpty())
+            throw new ValidazioneException("L'edificio dell'aula non può essere vuoto.");
+        if (capienza <= 0)
+            throw new ValidazioneException("La capienza dell'aula deve essere un numero intero maggiore di zero.");
     }
     
      /**
@@ -176,6 +188,6 @@ public class Aula implements Serializable  {
      * @return codice normalizzato.
      */
     private String normalizzaCodice(String codice) {
-        throw new UnsupportedOperationException("TODO");
+        return codice.trim().toUpperCase();
     }
 }
