@@ -1,11 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<fx:root maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="680.0" prefWidth="1040.0" type="BorderPane" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<fx:root maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="720.0" prefWidth="1060.0" style="-fx-background-color: #F4F7FA;" type="BorderPane" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #002244; -fx-border-color: #e5a823; -fx-border-width: 0 0 2 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/logo_unisa.png" />
+               </image>
+            </ImageView>
+            <Label text="UNISA" textFill="#e5a823">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <Label text="•" textFill="#7A8A9E" />
+            <Label text="Sistema di Gestione Prenotazione Aule" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
    <center>
-      <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+      <TabPane fx:id="tabPane" style="-fx-background-color: #F4F7FA; -fx-tab-min-height: 34; -fx-tab-min-width: 130;" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
          <tabs>
             <Tab fx:id="tabAule" text="Aule" />
             <Tab fx:id="tabDocenti" text="Docenti" />
@@ -14,4 +42,18 @@
          </tabs>
       </TabPane>
    </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" style="-fx-background-color: #003366; -fx-border-color: #e5a823; -fx-border-width: 2 0 0 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="6.0" left="20.0" right="20.0" top="6.0" />
+         </padding>
+         <children>
+            <Label text="Università degli Studi di Salerno — DIEM • Gestione Prenotazione Aule" textFill="#c7d6e8">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </bottom>
 </fx:root>

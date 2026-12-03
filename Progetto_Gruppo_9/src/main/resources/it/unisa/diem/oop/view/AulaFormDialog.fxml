@@ -1,54 +1,120 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.*?>
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="440.0" spacing="14.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+<VBox prefWidth="460.0" spacing="0.0" style="-fx-background-color: #F4F7FA;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <HBox alignment="TOP_CENTER" prefHeight="32.0" prefWidth="560.0">
+      <!-- Header blu UNISA -->
+      <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: #003366; -fx-border-color: #e5a823; -fx-border-width: 0 0 3 0;">
+         <padding>
+            <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+         </padding>
          <children>
-            <Label text="DATI AULA" />
+            <VBox spacing="2.0">
+               <children>
+                  <Label text="DATI AULA" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label text="Compila i campi per inserire o modificare un'aula" textFill="#c7d6e8">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
          </children>
       </HBox>
-      <GridPane hgap="12.0" prefHeight="274.0" prefWidth="560.0" vgap="10.0">
-        <columnConstraints>
-          <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="-Infinity" />
-          <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
+
+      <!-- Corpo del dialog -->
+      <VBox spacing="16.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
          <children>
-            <Label text="Codice:" />
-            <TextField fx:id="campoCodice" GridPane.columnIndex="1" />
-            <Label text="Nome:" GridPane.rowIndex="1" />
-            <TextField fx:id="campoNome" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <TextField fx:id="campoEdificio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <Label text="Edificio:" GridPane.rowIndex="2" />
-            <TextField fx:id="campoPiano" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <Label text="Piano:" GridPane.rowIndex="3" />
-            <TextField fx:id="campoCapienza" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-            <Label text="Capienza:" GridPane.rowIndex="4" />
+            <!-- Card bianca con i campi -->
+            <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #dce4ee; -fx-border-radius: 10; -fx-border-width: 5;">
+               <padding>
+                  <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+               </padding>
+               <effect>
+                  <DropShadow color="#003366" offsetY="2.0" />
+               </effect>
+               <children>
+                  <GridPane hgap="12.0" vgap="12.0">
+                     <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="-Infinity" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints vgrow="NEVER" />
+                        <RowConstraints vgrow="NEVER" />
+                        <RowConstraints vgrow="NEVER" />
+                        <RowConstraints vgrow="NEVER" />
+                        <RowConstraints vgrow="NEVER" />
+                     </rowConstraints>
+                     <children>
+                        <Label text="Codice:" textFill="#003366">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="campoCodice" promptText="es. F2-A1" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" GridPane.columnIndex="1" />
+
+                        <Label text="Nome:" textFill="#003366" GridPane.rowIndex="1">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="campoNome" promptText="es. Aula Magna" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Edificio:" textFill="#003366" GridPane.rowIndex="2">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="campoEdificio" promptText="es. F2" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Piano:" textFill="#003366" GridPane.rowIndex="3">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="campoPiano" promptText="es. 0" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label text="Capienza:" textFill="#003366" GridPane.rowIndex="4">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="campoCapienza" promptText="es. 120" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                     </children>
+                  </GridPane>
+                  <Label fx:id="labelErrore" textFill="#b91c1c" wrapText="true">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+
+            <!-- Barra bottoni -->
+            <HBox alignment="CENTER_RIGHT" spacing="12.0">
+               <children>
+                  <Button fx:id="btnAnnulla" cancelButton="true" mnemonicParsing="false" onAction="#onAnnulla" style="-fx-background-color: #ffffff; -fx-text-fill: #003366; -fx-font-weight: bold; -fx-border-color: #003366; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 18 8 18; -fx-cursor: hand;" text="Annulla" />
+                  <Button fx:id="btnSalva" defaultButton="true" mnemonicParsing="false" onAction="#onSalva" style="-fx-background-color: #003366; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 9 20 9 20; -fx-cursor: hand;" text="Salva">
+                     <effect>
+                        <DropShadow color="#003366" offsetY="2.0" />
+                     </effect>
+                  </Button>
+               </children>
+            </HBox>
          </children>
-      </GridPane>
-      <Label fx:id="labelErrore" textFill="RED" wrapText="true" />
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="12.0">
-         <children>
-            <Button fx:id="btnAnnulla" mnemonicParsing="false" onAction="#onAnnulla" text="Annulla" />
-            <Button fx:id="btnSalva" mnemonicParsing="false" onAction="#onSalva" text="Salva" />
-         </children>
-      </HBox>
+      </VBox>
    </children>
 </VBox>
