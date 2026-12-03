@@ -145,7 +145,7 @@ public class Docente implements Serializable, Comparable<Docente>{
     }
 
     /*!
-     * @brief Verifica che l'e-mail abbia un formato sintatticamente valido.
+     * @brief Verifica che l'e-mail abbia un formato sintatticamente valido per l'Università di Salerno (@unisa.it).
      *
      * @param[in] email e-mail da controllare.
      *
