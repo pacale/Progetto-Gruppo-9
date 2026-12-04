@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package it.unisa.diem.oop.controllerTest;
+package it.unisa.diem.oop.controller;
 
 import it.unisa.diem.oop.controller.*;
 import it.unisa.diem.oop.model.*;

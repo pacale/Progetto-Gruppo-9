@@ -1,5 +1,5 @@
 
-package it.unisa.diem.oop.serviceTest;
+package it.unisa.diem.oop.service;
 
 import it.unisa.diem.oop.service.ArchivioService;
 import it.unisa.diem.oop.service.GestioneDocenti;
@@ -13,6 +13,8 @@ import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.model.Prenotazione;
 import it.unisa.diem.oop.model.TipoAttivita;
+import it.unisa.diem.oop.service.ArchivioService;
+import it.unisa.diem.oop.service.GestioneDocenti;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
