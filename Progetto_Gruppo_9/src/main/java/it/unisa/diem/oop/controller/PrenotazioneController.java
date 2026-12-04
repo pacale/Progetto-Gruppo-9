@@ -274,7 +274,7 @@ public class PrenotazioneController {
     }
 
     /*!
-     * @brief Converte un testo obbligatorio nel formato HH:mm in LocalTime.
+     * @brief Converte un testo obbligatorio nel formato HH:mm in LocalTime, passaggio da string a LocalTime.
      *
      * @param[in] testo     testo da convertire.
      * @param[in] nomeCampo nome del campo, usato nel messaggio di errore.
@@ -290,7 +290,7 @@ public class PrenotazioneController {
         
         try {
             
-            return LocalTime.parse(testo.trim(), FORMATO_ORA);
+            return LocalTime.parse(testo.trim(), FORMATO_ORA); //Toglie gli spazi all'inizio e alla fine e chiede a Java di leggere il testo secondo FORMATO_ORA
         } catch (DateTimeParseException e) {
             throw new ValidazioneException("Il campo " + nomeCampo + " deve essere nel formato HH:mm (24 ore), ad esempio 09:30.");
         }
