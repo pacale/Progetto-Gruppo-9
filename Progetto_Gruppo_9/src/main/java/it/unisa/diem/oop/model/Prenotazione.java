@@ -79,11 +79,19 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @see validaDati(String, Aula, Docente, TipoAttivita, String, LocalDate, LocalTime, LocalTime)
      */
-    public Prenotazione(String id, String serieId, Aula aula, Docente docente,
-                        TipoAttivita tipoAttivita, String denominazione,
-                        LocalDate data, LocalTime oraInizio, LocalTime oraFine,
-                        LocalDate dataTermineSerie) {
+    public Prenotazione(String id, String serieId, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine,
+                        LocalDate dataTermineSerie) throws ValidazioneException {
         
+        validaDati(id, aula, docente, tipoAttivita, denominazione, data, oraInizio, oraFine);  
+        
+        if ((serieId == null) != (dataTermineSerie == null))
+            
+            throw new ValidazioneException("Identificativo di serie e data di termine devono essere entrambi presenti o entrambi assenti.");
+        
+        if (dataTermineSerie != null && data.isAfter(dataTermineSerie))
+            
+            throw new ValidazioneException("La data dell'occorrenza non può essere successiva alla data di termine della serie.");
+
         
         this.id = id;
         this.serieId = serieId;
