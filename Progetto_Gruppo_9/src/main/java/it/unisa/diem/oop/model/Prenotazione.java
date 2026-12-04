@@ -207,7 +207,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see isAttivaOFutura(LocalDateTime)
      */
     public LocalDateTime getFineDateTime() {
-        throw new UnsupportedOperationException("TODO");
+        return LocalDateTime.of(data, oraFine);
     }
 
     /**
@@ -288,8 +288,10 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalTime, LocalTime)
      */
     public boolean eCompresaIn(LocalDate dataFiltro, LocalTime oraInizioFiltro, LocalTime oraFineFiltro) {
-        if (dataFiltro != null && !data.equals(dataFiltro)) return false;
-        if (oraInizioFiltro == null) return true;   // per precondizione anche oraFineFiltro è null
+        if (dataFiltro != null && !data.equals(dataFiltro)) 
+            return false;
+        if (oraInizioFiltro == null)
+            return true;   // per precondizione anche oraFineFiltro è null
         return !oraInizio.isBefore(oraInizioFiltro) && !oraFine.isAfter(oraFineFiltro);
     }
 
@@ -305,6 +307,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     @Override
     public int compareTo(Prenotazione altra) {
         int c = data.compareTo(altra.data);
+        
         if (c == 0) c = oraInizio.compareTo(altra.oraInizio);
         return c != 0 ? c : id.compareTo(altra.id);
     }
