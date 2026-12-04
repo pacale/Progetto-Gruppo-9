@@ -6,7 +6,13 @@ import it.unisa.diem.oop.exception.DuplicatoException;
 import it.unisa.diem.oop.exception.ElementoNonTrovatoException;
 import it.unisa.diem.oop.exception.OperazioneNonConsentitaException;
 import it.unisa.diem.oop.exception.PersistenzaException;
+import it.unisa.diem.oop.exception.ValidazioneException;
 import it.unisa.diem.oop.model.Docente;
+import it.unisa.diem.oop.model.Prenotazione;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Map;
 
 /**
  * @brief Implementa i casi d'uso UC06–UC10 relativi ai docenti.
@@ -81,9 +87,21 @@ public class GestioneDocenti {
      *
      * @see aggiornaRiferimentiPrenotazioni(String, Docente)
      */
-    public void modifica(String emailOriginale, Docente nuovoDocente)
-            throws ElementoNonTrovatoException, DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+    public void modifica(String emailOriginale, Docente nuovoDocente) throws ElementoNonTrovatoException, DuplicatoException, PersistenzaException {
+        String chiaveOriginale = normalizzaEmail(emailOriginale);
+        Map<String, Docente> docenti = archivio.getDocentiInterni();
+        if (!docenti.containsKey(chiaveOriginale))
+            throw new ElementoNonTrovatoException("Il docente " + chiaveOriginale + " non esiste in archivio.");
+
+        String nuovaEmail = nuovoDocente.getEmail();
+        if (!nuovaEmail.equals(chiaveOriginale) && (docenti.containsKey(nuovaEmail) || isEmailInStorico(nuovaEmail)))
+            throw new DuplicatoException("L'e-mail " + nuovaEmail + " è già associata a un docente.");
+
+        archivio.salvaORollback(() -> {
+            docenti.remove(chiaveOriginale);
+            docenti.put(nuovaEmail, nuovoDocente);
+            aggiornaRiferimentiPrenotazioni(chiaveOriginale, nuovoDocente);
+        });
     }
 
     /*!
@@ -96,8 +114,11 @@ public class GestioneDocenti {
      * @return true se esiste almeno una prenotazione del docente con fine successiva all'istante corrente.
      */
     public boolean hasPrenotazioniAttive(String email) {
-        throw new UnsupportedOperationException("TODO");
+        String chiave = normalizzaEmail(email);
+        LocalDateTime adesso = archivio.getIstanteCorrente();
+        return archivio.getPrenotazioniInterne().stream().anyMatch(p -> p.getDocente().getEmail().equals(chiave) && p.isAttivaOFutura(adesso));
     }
+    
 
     /*!
      * @brief Cancella un docente senza prenotazioni future o in corso.
@@ -117,9 +138,15 @@ public class GestioneDocenti {
      *
      * @see hasPrenotazioniAttive(String)
      */
-    public void cancella(String email)
-            throws ElementoNonTrovatoException, OperazioneNonConsentitaException, PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+    public void cancella(String email) throws ElementoNonTrovatoException, OperazioneNonConsentitaException, PersistenzaException {
+        String chiave = normalizzaEmail(email);
+        if (!archivio.getDocentiInterni().containsKey(chiave))
+            throw new ElementoNonTrovatoException("Il docente " + chiave + " non esiste in archivio.");
+        if (hasPrenotazioniAttive(chiave))
+            throw new OperazioneNonConsentitaException(
+                    "Impossibile cancellare il docente " + chiave + ": ha prenotazioni in corso o future.");
+
+        archivio.salvaORollback(() -> archivio.getDocentiInterni().remove(chiave));
     }
 
     /**
@@ -132,7 +159,9 @@ public class GestioneDocenti {
      * @see it.unisa.diem.oop.model.Docente#compareTo(Docente)
      */
     public List<Docente> elencaOrdinati() {
-        throw new UnsupportedOperationException("TODO");
+        List<Docente> elenco = new ArrayList<>(archivio.getDocentiInterni().values());
+        Collections.sort(elenco);
+        return elenco;
     }
 
     /*!
@@ -150,7 +179,10 @@ public class GestioneDocenti {
      * @see corrispondeAiFiltri(Docente, String, String)
      */
     public List<Docente> cerca(String cognome, String email) {
-        throw new UnsupportedOperationException("TODO");
+         List<Docente> risultato = new ArrayList<>();
+        for (Docente docente : elencaOrdinati())
+            if (corrispondeAiFiltri(docente, cognome, email)) risultato.add(docente);
+        return risultato;
     }
 
     /*!
@@ -163,7 +195,9 @@ public class GestioneDocenti {
      * @return true se l'e-mail è presente solo nello storico delle prenotazioni.
      */
     private boolean isEmailInStorico(String email) {
-        throw new UnsupportedOperationException("TODO");
+        String chiave = normalizzaEmail(email);
+        return !archivio.getDocentiInterni().containsKey(chiave)
+                && archivio.getPrenotazioniInterne().stream().anyMatch(p -> p.getDocente().getEmail().equals(chiave));
     }
 
     /*!
@@ -176,7 +210,7 @@ public class GestioneDocenti {
      * @return e-mail normalizzata, coerente con it.unisa.diem.oop.Docente#getEmail.
      */
     private String normalizzaEmail(String email) {
-        throw new UnsupportedOperationException("TODO");
+        return email.trim().toLowerCase();
     }
 
     /*!
@@ -192,7 +226,16 @@ public class GestioneDocenti {
      * @see it.unisa.diem.oop.model.Prenotazione#conDocente(Docente)
      */
     private void aggiornaRiferimentiPrenotazioni(String emailOriginale, Docente nuovoDocente) {
-        throw new UnsupportedOperationException("TODO");
+        List<Prenotazione> prenotazioni = archivio.getPrenotazioniInterne();
+        for (int i = 0; i < prenotazioni.size(); i++) {
+            Prenotazione p = prenotazioni.get(i);
+            if (!p.getDocente().getEmail().equals(emailOriginale)) continue;
+            try {
+                prenotazioni.set(i, p.conDocente(nuovoDocente));
+            } catch (ValidazioneException e) {
+                throw new IllegalStateException(e);
+            }
+        }
     }
 
     /*!
@@ -207,6 +250,20 @@ public class GestioneDocenti {
      * @return true se docente soddisfa tutti i filtri non null.
      */
     private boolean corrispondeAiFiltri(Docente docente, String cognome, String email) {
-        throw new UnsupportedOperationException("TODO");
+         return contieneIgnorandoMaiuscole(docente.getCognome(), cognome)
+                && contieneIgnorandoMaiuscole(docente.getEmail(), email);
+    }
+
+    /*!
+     * @brief Indica se testo contiene filtro, senza distinguere maiuscole e minuscole.
+     *
+     * @param[in] testo  testo in cui cercare (non null).
+     * @param[in] filtro sottostringa da cercare, oppure null/vuoto per non filtrare.
+     *
+     * @return true se il filtro è assente o è contenuto in testo.
+     */
+    private static boolean contieneIgnorandoMaiuscole(String testo, String filtro) {
+        return filtro == null || filtro.trim().isEmpty()
+                || testo.toLowerCase().contains(filtro.trim().toLowerCase());
     }
 }

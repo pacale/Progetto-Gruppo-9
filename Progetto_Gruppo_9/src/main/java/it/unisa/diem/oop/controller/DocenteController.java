@@ -7,7 +7,7 @@ package it.unisa.diem.oop.controller;
 
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.service.GestioneDocenti;
-
+import it.unisa.diem.oop.exception.DominioException;
 /*!
  * @brief Gestisce le interazioni della sezione Docenti delegando la logica a GestioneDocenti.
  *
@@ -53,7 +53,7 @@ public class DocenteController {
      * @see it.unisa.diem.oop.service.GestioneDocenti#elencaOrdinati()
      */
     public void caricaDocenti() {
-        throw new UnsupportedOperationException("TODO");
+        vista.mostraDocenti(gestioneDocenti.elencaOrdinati());
     }
     
     /*!
@@ -67,7 +67,7 @@ public class DocenteController {
      * @see it.unisa.diem.oop.service.GestioneDocenti#cerca
      */
     public void cercaDocenti(String cognome, String email) {
-        throw new UnsupportedOperationException("TODO");
+        vista.mostraDocenti(gestioneDocenti.cerca(cognome, email));
     }
     
     /*!
@@ -76,7 +76,8 @@ public class DocenteController {
      * @see it.unisa.diem.oop.controller.VistaDocenti#pulisciFiltri()
      */
     public void ripristinaFiltri() {
-        throw new UnsupportedOperationException("TODO");
+        vista.pulisciFiltri();
+        caricaDocenti();    
     }
     
     /*!
@@ -85,7 +86,7 @@ public class DocenteController {
      * @see it.unisa.diem.oop.controller.VistaDocenti#apriFormDocente
      */
     public void apriFormInserimento() {
-        throw new UnsupportedOperationException("TODO");
+        vista.apriFormDocente(null);
     }
     
     /*!
@@ -96,7 +97,11 @@ public class DocenteController {
      * @post se docenteSelezionato è null viene mostrato un errore; altrimenti il form è aperto e precompilato.
      */
     public void apriFormModifica(Docente docenteSelezionato) {
-        throw new UnsupportedOperationException("TODO");
+         if (docenteSelezionato == null) {
+            vistaMessaggi.mostraErrore("Selezionare un docente dalla tabella.");
+            return;
+        }
+        vista.apriFormDocente(docenteSelezionato);
     }
 
     /*!
@@ -110,7 +115,27 @@ public class DocenteController {
      * @see it.unisa.diem.oop.service.GestioneDocenti#cancella
      */
     public void cancellaDocente(Docente docenteSelezionato) {
-        throw new UnsupportedOperationException("TODO");
+        if (docenteSelezionato == null) {
+            vistaMessaggi.mostraErrore("Selezionare un docente dalla tabella.");
+            return;
+        }
+        String email = docenteSelezionato.getEmail();
+        // controllo anticipato: inutile chiedere conferma per un'operazione che verrebbe rifiutata
+        if (gestioneDocenti.hasPrenotazioniAttive(email)) {
+            vistaMessaggi.mostraErrore("Impossibile cancellare il docente " + email + ": ha prenotazioni in corso o future.");
+            return;
+        }
+        if (!vistaMessaggi.chiediConferma("Cancellazione docente",
+                "Confermi la cancellazione del docente " + docenteSelezionato.getCognome() + " "
+                + docenteSelezionato.getNome() + " (" + email + ")?"))
+            return;
+        try {
+            gestioneDocenti.cancella(email);
+            notificaAggiornamentoVista();
+            vistaMessaggi.mostraInfo("Docente " + email + " cancellato.");
+        } catch (DominioException e) {
+            vistaMessaggi.mostraErrore(e.getMessage());
+        }
     }
 
     /*!
@@ -128,13 +153,24 @@ public class DocenteController {
      * @see it.unisa.diem.oop.service.GestioneDocenti#modifica
      */
     public boolean salvaDocente(String emailOriginale, String nome, String cognome, String email) {
-        throw new UnsupportedOperationException("TODO");
+        try {
+            Docente docente = new Docente(email, nome, cognome);
+            if (emailOriginale == null) gestioneDocenti.inserisci(docente);
+            else gestioneDocenti.modifica(emailOriginale, docente);
+            notificaAggiornamentoVista();
+            vistaMessaggi.mostraInfo(emailOriginale == null ? "Docente " + docente.getEmail() + " inserito."
+                                                            : "Docente " + docente.getEmail() + " modificato.");
+            return true;
+        } catch (DominioException e) {
+            vista.mostraErroreForm(e.getMessage());
+            return false;
+        }
     }
 
     /*!
      * @brief Ricarica la tabella dopo un'operazione andata a buon fine.
      */
     private void notificaAggiornamentoVista() {
-        throw new UnsupportedOperationException("TODO");
+        ripristinaFiltri(); 
     }
 }
