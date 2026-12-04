@@ -1,13 +1,18 @@
 package it.unisa.diem.oop.service;
 
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import it.unisa.diem.oop.exception.DuplicatoException;
 import it.unisa.diem.oop.exception.ElementoNonTrovatoException;
 import it.unisa.diem.oop.exception.OperazioneNonConsentitaException;
 import it.unisa.diem.oop.exception.PersistenzaException;
 import it.unisa.diem.oop.exception.ValidazioneException;
 import it.unisa.diem.oop.model.Aula;
+import it.unisa.diem.oop.model.Prenotazione;
 
 /**
  * @brief Implementa i casi d'uso UC01–UC05 relativi alle aule.
@@ -62,7 +67,11 @@ public class GestioneAule {
      * @see isCodiceInStorico(String)
      */
     public void inserisci(Aula aula) throws DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        String codice = aula.getCodice();
+        if (archivio.getAuleInterne().containsKey(codice) || isCodiceInStorico(codice))
+            throw new DuplicatoException("Il codice aula " + codice + " è già in uso.");
+
+        archivio.salvaORollback(() -> archivio.getAuleInterne().put(codice, aula));
     }
 
     /*!
@@ -85,7 +94,20 @@ public class GestioneAule {
      */
     public void modifica(String codiceOriginale, Aula nuovaAula)
             throws ElementoNonTrovatoException, DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        String chiaveOriginale = normalizzaChiave(codiceOriginale);
+        Map<String, Aula> aule = archivio.getAuleInterne();
+        if (!aule.containsKey(chiaveOriginale))
+            throw new ElementoNonTrovatoException("L'aula " + chiaveOriginale + " non esiste in archivio.");
+
+        String nuovoCodice = nuovaAula.getCodice();
+        if (!nuovoCodice.equals(chiaveOriginale) && (aule.containsKey(nuovoCodice) || isCodiceInStorico(nuovoCodice)))
+            throw new DuplicatoException("Il codice aula " + nuovoCodice + " è già in uso.");
+
+        archivio.salvaORollback(() -> {
+            aule.remove(chiaveOriginale);
+            aule.put(nuovoCodice, nuovaAula);
+            aggiornaRiferimentiPrenotazioni(chiaveOriginale, nuovaAula);
+        });
     }
 
     /*!
@@ -100,8 +122,15 @@ public class GestioneAule {
      * @see it.unisa.diem.oop.model.Prenotazione#isAttivaOFutura(java.time.LocalDateTime)
      */
     public boolean hasPrenotazioniAttive(String codice) {
-        throw new UnsupportedOperationException("TODO");
+    String chiave = normalizzaChiave(codice);
+    LocalDateTime adesso = archivio.getIstanteCorrente();
+    for (Prenotazione p : archivio.getPrenotazioniInterne()) {
+        if (p.getAula().getCodice().equals(chiave) && p.isAttivaOFutura(adesso)) {
+            return true;
+        }
     }
+    return false;
+}
 
     /*!
      * @brief Cancella un'aula senza prenotazioni future o in corso.
@@ -123,7 +152,14 @@ public class GestioneAule {
      */
     public void cancella(String codice)
             throws ElementoNonTrovatoException, OperazioneNonConsentitaException, PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        String chiave = normalizzaChiave(codice);
+        if (!archivio.getAuleInterne().containsKey(chiave))
+            throw new ElementoNonTrovatoException("L'aula " + chiave + " non esiste in archivio.");
+        if (hasPrenotazioniAttive(chiave))
+            throw new OperazioneNonConsentitaException(
+                    "Impossibile cancellare l'aula " + chiave + ": ha prenotazioni in corso o future.");
+
+        archivio.salvaORollback(() -> archivio.getAuleInterne().remove(chiave));
     }
 
     /**
@@ -134,7 +170,7 @@ public class GestioneAule {
      * @return nuova lista (eventualmente vuota) delle aule; modificarla non altera l'archivio.
      */
     public List<Aula> elencaTutte() {
-        throw new UnsupportedOperationException("TODO");
+        return new ArrayList<>(archivio.getAuleInterne().values());
     }
 
     /*!
@@ -155,7 +191,13 @@ public class GestioneAule {
      * @see corrispondeAiFiltri(Aula, String, String, Integer)
      */
     public List<Aula> cerca(String nome, String codice, Integer capienzaMinima) throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+        if (capienzaMinima != null && capienzaMinima <= 0)
+            throw new ValidazioneException("La capienza minima deve essere un numero intero maggiore di zero.");
+
+        List<Aula> risultato = new ArrayList<>();
+        for (Aula aula : archivio.getAuleInterne().values())
+            if (corrispondeAiFiltri(aula, nome, codice, capienzaMinima)) risultato.add(aula);
+        return risultato;
     }
 
     /*!
@@ -168,7 +210,7 @@ public class GestioneAule {
      * @return codice normalizzato, coerente con Aula::getCodice.
      */
     private String normalizzaChiave(String codice) {
-        throw new UnsupportedOperationException("TODO");
+        return codice.trim().toUpperCase();
     }
 
     /*!
@@ -185,7 +227,16 @@ public class GestioneAule {
      * @see it.unisa.diem.oop.model.Prenotazione#conAula(Aula)
      */
     private void aggiornaRiferimentiPrenotazioni(String codiceOriginale, Aula nuovaAula) {
-        throw new UnsupportedOperationException("TODO");
+        List<Prenotazione> prenotazioni = archivio.getPrenotazioniInterne();
+        for (int i = 0; i < prenotazioni.size(); i++) {
+            Prenotazione p = prenotazioni.get(i);
+            if (!p.getAula().getCodice().equals(codiceOriginale)) continue;
+            try {
+                prenotazioni.set(i, p.conAula(nuovaAula));
+            } catch (ValidazioneException e) {
+                throw new IllegalStateException(e);   
+            }
+        }
     }
 
     /*!
@@ -201,7 +252,9 @@ public class GestioneAule {
      * @return true se aula soddisfa tutti i filtri non null.
      */
     private boolean corrispondeAiFiltri(Aula aula, String nome, String codice, Integer capienzaMinima) {
-        throw new UnsupportedOperationException("TODO");
+        return contieneIgnorandoMaiuscole(aula.getNome(), nome)
+                && contieneIgnorandoMaiuscole(aula.getCodice(), codice)
+                && (capienzaMinima == null || aula.getCapienza() >= capienzaMinima);
     }
 
     /*!
@@ -216,7 +269,29 @@ public class GestioneAule {
      * @see inserisci(Aula)
      * @see modifica(String, Aula)
      */
-    private boolean isCodiceInStorico(String codice) {
-        throw new UnsupportedOperationException("TODO");
+   private boolean isCodiceInStorico(String codice) {
+    String chiave = normalizzaChiave(codice);
+    if (archivio.getAuleInterne().containsKey(chiave)) {
+        return false;
+    }
+    for (Prenotazione p : archivio.getPrenotazioniInterne()) {
+        if (p.getAula().getCodice().equals(chiave)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+    /*!
+     * @brief Indica se testo contiene filtro, senza distinguere maiuscole e minuscole.
+     *
+     * @param[in] testo  testo in cui cercare (non null).
+     * @param[in] filtro sottostringa da cercare, oppure null/vuoto per non filtrare.
+     *
+     * @return true se il filtro è assente o è contenuto in testo.
+     */
+    private static boolean contieneIgnorandoMaiuscole(String testo, String filtro) {
+        return filtro == null || filtro.trim().isEmpty()
+                || testo.toLowerCase(Locale.ROOT).contains(filtro.trim().toLowerCase(Locale.ROOT));
     }
 }

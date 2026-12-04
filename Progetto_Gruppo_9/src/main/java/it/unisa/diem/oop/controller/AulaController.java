@@ -7,6 +7,7 @@
 
 package it.unisa.diem.oop.controller;
 
+import it.unisa.diem.oop.exception.DominioException;
 import it.unisa.diem.oop.exception.ValidazioneException;
 import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.service.GestioneAule;
@@ -63,7 +64,7 @@ public class AulaController {
      * 
      */
     public void caricaAule() {
-        throw new UnsupportedOperationException("TODO");
+        vista.mostraAule(gestioneAule.elencaTutte());
     }
     
     /*!
@@ -80,7 +81,12 @@ public class AulaController {
      * @see it.unisa.diem.oop.controller.AulaController#parseInteroOpzionale
      */
     public void cercaAule(String nome, String codice, String capienzaMinimaTesto) {
-        throw new UnsupportedOperationException("TODO");
+        try {
+            Integer capienzaMinima = parseInteroOpzionale(capienzaMinimaTesto, "Capienza minima");
+            vista.mostraAule(gestioneAule.cerca(nome, codice, capienzaMinima));
+        } catch (ValidazioneException e) {
+            vistaMessaggi.mostraErrore(e.getMessage());
+        }
     }
     
     /*!
@@ -91,7 +97,8 @@ public class AulaController {
      * @see it.unisa.diem.oop.controller.VistaAule#pulisciFiltri()
      */
     public void ripristinaFiltri() {
-        throw new UnsupportedOperationException("TODO");
+        vista.pulisciFiltri();
+        caricaAule();
     }
     
     /*!
@@ -100,7 +107,7 @@ public class AulaController {
      * @see it.unisa.diem.oop.controller.VistaAule#apriFormAula
      */
     public void apriFormInserimento() {
-        throw new UnsupportedOperationException("TODO");
+        vista.apriFormAula(null);
     }
     
     /*!
@@ -111,7 +118,11 @@ public class AulaController {
      * @post se aulaSelezionata è null viene mostrato un errore; altrimenti il form è aperto e precompilato.
      */
     public void apriFormModifica(Aula aulaSelezionata) {
-        throw new UnsupportedOperationException("TODO");
+        if (aulaSelezionata == null) {
+            vistaMessaggi.mostraErrore("Selezionare un'aula dalla tabella.");
+            return;
+        }
+        vista.apriFormAula(aulaSelezionata);
     }
     
     /*!
@@ -126,7 +137,25 @@ public class AulaController {
      * @see it.unisa.diem.oop.controller.VistaMessaggi#chiediConferma
      */
     public void cancellaAula(Aula aulaSelezionata) {
-        throw new UnsupportedOperationException("TODO");
+        if (aulaSelezionata == null) {
+            vistaMessaggi.mostraErrore("Selezionare un'aula dalla tabella.");
+            return;
+        }
+        String codice = aulaSelezionata.getCodice();
+        // controllo anticipato: inutile chiedere conferma per un'operazione che verrebbe rifiutata
+        if (gestioneAule.hasPrenotazioniAttive(codice)) {
+            vistaMessaggi.mostraErrore("Impossibile cancellare l'aula " + codice + ": ha prenotazioni in corso o future.");
+            return;
+        }
+        if (!vistaMessaggi.chiediConferma("Cancellazione aula", "Confermi la cancellazione dell'aula " + codice + "?"))
+            return;
+        try {
+            gestioneAule.cancella(codice);
+            notificaAggiornamentoVista();
+            vistaMessaggi.mostraInfo("Aula " + codice + " cancellata.");
+        } catch (DominioException e) {
+            vistaMessaggi.mostraErrore(e.getMessage());
+        }
     }
     
     /*!
@@ -150,7 +179,17 @@ public class AulaController {
      * @see it.unisa.diem.oop.view.AulaFormDialog#mostraErroreValidazione
      */
     public boolean salvaAula(String codiceOriginale, String codice, String nome, String edificio, String pianoTesto, String capienzaTesto) {
-        throw new UnsupportedOperationException("TODO");
+        try {
+            Aula aula = new Aula(codice, nome, edificio,parseInteroObbligatorio(pianoTesto, "Piano"),parseInteroObbligatorio(capienzaTesto, "Capienza"));
+            if (codiceOriginale == null) gestioneAule.inserisci(aula);
+            else gestioneAule.modifica(codiceOriginale, aula);
+            notificaAggiornamentoVista();
+            vistaMessaggi.mostraInfo(codiceOriginale == null ? "Aula " + aula.getCodice() + " inserita.": "Aula " + aula.getCodice() + " modificata.");
+            return true;
+        } catch (DominioException e) {
+            vista.mostraErroreForm(e.getMessage());
+            return false;
+        }
     }
     
     /*!
@@ -164,7 +203,7 @@ public class AulaController {
      * @throws ValidazioneException se il testo non vuoto non è un intero.
      */
     private Integer parseInteroOpzionale(String testo, String nomeCampo) throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+        return (testo == null || testo.trim().isEmpty()) ? null : parseInteroObbligatorio(testo, nomeCampo);
     }
 
     /*!
@@ -178,7 +217,13 @@ public class AulaController {
      * @throws ValidazioneException se il testo è vuoto o non è un intero.
      */
     private int parseInteroObbligatorio(String testo, String nomeCampo) throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+        if (testo == null || testo.trim().isEmpty())
+            throw new ValidazioneException("Il campo " + nomeCampo + " è obbligatorio.");
+        try {
+            return Integer.parseInt(testo.trim());
+        } catch (NumberFormatException e) {
+            throw new ValidazioneException("Il campo " + nomeCampo + " deve essere un numero intero.");
+        }
     }
 
     /*!
@@ -187,6 +232,6 @@ public class AulaController {
      * @post la vista mostra lo stato aggiornato dell'archivio.
      */
     private void notificaAggiornamentoVista() {
-        throw new UnsupportedOperationException("TODO");
+        ripristinaFiltri();   // filtri vuoti e tabella completa: la vista resta coerente con l'archivio
     }
 }
