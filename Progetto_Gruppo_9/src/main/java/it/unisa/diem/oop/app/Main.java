@@ -1,9 +1,20 @@
 package it.unisa.diem.oop.app;
 
-import it.unisa.diem.oop.service.ArchivioService;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import it.unisa.diem.oop.controller.AulaController;
+import it.unisa.diem.oop.controller.DocenteController;
+import it.unisa.diem.oop.controller.PrenotazioneController;
+import it.unisa.diem.oop.exception.PersistenzaException;
+import it.unisa.diem.oop.persistence.FileArchivioRepository;
+import it.unisa.diem.oop.service.ArchivioService;
+import it.unisa.diem.oop.service.GestioneAule;
+import it.unisa.diem.oop.service.GestioneDocenti;
+import it.unisa.diem.oop.service.GestionePrenotazioni;
+import it.unisa.diem.oop.view.MainFrame;
 import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 
@@ -35,7 +46,7 @@ public class Main extends Application{
      */
     @Override
     public void start(Stage primaryStage) {
-        throw new UnsupportedOperationException("TODO");
+        costruisciECollegaApplicazione(inizializzaArchivio(), primaryStage);
     }
     
     /**
@@ -44,7 +55,9 @@ public class Main extends Application{
      * @throws PersistenzaException se il file è illeggibile o malformato.
      */
     private ArchivioService inizializzaArchivio() {
-        throw new UnsupportedOperationException("TODO");
+        ArchivioService archivio = new ArchivioService(new FileArchivioRepository(PERCORSO_ARCHIVIO_DEFAULT));
+        archivio.caricaDatiIniziali();
+        return archivio;
     }
     
     /**
@@ -53,7 +66,26 @@ public class Main extends Application{
      * @param primaryStage stage primario JavaFX.
      */
     private void costruisciECollegaApplicazione(ArchivioService archivioService, Stage primaryStage) {
-        throw new UnsupportedOperationException("TODO");
+        GestioneAule gestioneAule = new GestioneAule(archivioService);
+        GestioneDocenti gestioneDocenti = new GestioneDocenti(archivioService);
+        GestionePrenotazioni gestionePrenotazioni = new GestionePrenotazioni(archivioService);
+
+        MainFrame finestra = new MainFrame(primaryStage);
+        AulaController aulaController = new AulaController(gestioneAule, finestra, finestra.getAulaPanel());
+        DocenteController docenteController = new DocenteController(gestioneDocenti, finestra, finestra.getDocentiPanel());
+        PrenotazioneController prenotazioneController = new PrenotazioneController(gestionePrenotazioni,gestioneAule, gestioneDocenti, finestra, finestra.getPrenotazioniPanel(), finestra.getDisponibilitaPanel());
+
+        finestra.getAulaPanel().setController(aulaController);
+        finestra.getDocentiPanel().setController(docenteController);
+        finestra.getPrenotazioniPanel().setController(prenotazioneController);
+        finestra.getDisponibilitaPanel().setController(prenotazioneController);
+        
+        finestra.setAzioneAllaSelezionePrenotazioni(prenotazioneController::ripristinaFiltri);
+
+        aulaController.caricaAule();
+        docenteController.caricaDocenti();
+        prenotazioneController.caricaPrenotazioni();
+        finestra.mostra();
     }
     
     /**
@@ -61,6 +93,10 @@ public class Main extends Application{
      * @param messaggio descrizione dell'errore da visualizzare all'utente.
      */
     private void mostraErroreAvvio(String messaggio) {
-        throw new UnsupportedOperationException("TODO");
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Errore di avvio");
+        alert.setHeaderText("Impossibile caricare l'archivio");
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 }
