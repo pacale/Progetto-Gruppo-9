@@ -6,7 +6,7 @@ import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/*
+/**
  * @brief Test unitari della classe Docente.
  */
 public class DocenteTest {
@@ -22,27 +22,27 @@ public class DocenteTest {
 
     @Test
     public void nomeOCognomeVuotiNonValidi() {
-        assertThrows(ValidazioneException.class, () -> new Docente("m.rossi@unisa.it", null, "Rossi"));
-        assertThrows(ValidazioneException.class, () -> new Docente("m.rossi@unisa.it", " ", "Rossi"));
-        assertThrows(ValidazioneException.class, () -> new Docente("m.rossi@unisa.it", "Mario", null));
-        assertThrows(ValidazioneException.class, () -> new Docente("m.rossi@unisa.it", "Mario", ""));
+        assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@unisa.it", null, "Capuano"));
+        assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@unisa.it", " ", "Capuano"));
+        assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@unisa.it", "Nicola", null));
+        assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@unisa.it", "Nicola", ""));
     }
 
     @Test
     public void emailNonUnisaONonFormataNonValida() {
-        assertThrows(ValidazioneException.class, () -> new Docente(null, "Mario", "Rossi"));
-        assertThrows(ValidazioneException.class, () -> new Docente("", "Mario", "Rossi"));
-        assertThrows(ValidazioneException.class, () -> new Docente("m.rossi@gmail.com", "Mario", "Rossi"));
-        assertThrows(ValidazioneException.class, () -> new Docente("m.rossi@unisa.it.com", "Mario", "Rossi"));
-        assertThrows(ValidazioneException.class, () -> new Docente("@unisa.it", "Mario", "Rossi"));
-        assertThrows(ValidazioneException.class, () -> new Docente("m rossi@unisa.it", "Mario", "Rossi"));
-        assertThrows(ValidazioneException.class, () -> new Docente("m.rossiunisa.it", "Mario", "Rossi"));
+        assertThrows(ValidazioneException.class, () -> new Docente(null, "Nicola", "Capuano"));
+        assertThrows(ValidazioneException.class, () -> new Docente("", "Nicola", "Capuano"));
+        assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@gmail.com", "Nicola", "Capuano"));
+        assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@unisa.it.com", "Nicola", "Capuano"));
+        assertThrows(ValidazioneException.class, () -> new Docente("@unisa.it", "Nicola", "Capuano"));
+        assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@unisa.it", "Nicola", "Capuano"));
+        assertThrows(ValidazioneException.class, () -> new Docente("n. capuanounisa.it", "Nicola", "Capuano"));
     }
 
     @Test
     public void docentiConStessaEmailIgnorandoMaiuscoleSonoUguali() throws ValidazioneException {
-        Docente a = new Docente("m.rossi@unisa.it", "Mario", "Rossi");
-        Docente b = new Docente("M.ROSSI@unisa.it", "Marco", "Bianchi");
+        Docente a = new Docente("n.capuano@unisa.it", "Nicola", "Capuano");
+        Docente b = new Docente("N.CAPUANO@unisa.it", "Nicola", "Capuano");
 
         assertEquals(a, b);
         assertEquals(b, a);
@@ -51,7 +51,7 @@ public class DocenteTest {
 
     @Test
     public void docentiConEmailDiversaNonSonoUguali() throws ValidazioneException {
-        assertNotEquals(new Docente("m.rossi@unisa.it", "Mario", "Rossi"), new Docente("l.rossi@unisa.it", "Mario", "Rossi"));
+        assertNotEquals(new Docente("n.capuano@unisa.it", "Nicola", "Capuano"), new Docente("l.rossi@unisa.it", "Nicola", "Capuano"));
     }
 
     @Test

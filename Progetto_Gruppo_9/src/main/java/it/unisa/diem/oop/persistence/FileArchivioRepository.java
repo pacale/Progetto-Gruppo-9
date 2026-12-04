@@ -6,6 +6,17 @@ import it.unisa.diem.oop.exception.PersistenzaException;
 import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.model.Prenotazione;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 
 /**
  * @brief Legge e scrive aule, docenti e prenotazioni su un file locale.
@@ -23,8 +34,24 @@ public class FileArchivioRepository implements ArchivioRepository {
 
     /** @brief Percorso del file di archivio sul disco locale. */
     private final Path percorsoFile;
+    
+     /**
+     * @brief Contenuto serializzato del file: i tre elenchi salvati insieme in un'unica scrittura.
+     */
+    private static final class Snapshot implements Serializable {
+        private static final long serialVersionUID = 1L;
+        private final ArrayList<Aula> aule;
+        private final ArrayList<Docente> docenti;
+        private final ArrayList<Prenotazione> prenotazioni;
 
-    /**
+        private Snapshot(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni) {
+            this.aule = new ArrayList<>(aule);
+            this.docenti = new ArrayList<>(docenti);
+            this.prenotazioni = new ArrayList<>(prenotazioni);
+        }
+    }
+    
+    /*!
      * @brief Crea un repository associato al file indicato.
      *
      * Il costruttore non accede al disco: il file viene letto solo dai metodi carica*.
@@ -61,7 +88,8 @@ public class FileArchivioRepository implements ArchivioRepository {
      */
     @Override
     public List<Aula> caricaAule() throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        Snapshot snapshot = (Snapshot) leggiSnapshotDaFile();
+        return snapshot == null ? new ArrayList<>() : new ArrayList<>(snapshot.aule);
     }
 
     /**
@@ -79,7 +107,8 @@ public class FileArchivioRepository implements ArchivioRepository {
      */
     @Override
     public List<Docente> caricaDocenti() throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        Snapshot snapshot = (Snapshot) leggiSnapshotDaFile();
+        return snapshot == null ? new ArrayList<>() : new ArrayList<>(snapshot.docenti);
     }
 
     /**
@@ -97,10 +126,11 @@ public class FileArchivioRepository implements ArchivioRepository {
      */
     @Override
     public List<Prenotazione> caricaPrenotazioni() throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        Snapshot snapshot = (Snapshot) leggiSnapshotDaFile();
+        return snapshot == null ? new ArrayList<>() : new ArrayList<>(snapshot.prenotazioni);
     }
 
-    /**
+    /*!
      * @brief Salva sul file, in modo atomico, lo stato completo dell'archivio.
      *
      * @param[in] aule         elenco completo delle aule da salvare.
@@ -117,9 +147,8 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @see scriviAtomicamente(Path, Object)
      */
     @Override
-    public void salvaTutto(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni)
-            throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+    public void salvaTutto(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni) throws PersistenzaException {
+        scriviAtomicamente(percorsoFile, new Snapshot(aule, docenti, prenotazioni));
     }
 
     /**
@@ -135,7 +164,19 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @see verificaLeggibilitaFile(Path)
      */
     private Object leggiSnapshotDaFile() throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        if (!Files.exists(percorsoFile)) return null;
+        verificaLeggibilitaFile(percorsoFile);
+
+        Object letto;
+        try (ObjectInputStream ois= new ObjectInputStream(new BufferedInputStream(new FileInputStream(percorsoFile.toFile())))) {
+            letto = ois.readObject();
+        }catch (IOException | ClassNotFoundException e) {
+            throw new PersistenzaException("Il file di archivio " + percorsoFile + " è danneggiato o non è un archivio valido.", e);
+        }
+        
+        if (!(letto instanceof Snapshot))
+            throw new PersistenzaException("Il file di archivio " + percorsoFile + " non contiene un archivio valido.");
+        return letto;
     }
 
     /**
@@ -151,7 +192,23 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @throws PersistenzaException se la scrittura o la rinomina falliscono.
      */
     private void scriviAtomicamente(Path destinazione, Object contenuto) throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        Path cartella = destinazione.toAbsolutePath().getParent();
+        Path temporaneo = null;
+        try {
+            // il temporaneo sta nella stessa cartella: la rinomina resta sullo stesso file system
+            temporaneo = Files.createTempFile(cartella, destinazione.getFileName().toString(), ".tmp");
+            try (ObjectOutputStream out = new ObjectOutputStream(new BufferedOutputStream(Files.newOutputStream(temporaneo)))) {
+                out.writeObject(contenuto);
+            }
+            try {
+                Files.move(temporaneo, destinazione, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(temporaneo, destinazione, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            eliminaSilenziosamente(temporaneo);
+            throw new PersistenzaException("Impossibile salvare l'archivio su " + destinazione + ".", e);
+        }
     }
 
     /**
@@ -165,6 +222,21 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @throws PersistenzaException se il file esiste ma non è leggibile o non è un file regolare.
      */
     private void verificaLeggibilitaFile(Path percorso) throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        if (Files.exists(percorso) && (!Files.isRegularFile(percorso) || !Files.isReadable(percorso)))
+            throw new PersistenzaException("Il file di archivio " + percorso + " non è un file leggibile.");
+    }
+    
+    /**
+     * @brief Elimina il file temporaneo rimasto dopo una scrittura fallita, ignorando ulteriori errori.
+     *
+     * @param[in] file file da eliminare, oppure null.
+     */
+    private void eliminaSilenziosamente(Path file) {
+        if (file == null) return;
+        try {
+            Files.deleteIfExists(file);
+        } catch (IOException ex) {
+           
+        }
     }
 }

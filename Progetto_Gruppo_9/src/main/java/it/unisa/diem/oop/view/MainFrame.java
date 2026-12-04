@@ -102,6 +102,19 @@ public class MainFrame extends BorderPane implements VistaMessaggi {
         primaryStage.setTitle(TITOLO_APPLICAZIONE);
         primaryStage.show();
     }
+    
+    /*!
+     * @brief Registra l'azione da eseguire ogni volta che l'utente apre la scheda Prenotazioni.
+     *
+     * @param[in] azione azione da eseguire (di norma il ricaricamento di elenco e selettori di filtro).
+     *
+     * @pre azione != null
+     */
+    public void setAzioneAllaSelezionePrenotazioni(Runnable azione) {
+        tabPrenotazioni.setOnSelectionChanged(evento -> {
+            if (tabPrenotazioni.isSelected()) azione.run();
+        });
+    }
 
     public Stage getPrimaryStage(){ 
         return primaryStage; 
@@ -118,9 +131,7 @@ public class MainFrame extends BorderPane implements VistaMessaggi {
     public DisponibilitaPanel getDisponibilitaPanel(){ 
         return disponibilitaPanel; 
     }
-
-    // ---------------- VistaMessaggi ----------------
-
+    
     /*!
      * @brief Mostra un Alert di errore e attende che l'utente lo chiuda.
      *
