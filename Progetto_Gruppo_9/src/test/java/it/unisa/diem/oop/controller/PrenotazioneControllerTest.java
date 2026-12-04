@@ -19,6 +19,7 @@ import it.unisa.diem.oop.service.ArchivioService;
 import it.unisa.diem.oop.service.GestioneAule;
 import it.unisa.diem.oop.service.GestioneDocenti;
 import it.unisa.diem.oop.service.GestionePrenotazioni;
+import it.unisa.diem.oop.service.RepositoryInMemoria;
 import java.util.*;
 import java.time.*;
 import org.junit.jupiter.api.*;

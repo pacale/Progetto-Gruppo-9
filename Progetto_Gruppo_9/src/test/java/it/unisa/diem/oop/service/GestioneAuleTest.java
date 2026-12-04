@@ -9,6 +9,8 @@ import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.model.Prenotazione;
 import it.unisa.diem.oop.model.TipoAttivita;
+import it.unisa.diem.oop.service.ArchivioService;
+import it.unisa.diem.oop.service.GestioneAule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
