@@ -40,8 +40,7 @@ public class ArchivioServiceTest {
         archivio = new ArchivioService(repository, RepositoryInMemoria.orologioAlle(ADESSO));
         aula = new Aula("p3", "Aula P3", "E", 0, 100);
         docente = new Docente("M.Rossi@unisa.it", "Mario", "Rossi");
-        prenotazione = new Prenotazione("1", null, aula, docente, TipoAttivita.LEZIONE, "Analisi I",
-                                        LocalDate.of(2026, 12, 3), LocalTime.of(9, 0), LocalTime.of(11, 0), null);
+        prenotazione = new Prenotazione("1", null, aula, docente, TipoAttivita.LEZIONE, "Analisi I", LocalDate.of(2026, 12, 3), LocalTime.of(9, 0), LocalTime.of(11, 0), null);
     }
 
     @Test
@@ -100,8 +99,7 @@ public class ArchivioServiceTest {
         java.util.Map<String, Aula> riferimento = archivio.getAuleInterne();
         repository.fallisciSalvataggio = true;
 
-        assertThrows(PersistenzaException.class,
-                     () -> archivio.salvaORollback(() -> riferimento.put(aula.getCodice(), aula)));
+        assertThrows(PersistenzaException.class, () -> archivio.salvaORollback(() -> riferimento.put(aula.getCodice(), aula)));
 
         assertSame(riferimento, archivio.getAuleInterne());
         assertTrue(riferimento.isEmpty());

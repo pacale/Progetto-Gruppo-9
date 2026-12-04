@@ -105,9 +105,11 @@ public class ArchivioService {
         List<Prenotazione> prenotazioniLette = repository.caricaPrenotazioni();
 
         aule.clear();
-        for (Aula a : auleLette) aule.put(a.getCodice(), a);
+        for (Aula a : auleLette) 
+            aule.put(a.getCodice(), a);
         docenti.clear();
-        for (Docente d : docentiLetti) docenti.put(d.getEmail(), d);
+        for (Docente d : docentiLetti) 
+            docenti.put(d.getEmail(), d);
         prenotazioni.clear();
         prenotazioni.addAll(prenotazioniLette);
     }
@@ -233,8 +235,7 @@ public class ArchivioService {
      *
      * @see salvaORollback(Runnable)
      */
-    private void ripristinaBackup(Map<String, Aula> backupAule, Map<String, Docente> backupDocenti,
-                                  List<Prenotazione> backupPrenotazioni) {
+    private void ripristinaBackup(Map<String, Aula> backupAule, Map<String, Docente> backupDocenti, List<Prenotazione> backupPrenotazioni) {
         aule.clear();
         aule.putAll(backupAule);
         docenti.clear();

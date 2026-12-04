@@ -57,8 +57,7 @@ public class GestioneDocentiTest {
     }
 
     private Prenotazione prenotazione(String id, Docente docente, LocalDate data) throws ValidazioneException {
-        return new Prenotazione(id, null, p3, docente, TipoAttivita.LEZIONE, "Analisi I",
-                                data, LocalTime.of(9, 0), LocalTime.of(11, 0), null);
+        return new Prenotazione(id, null, p3, docente, TipoAttivita.LEZIONE, "Analisi I", data, LocalTime.of(9, 0), LocalTime.of(11, 0), null);
     }
 
     private void conPrenotazioni(Prenotazione... prenotazioni) throws PersistenzaException {
@@ -94,8 +93,7 @@ public class GestioneDocentiTest {
         Docente cancellato = new Docente("x.neri@unisa.it", "Xeno", "Neri");
         conPrenotazioni(prenotazione("1", cancellato, IERI));
 
-        assertThrows(DuplicatoException.class,
-                     () -> gestione.inserisci(new Docente("X.Neri@unisa.it", "Altro", "Neri")));
+        assertThrows(DuplicatoException.class, () -> gestione.inserisci(new Docente("X.Neri@unisa.it", "Altro", "Neri")));
     }
 
     @Test
@@ -150,9 +148,7 @@ public class GestioneDocentiTest {
     public void cercaPerCognomeIgnorandoMaiuscoleMantieneLOrdine() throws Exception {
         gestione.inserisci(new Docente("p.rossini@unisa.it", "Paolo", "Rossini"));
 
-        assertEquals(Arrays.asList("Rossi", "Rossini"),
-                     Arrays.asList(gestione.cerca("ROSS", null).get(0).getCognome(),
-                                   gestione.cerca("ROSS", null).get(1).getCognome()));
+        assertEquals(Arrays.asList("Rossi", "Rossini"), Arrays.asList(gestione.cerca("ROSS", null).get(0).getCognome(), gestione.cerca("ROSS", null).get(1).getCognome()));
     }
 
     @Test

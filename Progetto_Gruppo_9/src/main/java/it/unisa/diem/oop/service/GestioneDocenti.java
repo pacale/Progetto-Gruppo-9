@@ -97,11 +97,7 @@ public class GestioneDocenti {
         if (!nuovaEmail.equals(chiaveOriginale) && (docenti.containsKey(nuovaEmail) || isEmailInStorico(nuovaEmail)))
             throw new DuplicatoException("L'e-mail " + nuovaEmail + " è già associata a un docente.");
 
-        archivio.salvaORollback(() -> {
-            docenti.remove(chiaveOriginale);
-            docenti.put(nuovaEmail, nuovoDocente);
-            aggiornaRiferimentiPrenotazioni(chiaveOriginale, nuovoDocente);
-        });
+        archivio.salvaORollback(() -> { docenti.remove(chiaveOriginale); docenti.put(nuovaEmail, nuovoDocente); aggiornaRiferimentiPrenotazioni(chiaveOriginale, nuovoDocente); });
     }
 
     /*!
@@ -114,10 +110,15 @@ public class GestioneDocenti {
      * @return true se esiste almeno una prenotazione del docente con fine successiva all'istante corrente.
      */
     public boolean hasPrenotazioniAttive(String email) {
-        String chiave = normalizzaEmail(email);
-        LocalDateTime adesso = archivio.getIstanteCorrente();
-        return archivio.getPrenotazioniInterne().stream().anyMatch(p -> p.getDocente().getEmail().equals(chiave) && p.isAttivaOFutura(adesso));
+    String chiave = normalizzaEmail(email);
+    LocalDateTime adesso = archivio.getIstanteCorrente();
+    for (Prenotazione p : archivio.getPrenotazioniInterne()) {
+        if (p.getDocente().getEmail().equals(chiave) && p.isAttivaOFutura(adesso)) {
+            return true;
+        }
     }
+    return false;
+}
     
 
     /*!
@@ -143,8 +144,7 @@ public class GestioneDocenti {
         if (!archivio.getDocentiInterni().containsKey(chiave))
             throw new ElementoNonTrovatoException("Il docente " + chiave + " non esiste in archivio.");
         if (hasPrenotazioniAttive(chiave))
-            throw new OperazioneNonConsentitaException(
-                    "Impossibile cancellare il docente " + chiave + ": ha prenotazioni in corso o future.");
+            throw new OperazioneNonConsentitaException("Impossibile cancellare il docente " + chiave + ": ha prenotazioni in corso o future.");
 
         archivio.salvaORollback(() -> archivio.getDocentiInterni().remove(chiave));
     }
@@ -196,8 +196,15 @@ public class GestioneDocenti {
      */
     private boolean isEmailInStorico(String email) {
         String chiave = normalizzaEmail(email);
-        return !archivio.getDocentiInterni().containsKey(chiave)
-                && archivio.getPrenotazioniInterne().stream().anyMatch(p -> p.getDocente().getEmail().equals(chiave));
+        if (archivio.getDocentiInterni().containsKey(chiave)) {
+            return false;
+        }
+        for (Prenotazione p : archivio.getPrenotazioniInterne()) {
+            if (p.getDocente().getEmail().equals(chiave)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /*!
@@ -250,8 +257,7 @@ public class GestioneDocenti {
      * @return true se docente soddisfa tutti i filtri non null.
      */
     private boolean corrispondeAiFiltri(Docente docente, String cognome, String email) {
-         return contieneIgnorandoMaiuscole(docente.getCognome(), cognome)
-                && contieneIgnorandoMaiuscole(docente.getEmail(), email);
+         return contieneIgnorandoMaiuscole(docente.getCognome(), cognome) && contieneIgnorandoMaiuscole(docente.getEmail(), email);
     }
 
     /*!
@@ -263,7 +269,6 @@ public class GestioneDocenti {
      * @return true se il filtro è assente o è contenuto in testo.
      */
     private static boolean contieneIgnorandoMaiuscole(String testo, String filtro) {
-        return filtro == null || filtro.trim().isEmpty()
-                || testo.toLowerCase().contains(filtro.trim().toLowerCase());
+        return filtro == null || filtro.trim().isEmpty() || testo.toLowerCase().contains(filtro.trim().toLowerCase());
     }
 }

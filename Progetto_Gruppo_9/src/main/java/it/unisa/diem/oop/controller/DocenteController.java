@@ -120,14 +120,11 @@ public class DocenteController {
             return;
         }
         String email = docenteSelezionato.getEmail();
-        // controllo anticipato: inutile chiedere conferma per un'operazione che verrebbe rifiutata
         if (gestioneDocenti.hasPrenotazioniAttive(email)) {
             vistaMessaggi.mostraErrore("Impossibile cancellare il docente " + email + ": ha prenotazioni in corso o future.");
             return;
         }
-        if (!vistaMessaggi.chiediConferma("Cancellazione docente",
-                "Confermi la cancellazione del docente " + docenteSelezionato.getCognome() + " "
-                + docenteSelezionato.getNome() + " (" + email + ")?"))
+        if (!vistaMessaggi.chiediConferma("Cancellazione docente", "Confermi la cancellazione del docente " + docenteSelezionato.getCognome() + " " + docenteSelezionato.getNome() + " (" + email + ")?"))
             return;
         try {
             gestioneDocenti.cancella(email);
@@ -158,8 +155,7 @@ public class DocenteController {
             if (emailOriginale == null) gestioneDocenti.inserisci(docente);
             else gestioneDocenti.modifica(emailOriginale, docente);
             notificaAggiornamentoVista();
-            vistaMessaggi.mostraInfo(emailOriginale == null ? "Docente " + docente.getEmail() + " inserito."
-                                                            : "Docente " + docente.getEmail() + " modificato.");
+            vistaMessaggi.mostraInfo(emailOriginale == null ? "Docente " + docente.getEmail() + " inserito." : "Docente " + docente.getEmail() + " modificato.");
             return true;
         } catch (DominioException e) {
             vista.mostraErroreForm(e.getMessage());

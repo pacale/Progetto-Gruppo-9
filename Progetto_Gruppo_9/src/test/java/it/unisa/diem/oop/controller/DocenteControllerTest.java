@@ -33,9 +33,10 @@ public class DocenteControllerTest {
         rossi = new Docente("m.rossi@unisa.it", "Mario", "Rossi");
         bianchi = new Docente("l.bianchi@unisa.it", "Luca", "Bianchi");
         repository.docenti.addAll(Arrays.asList(rossi, bianchi));
-        ArchivioService archivio = new ArchivioService(repository,
-                RepositoryInMemoria.orologioAlle(LocalDateTime.of(2026, 12, 3, 12, 0)));
+        
+        ArchivioService archivio = new ArchivioService(repository, RepositoryInMemoria.orologioAlle(LocalDateTime.of(2026, 12, 3, 12, 0)));
         archivio.caricaDatiIniziali();
+        
         gestione = new GestioneDocenti(archivio);
         viste = new VisteFinte();
         controller = new DocenteController(gestione, viste, viste);
