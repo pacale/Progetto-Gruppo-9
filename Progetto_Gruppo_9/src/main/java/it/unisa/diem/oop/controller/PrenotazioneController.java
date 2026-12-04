@@ -5,17 +5,14 @@
  */
 package it.unisa.diem.oop.controller;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-import it.unisa.diem.oop.exception.ValidazioneException;
-import it.unisa.diem.oop.model.Aula;
-import it.unisa.diem.oop.model.Docente;
-import it.unisa.diem.oop.model.Prenotazione;
-import it.unisa.diem.oop.model.TipoAttivita;
-import it.unisa.diem.oop.service.GestioneAule;
-import it.unisa.diem.oop.service.GestioneDocenti;
-import it.unisa.diem.oop.service.GestionePrenotazioni;
-
+import java.time.*;
+import it.unisa.diem.oop.exception.*;
+import it.unisa.diem.oop.model.*;
+import it.unisa.diem.oop.service.*;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+import java.util.*;
 
 /*!
  * @brief Gestisce ricerca disponibilità, inserimento, filtro e cancellazione delle prenotazioni.
@@ -32,6 +29,11 @@ import it.unisa.diem.oop.service.GestionePrenotazioni;
  * @see it.unisa.diem.oop.controller.VistaDisponibilita
  */
 public class PrenotazioneController {
+
+    /// @brief Formato HH:mm a 24 ore; STRICT rifiuta valori come "24:00" o "9:5".
+    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(ResolverStyle.STRICT);
+    /// @brief Formato delle date nei messaggi per l'utente.
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     /// @brief Servizio con la logica applicativa sulle prenotazioni. 
     private final GestionePrenotazioni gestionePrenotazioni;
@@ -73,7 +75,7 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.controller.PrenotazioneController#aggiornaSelettoriEFiltri()
      */
     public void caricaPrenotazioni() {
-        throw new UnsupportedOperationException("TODO");
+        aggiornaSelettoriEFiltri();
     }
 
     /*!
@@ -91,7 +93,17 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate
      */
     public void filtraPrenotazioni(String codiceAula, String emailDocente, LocalDate data, String oraInizioTesto, String oraFineTesto) {
-        throw new UnsupportedOperationException("TODO");
+         try {
+             
+            LocalTime inizio = parseOraOpzionale(oraInizioTesto, "Ora inizio fascia");
+            LocalTime fine = parseOraOpzionale(oraFineTesto, "Ora fine fascia");
+            
+            vistaPrenotazioni.mostraPrenotazioni(gestionePrenotazioni.elencaFiltrate(codiceAula, emailDocente, data, inizio, fine));
+            
+        } catch (ValidazioneException e) {
+            
+            vistaMessaggi.mostraErrore(e.getMessage());
+        }
     }
 
     /*!
@@ -100,7 +112,9 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.controller.VistaPrenotazioni#pulisciFiltri()
      */
     public void ripristinaFiltri() {
-        throw new UnsupportedOperationException("TODO");
+        
+        vistaPrenotazioni.pulisciFiltri();
+        aggiornaSelettoriEFiltri();
     }
 
     /*!
@@ -117,7 +131,13 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#cercaAuleDisponibili
      */
     public void cercaAuleDisponibili(LocalDate data, String oraInizioTesto, String oraFineTesto, String capienzaMinimaTesto) {
-        throw new UnsupportedOperationException("TODO");
+        try {
+            vistaDisponibilita.mostraAuleDisponibili(gestionePrenotazioni.cercaAuleDisponibili(data, parseOra(oraInizioTesto, "Ora di inizio"), parseOra(oraFineTesto, "Ora di fine"), parseCapienzaOpzionale(capienzaMinimaTesto)));
+            
+        } catch (ValidazioneException e) {
+            
+            vistaMessaggi.mostraErrore(e.getMessage());
+        }
     }
 
     /*!
@@ -128,7 +148,15 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.controller.VistaPrenotazioni#apriFormPrenotazione
      */
     public void apriFormInserimento() {
-        throw new UnsupportedOperationException("TODO");
+        
+        List<Aula> aule = gestioneAule.elencaTutte();
+        List<Docente> docenti = gestioneDocenti.elencaOrdinati();
+        
+        if (aule.isEmpty() || docenti.isEmpty()) {
+            vistaMessaggi.mostraErrore("Per inserire una prenotazione serve almeno un'aula e almeno un docente in archivio.");
+            return;
+        }
+        vistaPrenotazioni.apriFormPrenotazione(aule, docenti);
     }
 
     /*!
@@ -145,7 +173,52 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.controller.VistaPrenotazioni#chiediModalitaCancellazioneSerie
      */
     public void cancellaPrenotazione(Prenotazione prenotazioneSelezionata) {
-        throw new UnsupportedOperationException("TODO");
+        
+        if (prenotazioneSelezionata == null) {
+            vistaMessaggi.mostraErrore("Selezionare una prenotazione dalla tabella.");
+            return;
+        }
+        
+        Prenotazione p = prenotazioneSelezionata;
+        
+        try {
+            String esito;
+            
+            if (!p.isRicorrente()) {
+                
+                if (!vistaMessaggi.chiediConferma("Cancellazione prenotazione", "Confermi la cancellazione di \"" + p.getDenominazione() + "\" del " + p.getData().format(FORMATO_DATA) + "?")){
+                    return;
+                }
+                
+                gestionePrenotazioni.cancellaSingola(p.getId());
+                esito = "Prenotazione cancellata.";
+                
+            } else {
+                
+                switch (vistaPrenotazioni.chiediModalitaCancellazioneSerie(p)) {
+                    case SOLO_OCCORRENZA:
+                        gestionePrenotazioni.cancellaSingola(p.getId());
+                        esito = "Occorrenza del " + p.getData().format(FORMATO_DATA) + " cancellata.";
+                        break;
+                        
+                    case OCCORRENZE_SUCCESSIVE:
+                        
+                        int numero = gestionePrenotazioni.cancellaSerieDaData(p.getSerieId(), p.getData());
+                        esito = "Cancellate " + numero + " occorrenze della serie.";
+                        break;
+                        
+                    default:
+                        return;   // ANNULLA
+                        
+                }
+            }
+            
+            ripristinaFiltri();
+            vistaMessaggi.mostraInfo(esito);
+        } catch (DominioException e) {
+            
+            vistaMessaggi.mostraErrore(e.getMessage());
+        }
     }
 
     /*!
@@ -171,7 +244,33 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#inserisciRicorrente
      */
     public boolean salvaPrenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, String oraInizioTesto, String oraFineTesto, boolean ricorrente, LocalDate dataTermine) {
-        throw new UnsupportedOperationException("TODO");
+        
+        try {
+            
+            if (aula == null || docente == null){
+                throw new ValidazioneException("Selezionare un'aula e un docente.");
+            
+            }
+            LocalTime inizio = parseOra(oraInizioTesto, "Ora di inizio");
+            LocalTime fine = parseOra(oraFineTesto, "Ora di fine");
+            
+            String esito;
+            if (ricorrente) {
+                
+                int numero = gestionePrenotazioni.inserisciRicorrente(aula.getCodice(), docente.getEmail(), tipoAttivita, denominazione, data, dataTermine, inizio, fine).size();
+                esito = "Serie settimanale registrata: " + numero + " occorrenze.";
+            } else {
+                gestionePrenotazioni.inserisciSingola(aula.getCodice(), docente.getEmail(),
+                        tipoAttivita, denominazione, data, inizio, fine);
+                esito = "Prenotazione registrata.";
+            }
+            ripristinaFiltri();
+            vistaMessaggi.mostraInfo(esito);
+            return true;
+        } catch (DominioException e) {
+            vistaPrenotazioni.mostraErroreForm(e.getMessage());
+            return false;
+        }
     }
 
     /*!
@@ -185,7 +284,16 @@ public class PrenotazioneController {
      * @throws ValidazioneException se il testo è vuoto o non rispetta il formato HH:mm (24 ore).
      */
     private LocalTime parseOra(String testo, String nomeCampo) throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+        
+        if (testo == null || testo.trim().isEmpty())
+            throw new ValidazioneException("Il campo " + nomeCampo + " è obbligatorio.");
+        
+        try {
+            
+            return LocalTime.parse(testo.trim(), FORMATO_ORA);
+        } catch (DateTimeParseException e) {
+            throw new ValidazioneException("Il campo " + nomeCampo + " deve essere nel formato HH:mm (24 ore), ad esempio 09:30.");
+        }
     }
 
     /*!
@@ -201,7 +309,7 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.controller.PrenotazioneController#parseOra
      */
     private LocalTime parseOraOpzionale(String testo, String nomeCampo) throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+        return (testo == null || testo.trim().isEmpty()) ? null : parseOra(testo, nomeCampo);
     }
 
     /*!
@@ -214,7 +322,15 @@ public class PrenotazioneController {
      * @throws ValidazioneException se il testo non vuoto non è un intero positivo.
      */
     private Integer parseCapienzaOpzionale(String testo) throws ValidazioneException {
-        throw new UnsupportedOperationException("TODO");
+         if (testo == null || testo.trim().isEmpty()) return null;
+        try {
+            int capienza = Integer.parseInt(testo.trim());
+            if (capienza > 0) 
+                return capienza;
+        } catch (NumberFormatException e) {
+            // stesso messaggio del caso non positivo, sotto
+        }
+        throw new ValidazioneException("La capienza minima deve essere un numero intero maggiore di zero.");
     }
 
     /*!
@@ -223,7 +339,10 @@ public class PrenotazioneController {
      * @see it.unisa.diem.oop.controller.VistaPrenotazioni#aggiornaSelettoriFiltro
      */
     private void aggiornaSelettoriEFiltri() {
-        throw new UnsupportedOperationException("TODO");
+        
+        vistaPrenotazioni.aggiornaSelettoriFiltro(gestioneAule.elencaTutte(), gestioneDocenti.elencaOrdinati());
+        
+        filtraPrenotazioni(null, null, null, null, null);
     }
 }
 

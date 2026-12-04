@@ -1,8 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package it.unisa.diem.oop.modelTest;
 
 import it.unisa.diem.oop.exception.ValidazioneException;
@@ -200,8 +196,7 @@ public class PrenotazioneTest {
     @Test
     public void conAulaMantieneIDatiDellaSerie() throws ValidazioneException {
         LocalDate termine = GIORNO.plusWeeks(2);
-        Prenotazione occorrenza = new Prenotazione("2", "S1", aulaP3, rossi, TipoAttivita.ESAME, "X",
-                                                   GIORNO, ORE_9, ORE_11, termine);
+        Prenotazione occorrenza = new Prenotazione("2", "S1", aulaP3, rossi, TipoAttivita.ESAME, "X", GIORNO, ORE_9, ORE_11, termine);
         Prenotazione copia = occorrenza.conAula(aulaP4);
 
         assertEquals("S1", copia.getSerieId());
