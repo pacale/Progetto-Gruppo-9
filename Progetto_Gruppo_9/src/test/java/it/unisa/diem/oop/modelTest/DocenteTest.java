@@ -1,5 +1,6 @@
 package it.unisa.diem.oop.modelTest;
 
+import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.exception.ValidazioneException;
 import org.junit.jupiter.api.*;
 
