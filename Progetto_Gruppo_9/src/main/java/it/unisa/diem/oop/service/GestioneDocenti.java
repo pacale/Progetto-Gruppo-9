@@ -56,7 +56,11 @@ public class GestioneDocenti {
      * @see isEmailInStorico(String)
      */
     public void inserisci(Docente docente) throws DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+       String email = docente.getEmail();
+        if (archivio.getDocentiInterni().containsKey(email) || isEmailInStorico(email))
+            throw new DuplicatoException("L'e-mail " + email + " è già associata a un docente.");
+
+        archivio.salvaORollback(() -> archivio.getDocentiInterni().put(email, docente));
     }
 
     /*!

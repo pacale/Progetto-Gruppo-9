@@ -1,7 +1,7 @@
-package it.unisa.diem.oop.model;
+package it.unisa.diem.oop.modelTest;
 
 import it.unisa.diem.oop.exception.ValidazioneException;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -50,8 +50,7 @@ public class DocenteTest {
 
     @Test
     public void docentiConEmailDiversaNonSonoUguali() throws ValidazioneException {
-        assertNotEquals(new Docente("m.rossi@unisa.it", "Mario", "Rossi"),
-                        new Docente("l.rossi@unisa.it", "Mario", "Rossi"));
+        assertNotEquals(new Docente("m.rossi@unisa.it", "Mario", "Rossi"), new Docente("l.rossi@unisa.it", "Mario", "Rossi"));
     }
 
     @Test

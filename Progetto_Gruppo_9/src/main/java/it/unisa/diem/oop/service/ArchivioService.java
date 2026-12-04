@@ -9,6 +9,8 @@ import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.model.Prenotazione;
 import it.unisa.diem.oop.persistence.ArchivioRepository;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 
 /**
  * @brief Coordina lo stato complessivo dell'archivio (aule, docenti, prenotazioni) in memoria.
@@ -41,7 +43,7 @@ import it.unisa.diem.oop.persistence.ArchivioRepository;
 public class ArchivioService {
     /// @brief Repository usato per caricare e salvare l'archivio. 
     private final ArchivioRepository repository;
-    /// @brief Orologio da cui ricavare l'istante corrente (sostituibile nei test). 
+    /// @brief Orologio da cui ricavare l'istante corrente. 
     private final Clock clock;
     /// @brief Aule correnti, indicizzate per codice normalizzato. 
     private Map<String, Aula> aule;
@@ -78,6 +80,9 @@ public class ArchivioService {
     public ArchivioService(ArchivioRepository repository, Clock clock) {
         this.repository = repository;
         this.clock = clock;
+        this.aule = new LinkedHashMap<>();
+        this.docenti = new LinkedHashMap<>();
+        this.prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -95,7 +100,16 @@ public class ArchivioService {
      * @see it.unisa.diem.oop.app.Main
      */
     public void caricaDatiIniziali() throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        List<Aula> auleLette = repository.caricaAule();
+        List<Docente> docentiLetti = repository.caricaDocenti();
+        List<Prenotazione> prenotazioniLette = repository.caricaPrenotazioni();
+
+        aule.clear();
+        for (Aula a : auleLette) aule.put(a.getCodice(), a);
+        docenti.clear();
+        for (Docente d : docentiLetti) docenti.put(d.getEmail(), d);
+        prenotazioni.clear();
+        prenotazioni.addAll(prenotazioniLette);
     }
 
     /**
@@ -106,7 +120,7 @@ public class ArchivioService {
      * @see it.unisa.diem.oop.model.Prenotazione#isAttivaOFutura(LocalDateTime)
      */
     public LocalDateTime getIstanteCorrente() {
-        throw new UnsupportedOperationException("TODO");
+        return LocalDateTime.now(clock);
     }
 
     /*!
@@ -131,7 +145,16 @@ public class ArchivioService {
      * @see it.unisa.diem.oop.persistence.ArchivioRepository#salvaTutto(List, List, List)
      */
     public void salvaORollback(Runnable operazione) throws PersistenzaException {
-        throw new UnsupportedOperationException("TODO");
+        Map<String, Aula> backupAule = creaBackupAule();
+        Map<String, Docente> backupDocenti = creaBackupDocenti();
+        List<Prenotazione> backupPrenotazioni = creaBackupPrenotazioni();
+        try {
+            operazione.run();
+            repository.salvaTutto(new ArrayList<>(aule.values()), new ArrayList<>(docenti.values()), prenotazioni);
+        } catch (PersistenzaException | RuntimeException e) {
+            ripristinaBackup(backupAule, backupDocenti, backupPrenotazioni);
+            throw e;
+        }
     }
 
     /**
@@ -171,7 +194,7 @@ public class ArchivioService {
      * @return copia della mappa delle aule.
      */
     private Map<String, Aula> creaBackupAule() {
-        throw new UnsupportedOperationException("TODO");
+        return new LinkedHashMap<>(aule);
     }
 
     /**
@@ -182,7 +205,7 @@ public class ArchivioService {
      * @return copia della mappa dei docenti.
      */
     private Map<String, Docente> creaBackupDocenti() {
-        throw new UnsupportedOperationException("TODO");
+        return new LinkedHashMap<>(docenti);
     }
 
     /**
@@ -193,7 +216,7 @@ public class ArchivioService {
      * @return copia della lista delle prenotazioni.
      */
     private List<Prenotazione> creaBackupPrenotazioni() {
-        throw new UnsupportedOperationException("TODO");
+        return new ArrayList<>(prenotazioni);
     }
 
     /*!
@@ -212,6 +235,11 @@ public class ArchivioService {
      */
     private void ripristinaBackup(Map<String, Aula> backupAule, Map<String, Docente> backupDocenti,
                                   List<Prenotazione> backupPrenotazioni) {
-        throw new UnsupportedOperationException("TODO");
+        aule.clear();
+        aule.putAll(backupAule);
+        docenti.clear();
+        docenti.putAll(backupDocenti);
+        prenotazioni.clear();
+        prenotazioni.addAll(backupPrenotazioni);
     }
 }
