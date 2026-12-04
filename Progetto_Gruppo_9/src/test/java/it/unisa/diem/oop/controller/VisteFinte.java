@@ -6,6 +6,12 @@
 package it.unisa.diem.oop.controller;
 
 import it.unisa.diem.oop.controller.*;
+import it.unisa.diem.oop.controller.SceltaCancellazioneSerie;
+import it.unisa.diem.oop.controller.VistaAule;
+import it.unisa.diem.oop.controller.VistaDisponibilita;
+import it.unisa.diem.oop.controller.VistaDocenti;
+import it.unisa.diem.oop.controller.VistaMessaggi;
+import it.unisa.diem.oop.controller.VistaPrenotazioni;
 import it.unisa.diem.oop.model.*;
 import java.util.*;
 

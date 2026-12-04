@@ -11,8 +11,6 @@ import it.unisa.diem.oop.controller.PrenotazioneController;
 import it.unisa.diem.oop.controller.PrenotazioneController;
 import it.unisa.diem.oop.controller.SceltaCancellazioneSerie;
 import it.unisa.diem.oop.controller.SceltaCancellazioneSerie;
-import it.unisa.diem.oop.controller.VisteFinte;
-import it.unisa.diem.oop.controller.VisteFinte;
 import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.model.Prenotazione;
