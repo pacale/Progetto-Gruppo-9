@@ -6,6 +6,7 @@ import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Docente;
 import it.unisa.diem.oop.model.Prenotazione;
 import it.unisa.diem.oop.model.TipoAttivita;
+import it.unisa.diem.oop.persistence.FileArchivioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -46,7 +46,12 @@ public class Main extends Application{
      */
     @Override
     public void start(Stage primaryStage) {
+        try {
         costruisciECollegaApplicazione(inizializzaArchivio(), primaryStage);
+    } catch (PersistenzaException e) {
+        mostraErroreAvvio(e.getMessage());
+        Platform.exit();
+    }
     }
     
     /**
@@ -54,7 +59,7 @@ public class Main extends Application{
      * @return istanza inizializzata di ArchivioService.
      * @throws PersistenzaException se il file è illeggibile o malformato.
      */
-    private ArchivioService inizializzaArchivio() {
+    private ArchivioService inizializzaArchivio() throws PersistenzaException {
         ArchivioService archivio = new ArchivioService(new FileArchivioRepository(PERCORSO_ARCHIVIO_DEFAULT));
         archivio.caricaDatiIniziali();
         return archivio;

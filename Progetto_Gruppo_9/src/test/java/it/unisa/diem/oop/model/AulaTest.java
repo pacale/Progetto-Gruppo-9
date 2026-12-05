@@ -1,4 +1,4 @@
-package it.unisa.diem.oop.modelTest;
+package it.unisa.diem.oop.model;
 
 import it.unisa.diem.oop.exception.ValidazioneException;
 import it.unisa.diem.oop.model.Aula;
