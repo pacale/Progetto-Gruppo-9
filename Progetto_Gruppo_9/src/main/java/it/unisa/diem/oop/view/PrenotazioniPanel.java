@@ -215,7 +215,7 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
         controller.cancellaPrenotazione(getPrenotazioneSelezionata());
     }
 
-    // ---------------- VistaPrenotazioni: metodi chiamati dal controller ----------------
+    //VistaPrenotazioni: metodi chiamati dal controller
 
     /*!
      * @brief Sostituisce il contenuto della tabella con le prenotazioni fornite.

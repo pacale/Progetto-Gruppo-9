@@ -111,10 +111,22 @@ public class MainFrame extends BorderPane implements VistaMessaggi {
      * @pre azione != null
      */
     public void setAzioneAllaSelezionePrenotazioni(Runnable azione) {
-        tabPrenotazioni.setOnSelectionChanged(evento -> {
-            if (tabPrenotazioni.isSelected()) azione.run();
-        });
+        tabPrenotazioni.setOnSelectionChanged(evento -> { if (tabPrenotazioni.isSelected()) azione.run();});
     }
+    
+    public void setAzioneAllaSelezioneAule(Runnable azione) {
+        tabAule.setOnSelectionChanged(evento -> { if (tabAule.isSelected()) azione.run();});
+    }
+    
+    public void setAzioneAllaSelezioneDocenti(Runnable azione) {
+        tabDocenti.setOnSelectionChanged(evento -> { if (tabDocenti.isSelected()) azione.run();});
+    }
+    
+    public void setAzioneAllaSelezioneDisponibilita(Runnable azione) {
+        tabDisponibilita.setOnSelectionChanged(evento -> { if (tabDisponibilita.isSelected()) azione.run();});
+    }
+    
+    
 
     public Stage getPrimaryStage(){ 
         return primaryStage; 

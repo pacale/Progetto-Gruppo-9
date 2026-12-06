@@ -26,5 +26,10 @@ public interface VistaDisponibilita {
      * @post la tabella mostra esattamente gli elementi di auleDisponibili.
      */
     void mostraAuleDisponibili(List<Aula> auleDisponibili);
+    
+    /*!
+     * @brief Svuota tutti i filtri (aula, docente, data, fascia oraria).
+     */
+    void pulisciFiltri();
 }
 

@@ -116,6 +116,17 @@ public class PrenotazioneController {
         vistaPrenotazioni.pulisciFiltri();
         aggiornaSelettoriEFiltri();
     }
+    
+    /*!
+     * @brief Azzera i filtri e mostra di nuovo tutte le disponibilita.
+     * 
+     * @see it.unisa.diem.oop.controller.VistaPrenotazioni#pulisciFiltri()
+     */
+    public void ripristinaFiltriDisponibilita() {
+        
+        vistaDisponibilita.pulisciFiltri();
+        aggiornaSelettoriEFiltri();
+    }
 
     /*!
      * @brief Cerca le aule libere nella data e fascia oraria indicate.

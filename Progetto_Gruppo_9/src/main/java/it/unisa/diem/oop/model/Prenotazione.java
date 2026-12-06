@@ -79,8 +79,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @see validaDati(String, Aula, Docente, TipoAttivita, String, LocalDate, LocalTime, LocalTime)
      */
-    public Prenotazione(String id, String serieId, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine,
-                        LocalDate dataTermineSerie) throws ValidazioneException {
+    public Prenotazione(String id, String serieId, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDate dataTermineSerie) throws ValidazioneException {
         
         validaDati(id, aula, docente, tipoAttivita, denominazione, data, oraInizio, oraFine);  
         
@@ -292,7 +291,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
             return false;
         if (oraInizioFiltro == null)
             return true;   // per precondizione anche oraFineFiltro è null
-        return !oraInizio.isBefore(oraInizioFiltro) && !oraFine.isAfter(oraFineFiltro);
+        return !oraInizio.isBefore(oraInizioFiltro) && !oraFine.isAfter(oraFineFiltro); //usiamo ! per rendere la condizione >= o <= a ora di inizio e a ora di fine
     }
 
     /*!

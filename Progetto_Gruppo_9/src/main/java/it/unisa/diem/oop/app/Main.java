@@ -46,12 +46,13 @@ public class Main extends Application{
      */
     @Override
     public void start(Stage primaryStage) {
+        
         try {
-        costruisciECollegaApplicazione(inizializzaArchivio(), primaryStage);
-    } catch (PersistenzaException e) {
-        mostraErroreAvvio(e.getMessage());
-        Platform.exit();
-    }
+            costruisciECollegaApplicazione(inizializzaArchivio(), primaryStage);
+        } catch (PersistenzaException e) {
+            mostraErroreAvvio(e.getMessage());
+            Platform.exit(); //chiusura ordinata di javaFX e successivamente della JVM
+        }
     }
     
     /**
@@ -78,14 +79,18 @@ public class Main extends Application{
         MainFrame finestra = new MainFrame(primaryStage);
         AulaController aulaController = new AulaController(gestioneAule, finestra, finestra.getAulaPanel());
         DocenteController docenteController = new DocenteController(gestioneDocenti, finestra, finestra.getDocentiPanel());
-        PrenotazioneController prenotazioneController = new PrenotazioneController(gestionePrenotazioni,gestioneAule, gestioneDocenti, finestra, finestra.getPrenotazioniPanel(), finestra.getDisponibilitaPanel());
+        //PrenotazioneController gestisce sia prenotazioniPanel sia disponibilitaPanel
+        PrenotazioneController prenotazioneController = new PrenotazioneController(gestionePrenotazioni, gestioneAule, gestioneDocenti, finestra, finestra.getPrenotazioniPanel(), finestra.getDisponibilitaPanel());
 
         finestra.getAulaPanel().setController(aulaController);
         finestra.getDocentiPanel().setController(docenteController);
-        finestra.getPrenotazioniPanel().setController(prenotazioneController);
+        finestra.getPrenotazioniPanel().setController(prenotazioneController); 
         finestra.getDisponibilitaPanel().setController(prenotazioneController);
         
-        finestra.setAzioneAllaSelezionePrenotazioni(prenotazioneController::ripristinaFiltri);
+        finestra.setAzioneAllaSelezionePrenotazioni(() -> prenotazioneController.ripristinaFiltri());
+        finestra.setAzioneAllaSelezioneAule(() -> aulaController.ripristinaFiltri());
+        finestra.setAzioneAllaSelezioneDocenti(() -> docenteController.ripristinaFiltri());
+        finestra.setAzioneAllaSelezioneDisponibilita(() -> prenotazioneController.ripristinaFiltriDisponibilita());
 
         aulaController.caricaAule();
         docenteController.caricaDocenti();
@@ -102,6 +107,6 @@ public class Main extends Application{
         alert.setTitle("Errore di avvio");
         alert.setHeaderText("Impossibile caricare l'archivio");
         alert.setContentText(messaggio);
-        alert.showAndWait();
+        alert.showAndWait(); //show and wait, perchè aspetta il press del tasto ok, il platform nello start non parte finche non premi ok
     }
 }

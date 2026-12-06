@@ -136,5 +136,14 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
     public void mostraAuleDisponibili(List<Aula> auleDisponibili) {
         datiRisultati.setAll(auleDisponibili);
     }
+
+    @Override
+    public void pulisciFiltri() {
+        
+        pickerData.setValue(null);
+        campoOraInizio.clear();
+        campoOraFine.clear();
+        campoCapienzaMin.clear();
+    }
 } 
    
