@@ -15,7 +15,7 @@ public class PersistenzaException extends DominioException {
     /// @brief Versione di serializzazione della classe. 
     private static final long serialVersionUID = 1L;
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione con il solo messaggio per l'utente.
      *
      * @param[in] messaggio descrizione in italiano del problema sul file.
@@ -27,7 +27,7 @@ public class PersistenzaException extends DominioException {
         super(messaggio);
     }
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione conservando l'errore di I/O originario.
      *
      * @param[in] messaggio descrizione in italiano del problema sul file.

@@ -112,15 +112,10 @@ public class GestionePrenotazioni {
      * @see verificaAssenzaConflitti(List)
      * @see generaIdUnivoco()
      */
-    public Prenotazione inserisciSingola(String codiceAula, String emailDocente, TipoAttivita tipoAttivita,
-                                         String denominazione, LocalDate data, LocalTime oraInizio,
-                                         LocalTime oraFine)
-            throws ElementoNonTrovatoException, ValidazioneException, ConflittoPrenotazioneException,
-                   PersistenzaException {
+    public Prenotazione inserisciSingola(String codiceAula, String emailDocente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ElementoNonTrovatoException, ValidazioneException, ConflittoPrenotazioneException, PersistenzaException {
         Aula aula = trovaAulaEsistente(codiceAula);
         Docente docente = trovaDocenteEsistente(emailDocente);
-        Prenotazione nuova = new Prenotazione(generaIdUnivoco(), null, aula, docente, tipoAttivita,
-                                              denominazione, data, oraInizio, oraFine, null);
+        Prenotazione nuova = new Prenotazione(generaIdUnivoco(), null, aula, docente, tipoAttivita, denominazione, data, oraInizio, oraFine, null);
         verificaAssenzaConflitti(Collections.singletonList(nuova));
 
         archivio.salvaORollback(() -> archivio.getPrenotazioniInterne().add(nuova));
@@ -155,20 +150,14 @@ public class GestionePrenotazioni {
      * @see generaDateSettimanali(LocalDate, LocalDate)
      * @see validaIntervalloRicorrenza(LocalDate, LocalDate)
      */
-    public List<Prenotazione> inserisciRicorrente(String codiceAula, String emailDocente,
-                                                  TipoAttivita tipoAttivita, String denominazione,
-                                                  LocalDate dataInizio, LocalDate dataTermine,
-                                                  LocalTime oraInizio, LocalTime oraFine)
-            throws ElementoNonTrovatoException, ValidazioneException, ConflittoPrenotazioneException,
-                   PersistenzaException {
+    public List<Prenotazione> inserisciRicorrente(String codiceAula, String emailDocente,TipoAttivita tipoAttivita, String denominazione,LocalDate dataInizio, LocalDate dataTermine,LocalTime oraInizio, LocalTime oraFine)throws ElementoNonTrovatoException, ValidazioneException, ConflittoPrenotazioneException,PersistenzaException {
         Aula aula = trovaAulaEsistente(codiceAula);
         Docente docente = trovaDocenteEsistente(emailDocente);
 
         String serieId = generaIdUnivoco();
         List<Prenotazione> occorrenze = new ArrayList<>();
         for (LocalDate data : generaDateSettimanali(dataInizio, dataTermine))
-            occorrenze.add(new Prenotazione(generaIdUnivoco(), serieId, aula, docente, tipoAttivita,
-                                            denominazione, data, oraInizio, oraFine, dataTermine));
+            occorrenze.add(new Prenotazione(generaIdUnivoco(), serieId, aula, docente, tipoAttivita, denominazione, data, oraInizio, oraFine, dataTermine));
         verificaAssenzaConflitti(occorrenze);
 
         archivio.salvaORollback(() -> archivio.getPrenotazioniInterne().addAll(occorrenze));
@@ -193,18 +182,14 @@ public class GestionePrenotazioni {
      * @see validaFiltriTemporali(LocalDate, LocalTime, LocalTime)
      * @see it.unisa.diem.oop.model.Prenotazione#eCompresaIn(LocalDate, LocalTime, LocalTime)
      */
-    public List<Prenotazione> elencaFiltrate(String codiceAula, String emailDocente, LocalDate data,
-                                             LocalTime oraInizio, LocalTime oraFine)
-            throws ValidazioneException {
-        ///////////////////////////
+    public List<Prenotazione> elencaFiltrate(String codiceAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
+        
         String chiaveAula = codiceAula == null ? null : codiceAula.trim().toUpperCase();
         String chiaveDocente = emailDocente == null ? null : emailDocente.trim().toLowerCase();
 
         List<Prenotazione> risultato = new ArrayList<>();
         for (Prenotazione p : archivio.getPrenotazioniInterne())
-            if ((chiaveAula == null || p.getAula().getCodice().equals(chiaveAula))
-                    && (chiaveDocente == null || p.getDocente().getEmail().equals(chiaveDocente))
-                    && p.eCompresaIn(data, oraInizio, oraFine))
+            if ((chiaveAula == null || p.getAula().getCodice().equals(chiaveAula)) && (chiaveDocente == null || p.getDocente().getEmail().equals(chiaveDocente)) && p.eCompresaIn(data, oraInizio, oraFine))
                 risultato.add(p);
         Collections.sort(risultato);
         return risultato;
@@ -233,7 +218,7 @@ public class GestionePrenotazioni {
         }
         
         if (!trovata) {
-            throw new ElementoNonTrovatoException("La prenotazione selezionata non esiste più in archivio.");
+            throw new ElementoNonTrovatoException("La prenotazione selezionata non esiste in archivio.");
         }
 
         archivio.salvaORollback(() -> archivio.getPrenotazioniInterne().removeIf(p -> p.getId().equals(idPrenotazione)));
@@ -255,8 +240,8 @@ public class GestionePrenotazioni {
      * @throws ElementoNonTrovatoException se la serie non esiste o non ha occorrenze da quella data.
      * @throws PersistenzaException        se il salvataggio su file fallisce.
      */
-    public int cancellaSerieDaData(String serieId, LocalDate dataDaCancellare)
-        throws ElementoNonTrovatoException, PersistenzaException {
+    public int cancellaSerieDaData(String serieId, LocalDate dataDaCancellare) throws ElementoNonTrovatoException, PersistenzaException {
+        
         List<Prenotazione> daRimuovere = new ArrayList<>();
         for (Prenotazione p : archivio.getPrenotazioniInterne()) {
             if (serieId.equals(p.getSerieId()) && !p.getData().isBefore(dataDaCancellare)) {
@@ -264,8 +249,7 @@ public class GestionePrenotazioni {
             }
         }
         if (daRimuovere.isEmpty()) {
-            throw new ElementoNonTrovatoException("Nessuna occorrenza della serie da cancellare a partire dal "
-                    + dataDaCancellare.format(FORMATO_DATA) + ".");
+            throw new ElementoNonTrovatoException("Nessuna occorrenza della serie da cancellare a partire dal " + dataDaCancellare.format(FORMATO_DATA) + ".");
         }
 
         archivio.salvaORollback(() -> archivio.getPrenotazioniInterne().removeAll(daRimuovere));
@@ -282,8 +266,7 @@ public class GestionePrenotazioni {
      * @throws ElementoNonTrovatoException se l'aula non è in archivio.
      */
     private Aula trovaAulaEsistente(String codiceAula) throws ElementoNonTrovatoException {
-        Aula aula = codiceAula == null ? null
-                : archivio.getAuleInterne().get(codiceAula.trim().toUpperCase());
+        Aula aula = codiceAula == null ? null : archivio.getAuleInterne().get(codiceAula.trim().toUpperCase());
         if (aula == null)
             throw new ElementoNonTrovatoException("L'aula " + codiceAula + " non esiste in archivio.");
         return aula;
@@ -374,8 +357,7 @@ public class GestionePrenotazioni {
      *
      * @throws ValidazioneException se la fascia è incompleta o incoerente.
      */
-    private void validaFiltriTemporali(LocalDate data, LocalTime oraInizio, LocalTime oraFine)
-            throws ValidazioneException {
+    private void validaFiltriTemporali(LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
         if ((oraInizio == null) != (oraFine == null))
             throw new ValidazioneException("Per filtrare per fascia oraria indicare sia l'ora di inizio sia l'ora di fine.");
         if (oraInizio != null && !oraInizio.isBefore(oraFine))
@@ -426,8 +408,7 @@ public class GestionePrenotazioni {
      *
      * @throws ValidazioneException se una delle date è null o dataTermine non è successiva a dataInizio.
      */
-    private void validaIntervalloRicorrenza(LocalDate dataInizio, LocalDate dataTermine)
-            throws ValidazioneException {
+    private void validaIntervalloRicorrenza(LocalDate dataInizio, LocalDate dataTermine) throws ValidazioneException {
         if (dataInizio == null || dataTermine == null)
             throw new ValidazioneException("Per una prenotazione ricorrente indicare la data della prima occorrenza e la data di termine.");
         if (!dataInizio.isBefore(dataTermine))

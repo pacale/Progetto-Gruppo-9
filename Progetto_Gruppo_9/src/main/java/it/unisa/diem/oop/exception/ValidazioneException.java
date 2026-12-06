@@ -18,7 +18,7 @@ public class ValidazioneException extends DominioException {
     /// @brief Versione di serializzazione della classe. 
     private static final long serialVersionUID = 1L;
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione con il messaggio che descrive il vincolo violato.
      *
      * @param[in] messaggio descrizione in italiano del campo errato e del motivo.

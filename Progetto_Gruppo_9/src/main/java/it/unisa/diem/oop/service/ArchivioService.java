@@ -104,8 +104,8 @@ public class ArchivioService {
         List<Docente> docentiLetti = repository.caricaDocenti();
         List<Prenotazione> prenotazioniLette = repository.caricaPrenotazioni();
 
-        aule.clear();
-        for (Aula a : auleLette) 
+        aule.clear(); //clear per eliminare aule lette precedentemente
+        for (Aula a : auleLette) //per inserire le aule lette
             aule.put(a.getCodice(), a);
         docenti.clear();
         for (Docente d : docentiLetti) 

@@ -92,8 +92,7 @@ public class GestioneAule {
      *
      * @see aggiornaRiferimentiPrenotazioni(String, Aula)
      */
-    public void modifica(String codiceOriginale, Aula nuovaAula)
-            throws ElementoNonTrovatoException, DuplicatoException, PersistenzaException {
+    public void modifica(String codiceOriginale, Aula nuovaAula) throws ElementoNonTrovatoException, DuplicatoException, PersistenzaException {
         String chiaveOriginale = normalizzaChiave(codiceOriginale);
         Map<String, Aula> aule = archivio.getAuleInterne();
         if (!aule.containsKey(chiaveOriginale))
@@ -103,11 +102,7 @@ public class GestioneAule {
         if (!nuovoCodice.equals(chiaveOriginale) && (aule.containsKey(nuovoCodice) || isCodiceInStorico(nuovoCodice)))
             throw new DuplicatoException("Il codice aula " + nuovoCodice + " è già in uso.");
 
-        archivio.salvaORollback(() -> {
-            aule.remove(chiaveOriginale);
-            aule.put(nuovoCodice, nuovaAula);
-            aggiornaRiferimentiPrenotazioni(chiaveOriginale, nuovaAula);
-        });
+        archivio.salvaORollback(() -> { aule.remove(chiaveOriginale); aule.put(nuovoCodice, nuovaAula); aggiornaRiferimentiPrenotazioni(chiaveOriginale, nuovaAula); });
     }
 
     /*!
@@ -122,15 +117,15 @@ public class GestioneAule {
      * @see it.unisa.diem.oop.model.Prenotazione#isAttivaOFutura(java.time.LocalDateTime)
      */
     public boolean hasPrenotazioniAttive(String codice) {
-    String chiave = normalizzaChiave(codice);
-    LocalDateTime adesso = archivio.getIstanteCorrente();
-    for (Prenotazione p : archivio.getPrenotazioniInterne()) {
-        if (p.getAula().getCodice().equals(chiave) && p.isAttivaOFutura(adesso)) {
-            return true;
+        String chiave = normalizzaChiave(codice);
+        LocalDateTime adesso = archivio.getIstanteCorrente();
+        for (Prenotazione p : archivio.getPrenotazioniInterne()) {
+            if (p.getAula().getCodice().equals(chiave) && p.isAttivaOFutura(adesso)) {
+                return true;
+            }
         }
+        return false;
     }
-    return false;
-}
 
     /*!
      * @brief Cancella un'aula senza prenotazioni future o in corso.
@@ -150,14 +145,12 @@ public class GestioneAule {
      *
      * @see hasPrenotazioniAttive(String)
      */
-    public void cancella(String codice)
-            throws ElementoNonTrovatoException, OperazioneNonConsentitaException, PersistenzaException {
+    public void cancella(String codice) throws ElementoNonTrovatoException, OperazioneNonConsentitaException, PersistenzaException {
         String chiave = normalizzaChiave(codice);
         if (!archivio.getAuleInterne().containsKey(chiave))
             throw new ElementoNonTrovatoException("L'aula " + chiave + " non esiste in archivio.");
         if (hasPrenotazioniAttive(chiave))
-            throw new OperazioneNonConsentitaException(
-                    "Impossibile cancellare l'aula " + chiave + ": ha prenotazioni in corso o future.");
+            throw new OperazioneNonConsentitaException("Impossibile cancellare l'aula " + chiave + ": ha prenotazioni in corso o future.");
 
         archivio.salvaORollback(() -> archivio.getAuleInterne().remove(chiave));
     }
@@ -252,9 +245,7 @@ public class GestioneAule {
      * @return true se aula soddisfa tutti i filtri non null.
      */
     private boolean corrispondeAiFiltri(Aula aula, String nome, String codice, Integer capienzaMinima) {
-        return contieneIgnorandoMaiuscole(aula.getNome(), nome)
-                && contieneIgnorandoMaiuscole(aula.getCodice(), codice)
-                && (capienzaMinima == null || aula.getCapienza() >= capienzaMinima);
+        return contieneIgnorandoMaiuscole(aula.getNome(), nome) && contieneIgnorandoMaiuscole(aula.getCodice(), codice) && (capienzaMinima == null || aula.getCapienza() >= capienzaMinima);
     }
 
     /*!
@@ -269,18 +260,18 @@ public class GestioneAule {
      * @see inserisci(Aula)
      * @see modifica(String, Aula)
      */
-   private boolean isCodiceInStorico(String codice) {
-    String chiave = normalizzaChiave(codice);
-    if (archivio.getAuleInterne().containsKey(chiave)) {
+    private boolean isCodiceInStorico(String codice) {
+        String chiave = normalizzaChiave(codice);
+        if (archivio.getAuleInterne().containsKey(chiave)) {
+            return false;
+        }
+        for (Prenotazione p : archivio.getPrenotazioniInterne()) {
+            if (p.getAula().getCodice().equals(chiave)) {
+                return true;
+            }
+        }
         return false;
     }
-    for (Prenotazione p : archivio.getPrenotazioniInterne()) {
-        if (p.getAula().getCodice().equals(chiave)) {
-            return true;
-        }
-    }
-    return false;
-}
 
     /*!
      * @brief Indica se testo contiene filtro, senza distinguere maiuscole e minuscole.
@@ -291,7 +282,6 @@ public class GestioneAule {
      * @return true se il filtro è assente o è contenuto in testo.
      */
     private static boolean contieneIgnorandoMaiuscole(String testo, String filtro) {
-        return filtro == null || filtro.trim().isEmpty()
-                || testo.toLowerCase(Locale.ROOT).contains(filtro.trim().toLowerCase(Locale.ROOT));
+        return filtro == null || filtro.trim().isEmpty() || testo.toLowerCase().contains(filtro.trim().toLowerCase());
     }
 }

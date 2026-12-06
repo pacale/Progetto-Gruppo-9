@@ -192,16 +192,16 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @throws PersistenzaException se la scrittura o la rinomina falliscono.
      */
     private void scriviAtomicamente(Path destinazione, Object contenuto) throws PersistenzaException {
-        Path cartella = destinazione.toAbsolutePath().getParent();
+        Path cartella = destinazione.toAbsolutePath().getParent(); //percorso assoluto dalla radice del disco locale
         Path temporaneo = null;
         try {
             // il temporaneo sta nella stessa cartella: la rinomina resta sullo stesso file system
             temporaneo = Files.createTempFile(cartella, destinazione.getFileName().toString(), ".tmp");
-            try (ObjectOutputStream out = new ObjectOutputStream(new BufferedOutputStream(Files.newOutputStream(temporaneo)))) {
-                out.writeObject(contenuto);
+            try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(Files.newOutputStream(temporaneo)))) {
+                oos.writeObject(contenuto);
             }
             try {
-                Files.move(temporaneo, destinazione, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+                Files.move(temporaneo, destinazione, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE); //Atomic_Move permette di spostare il file tmp sul file dat in un unica operazione  
             } catch (AtomicMoveNotSupportedException e) {
                 Files.move(temporaneo, destinazione, StandardCopyOption.REPLACE_EXISTING);
             }

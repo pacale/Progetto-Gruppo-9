@@ -181,7 +181,8 @@ public class GestioneDocenti {
     public List<Docente> cerca(String cognome, String email) {
          List<Docente> risultato = new ArrayList<>();
         for (Docente docente : elencaOrdinati())
-            if (corrispondeAiFiltri(docente, cognome, email)) risultato.add(docente);
+            if (corrispondeAiFiltri(docente, cognome, email)) 
+                risultato.add(docente);
         return risultato;
     }
 
@@ -236,7 +237,9 @@ public class GestioneDocenti {
         List<Prenotazione> prenotazioni = archivio.getPrenotazioniInterne();
         for (int i = 0; i < prenotazioni.size(); i++) {
             Prenotazione p = prenotazioni.get(i);
-            if (!p.getDocente().getEmail().equals(emailOriginale)) continue;
+            
+            if (!p.getDocente().getEmail().equals(emailOriginale)) 
+                continue;
             try {
                 prenotazioni.set(i, p.conDocente(nuovoDocente));
             } catch (ValidazioneException e) {

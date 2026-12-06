@@ -72,6 +72,5 @@ public interface ArchivioRepository {
      *
      * @throws PersistenzaException se la scrittura non va a buon fine.
      */
-    void salvaTutto(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni)
-            throws PersistenzaException;
+    void salvaTutto(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni) throws PersistenzaException;
 }
