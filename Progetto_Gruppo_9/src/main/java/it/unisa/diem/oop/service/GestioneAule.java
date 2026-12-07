@@ -13,6 +13,7 @@ import it.unisa.diem.oop.exception.PersistenzaException;
 import it.unisa.diem.oop.exception.ValidazioneException;
 import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Prenotazione;
+import java.util.Collections;
 
 /**
  * @brief Implementa i casi d'uso UC01–UC05 relativi alle aule.
@@ -156,14 +157,16 @@ public class GestioneAule {
     }
 
     /**
-     * @brief Restituisce l'elenco di tutte le aule in archivio.
+     * @brief Restituisce l'elenco di tutte le aule in archivio ordinate per nome.
      * 
      * @post l'archivio non viene modificato.
      * 
      * @return nuova lista (eventualmente vuota) delle aule; modificarla non altera l'archivio.
      */
     public List<Aula> elencaTutte() {
-        return new ArrayList<>(archivio.getAuleInterne().values());
+        List<Aula> elenco = new ArrayList<>(archivio.getAuleInterne().values());
+        Collections.sort(elenco);
+        return elenco;
     }
 
     /*!
@@ -188,7 +191,7 @@ public class GestioneAule {
             throw new ValidazioneException("La capienza minima deve essere un numero intero maggiore di zero.");
 
         List<Aula> risultato = new ArrayList<>();
-        for (Aula aula : archivio.getAuleInterne().values())
+        for (Aula aula : elencaTutte())
             if (corrispondeAiFiltri(aula, nome, codice, capienzaMinima)) risultato.add(aula);
         return risultato;
     }
