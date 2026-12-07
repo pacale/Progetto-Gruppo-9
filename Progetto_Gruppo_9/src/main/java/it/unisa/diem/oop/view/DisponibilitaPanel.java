@@ -85,7 +85,6 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
     private void initialize() {
         configuraColonneTabella();
         tabellaRisultati.setItems(datiRisultati);
-        tabellaRisultati.setPlaceholder(new Label("Nessuna aula da mostrare."));
         pickerData.setEditable(false);
         pickerData.setValue(LocalDate.now());
     }

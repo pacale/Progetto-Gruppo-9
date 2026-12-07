@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.effect.*?>
@@ -84,7 +85,7 @@
                      </children>
                   </HBox>
                   <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnCerca" mnemonicParsing="false" onAction="#onCerca" style="-fx-background-color: #003366; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Cerca" />
+                  <Button fx:id="btnCerca" defaultButton="true" mnemonicParsing="false" onAction="#onCerca" style="-fx-background-color: #003366; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Cerca" />
                </children>
             </HBox>
             <VBox spacing="16.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #dce4ee; -fx-border-radius: 10; -fx-border-width: 5;" VBox.vgrow="ALWAYS">

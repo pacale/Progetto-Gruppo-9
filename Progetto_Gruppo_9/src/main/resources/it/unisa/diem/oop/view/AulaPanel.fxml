@@ -31,7 +31,7 @@
             <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
          </padding>
       </HBox>
-      <VBox spacing="2.0">
+      <VBox spacing="12.0" VBox.vgrow="ALWAYS">
          <children>
             <HBox alignment="CENTER_LEFT" spacing="16.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #dce4ee; -fx-border-radius: 10; -fx-border-width: 5;">
                <children>
@@ -72,7 +72,7 @@
                   </Region>
                   <HBox alignment="CENTER_RIGHT" spacing="10.0">
                      <children>
-                        <Button fx:id="btnCerca" mnemonicParsing="false" onAction="#onCerca" style="-fx-background-color: #003366; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Cerca">
+                        <Button fx:id="btnCerca" defaultButton="true" mnemonicParsing="false" onAction="#onCerca" style="-fx-background-color: #003366; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 7 18 7 18; -fx-cursor: hand;" text="Cerca">
                            <HBox.margin>
                               <Insets />
                            </HBox.margin>
@@ -97,7 +97,7 @@
             </HBox>
             <VBox spacing="16.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #dce4ee; -fx-border-radius: 10; -fx-border-width: 5;" VBox.vgrow="ALWAYS">
                <children>
-                  <TableView fx:id="tabellaAule" prefHeight="506.0" prefWidth="1080.0" style="-fx-background-color: transparent; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6;" VBox.vgrow="ALWAYS">
+                  <TableView fx:id="tabellaAule" style="-fx-background-color: transparent; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6;" VBox.vgrow="ALWAYS">
                     <placeholder>
                         <StackPane>
                             <children>
@@ -132,7 +132,7 @@
                            </effect>
                         </Button>
                         <Button fx:id="btnModifica" mnemonicParsing="false" onAction="#onModifica" style="-fx-background-color: #ebf2fa; -fx-text-fill: #003366; -fx-font-weight: bold; -fx-border-color: #003366; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 18 8 18; -fx-cursor: hand;" text="Modifica" />
-                        <Button id="btnCancella" fx:id="btnCancella" mnemonicParsing="false" onAction="#onCancella" style="-fx-background-color: #fdf2f2; -fx-text-fill: #b91c1c; -fx-font-weight: bold; -fx-border-color: #dc2626; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 8 18 8 18; -fx-cursor: hand;" text="Cancella" />
+                        <Button id="btnCancella" fx:id="btnCancella" cancelButton="true" mnemonicParsing="false" onAction="#onCancella" style="-fx-background-color: #fdf2f2; -fx-text-fill: #b91c1c; -fx-font-weight: bold; -fx-border-color: #dc2626; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 8 18 8 18; -fx-cursor: hand;" text="Cancella" />
                      </children>
                      <VBox.margin>
                         <Insets />
@@ -147,6 +147,9 @@
                </effect>
             </VBox>
          </children>
+         <padding>
+            <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+         </padding>
       </VBox>
    </children>
 </fx:root>
