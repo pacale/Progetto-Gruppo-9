@@ -20,7 +20,7 @@ import it.unisa.diem.oop.exception.ValidazioneException;
  * @see it.unisa.diem.oop.service.GestioneAule
  * @see Prenotazione#conAula(Aula)
  */
-public class Aula implements Serializable  {
+public class Aula implements Serializable, Comparable<Aula> {
     /// @brief Versione di serializzazione, necessaria per la persistenza su file.
     private static final long serialVersionUID = 1L;
     
@@ -139,6 +139,19 @@ public class Aula implements Serializable  {
     @Override
     public int hashCode() { 
         return codice.hashCode();
+    }
+    
+     /*!
+     * @brief Confronta due aule in base al nome e se i nomi sono uguali in base al codice.
+     *
+     * @param[in] altra oggetto da confrontare.
+     *
+     * @return true se obj è un Aula con lo stesso codice, false altrimenti.
+     */
+    @Override
+    public int compareTo(Aula altra) {
+        int c = nome.compareToIgnoreCase(altra.nome);
+        return (c != 0) ? c : codice.compareTo(altra.codice);
     }
 
      /**

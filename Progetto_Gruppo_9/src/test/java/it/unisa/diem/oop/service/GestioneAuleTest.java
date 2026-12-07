@@ -98,6 +98,13 @@ public class GestioneAuleTest {
         assertEquals(2, gestione.elencaTutte().size());
     }
 
+    @Test
+    public void elencaTutteOrdinaPerNome() throws Exception {
+        Aula laboratorio = new Aula("LAB1", "aula Informatica", "Edificio F", 1, 25);
+        gestione.inserisci(laboratorio);
+
+        assertEquals(Arrays.asList(laboratorio, magna, p3), gestione.elencaTutte());
+    }
 
     @Test
     public void modificaSostituisceLAulaInTutteLePrenotazioniAnchePassate() throws Exception {

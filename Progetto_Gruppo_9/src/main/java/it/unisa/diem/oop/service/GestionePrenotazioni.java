@@ -82,6 +82,7 @@ public class GestionePrenotazioni {
         for (Aula aula : archivio.getAuleInterne().values())
             if ((capienzaMinima == null || aula.getCapienza() >= capienzaMinima) && isAulaLibera(aula, data, oraInizio, oraFine))
                 libere.add(aula);
+        Collections.sort(libere);
         return libere;
     }
 
