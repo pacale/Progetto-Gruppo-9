@@ -152,6 +152,7 @@ public class GestionePrenotazioni {
      * @see validaIntervalloRicorrenza(LocalDate, LocalDate)
      */
     public List<Prenotazione> inserisciRicorrente(String codiceAula, String emailDocente,TipoAttivita tipoAttivita, String denominazione,LocalDate dataInizio, LocalDate dataTermine,LocalTime oraInizio, LocalTime oraFine)throws ElementoNonTrovatoException, ValidazioneException, ConflittoPrenotazioneException,PersistenzaException {
+        validaIntervalloRicorrenza(dataInizio, dataTermine);
         Aula aula = trovaAulaEsistente(codiceAula);
         Docente docente = trovaDocenteEsistente(emailDocente);
 
@@ -184,7 +185,7 @@ public class GestionePrenotazioni {
      * @see it.unisa.diem.oop.model.Prenotazione#eCompresaIn(LocalDate, LocalTime, LocalTime)
      */
     public List<Prenotazione> elencaFiltrate(String codiceAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
-        
+        validaFiltriTemporali(data, oraInizio, oraFine);
         String chiaveAula = codiceAula == null ? null : codiceAula.trim().toUpperCase();
         String chiaveDocente = emailDocente == null ? null : emailDocente.trim().toLowerCase();
 

@@ -35,7 +35,6 @@ public class DocenteTest {
         assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@gmail.com", "Nicola", "Capuano"));
         assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@unisa.it.com", "Nicola", "Capuano"));
         assertThrows(ValidazioneException.class, () -> new Docente("@unisa.it", "Nicola", "Capuano"));
-        assertThrows(ValidazioneException.class, () -> new Docente("n.capuano@unisa.it", "Nicola", "Capuano"));
         assertThrows(ValidazioneException.class, () -> new Docente("n. capuanounisa.it", "Nicola", "Capuano"));
     }
 
