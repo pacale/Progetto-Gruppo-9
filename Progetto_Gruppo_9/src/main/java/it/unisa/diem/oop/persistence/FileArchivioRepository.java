@@ -83,8 +83,9 @@ public class FileArchivioRepository implements ArchivioRepository {
      *
      * @throws PersistenzaException se il file esiste ma è illeggibile o malformato.
      *
-     * @see it.unisa.diem.oop.controller.AulaController#caricaAule()
-     * @see leggiSnapshotDaFile()
+     * @see ArchivioRepository#caricaAule()
+     * @see it.unisa.diem.oop.service.ArchivioService
+     * @see #leggiSnapshotDaFile()
      */
     @Override
     public List<Aula> caricaAule() throws PersistenzaException {
@@ -102,8 +103,9 @@ public class FileArchivioRepository implements ArchivioRepository {
      *
      * @throws PersistenzaException se il file esiste ma è illeggibile o malformato.
      *
-     * @see it.unisa.diem.oop.controller.DocenteController#caricaDocenti()
-     * @see leggiSnapshotDaFile()
+     * @see ArchivioRepository#caricaAule()
+     * @see it.unisa.diem.oop.service.ArchivioService
+     * @see #leggiSnapshotDaFile()
      */
     @Override
     public List<Docente> caricaDocenti() throws PersistenzaException {
@@ -121,8 +123,9 @@ public class FileArchivioRepository implements ArchivioRepository {
      *
      * @throws PersistenzaException se il file esiste ma è illeggibile o malformato.
      *
-     * @see it.unisa.diem.oop.controller.PrenotazioniController#caricaPrenotazioni()
-     * @see leggiSnapshotDaFile()
+     * @see ArchivioRepository#caricaAule()
+     * @see it.unisa.diem.oop.service.ArchivioService
+     * @see #leggiSnapshotDaFile()
      */
     @Override
     public List<Prenotazione> caricaPrenotazioni() throws PersistenzaException {
@@ -138,8 +141,12 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @param[in] prenotazioni elenco completo delle prenotazioni da salvare.
      *
      * @pre  aule != null && docenti != null && prenotazioni != null
-     * @post se il metodo termina normalmente, il file contiene esattamente i tre elenchi.
-     * @post se viene sollevata l'eccezione, il file è quello precedente la chiamata.
+     *
+     * @post se il metodo termina normalmente, il file contiene i tre elenchi, con gli stessi elementi
+     *       e nello stesso ordine; se il file non esisteva, viene creato.
+     * @post se viene sollevata l'eccezione, il file è nello stato precedente la chiamata
+     *       (se non esisteva, continua a non esistere).
+     * @post le liste passate non vengono modificate.
      *
      * @throws PersistenzaException se la scrittura non va a buon fine.
      *
@@ -157,9 +164,10 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @pre  nessuna.
      * @post il file su disco non viene modificato.
      *
-     * @return oggetto che contiene aule, docenti e prenotazioni, oppure null se il file non esiste.
+     * @return lo Snapshot letto dal file, oppure null se il file non esiste.
      *
-     * @throws PersistenzaException se il file esiste ma non è leggibile o il contenuto è malformato.
+     * @throws PersistenzaException se il file esiste ma non è leggibile, è malformato
+     *         o non contiene uno Snapshot.
      *
      * @see verificaLeggibilitaFile(Path)
      */
@@ -179,15 +187,17 @@ public class FileArchivioRepository implements ArchivioRepository {
         return letto;
     }
 
-    /**
+    /*!
      * @brief Scrive il contenuto su un file temporaneo e lo rinomina atomicamente sulla destinazione.
      *
      * @param[in] destinazione percorso del file finale da sostituire.
      * @param[in] contenuto    oggetto serializzabile da scrivere.
      *
      * @pre  destinazione != null && contenuto è Serializable
+     * @pre  la cartella che contiene destinazione esiste ed è scrivibile
+     *
      * @post se il metodo termina normalmente, il file destinazione contiene contenuto.
-     * @post se viene sollevata l'eccezione, il file destinazione è invariato.
+     * @post se viene sollevata l'eccezione, il file destinazione è invariato  e il file temporaneo è stato eliminato (se possibile).
      *
      * @throws PersistenzaException se la scrittura o la rinomina falliscono.
      */
@@ -217,7 +227,7 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @param[in] percorso percorso del file da controllare.
      *
      * @pre  percorso != null
-     * @post se il metodo termina normalmente, il file non esiste oppure è leggibile.
+     * @post @post se il metodo termina normalmente, il file non esiste oppure è un file regolare leggibile.
      *
      * @throws PersistenzaException se il file esiste ma non è leggibile o non è un file regolare.
      */
