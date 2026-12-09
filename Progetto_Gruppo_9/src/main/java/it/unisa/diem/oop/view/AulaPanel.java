@@ -84,8 +84,7 @@ public class AulaPanel extends VBox implements VistaAule {
     private void initialize() {
         configuraColonneTabella();
         tabellaAule.setItems(datiAule);
-        tabellaAule.getSelectionModel().selectedItemProperty().addListener(
-                (osservabile, vecchiaSelezione, nuovaSelezione) -> aggiornaStatoPulsanti());
+        tabellaAule.getSelectionModel().selectedItemProperty().addListener((osservabile, vecchiaSelezione, nuovaSelezione) -> aggiornaStatoPulsanti());
         aggiornaStatoPulsanti();
     }
 
@@ -224,12 +223,7 @@ public class AulaPanel extends VBox implements VistaAule {
                 if (!formAperto.isConfermato()) {
                     return;
                 }
-                salvata = controller.salvaAula(codiceOriginale,
-                        formAperto.getCodiceInserito(),
-                        formAperto.getNomeInserito(),
-                        formAperto.getEdificioInserito(),
-                        formAperto.getPianoInserito(),
-                        formAperto.getCapienzaInserita());
+                salvata = controller.salvaAula(codiceOriginale,formAperto.getCodiceInserito(),formAperto.getNomeInserito(),formAperto.getEdificioInserito(),formAperto.getPianoInserito(),formAperto.getCapienzaInserita());
             }
         } finally {
             formAperto = null;

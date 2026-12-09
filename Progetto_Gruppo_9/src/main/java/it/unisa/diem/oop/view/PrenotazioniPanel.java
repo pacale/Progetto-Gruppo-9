@@ -105,8 +105,7 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
         configuraColonneTabella();
         configuraSelettoriFiltro();
         tabellaPrenotazioni.setItems(datiPrenotazioni);
-        tabellaPrenotazioni.getSelectionModel().selectedItemProperty().addListener(
-                (osservabile, vecchiaSelezione, nuovaSelezione) -> aggiornaStatoPulsanti());
+        tabellaPrenotazioni.getSelectionModel().selectedItemProperty().addListener((osservabile, vecchiaSelezione, nuovaSelezione) -> aggiornaStatoPulsanti());
         aggiornaStatoPulsanti();
     }
 
@@ -189,7 +188,7 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
         return tabellaPrenotazioni.getSelectionModel().getSelectedItem();
     }
 
-    // ---------------- gestori degli eventi (agganciati dall'FXML) ----------------
+    // gestori degli eventi (agganciati dall'FXML)
 
     @FXML
     private void onFiltra() {
@@ -243,13 +242,8 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
      */
     @Override
     public void aggiornaSelettoriFiltro(List<Aula> aule, List<Docente> docenti) {
-        int indiceAula = aule.indexOf(comboFiltroAula.getValue());
         comboFiltroAula.getItems().setAll(aule);
-        comboFiltroAula.setValue(indiceAula >= 0 ? aule.get(indiceAula) : null);
-
-        int indiceDocente = docenti.indexOf(comboFiltroDocente.getValue());
         comboFiltroDocente.getItems().setAll(docenti);
-        comboFiltroDocente.setValue(indiceDocente >= 0 ? docenti.get(indiceDocente) : null);
     }
 
     ///@brief Svuota tutti i filtri (aula, docente, data, fascia oraria).
