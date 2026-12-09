@@ -21,7 +21,7 @@ public class Docente implements Serializable, Comparable<Docente>{
     /// @brief Versione di serializzazione, necessaria per la persistenza su file.
     private static final long serialVersionUID = 1L;
     
-    /// @brief Formato accettato per l'e-mail normalizzata: parte locale senza spazi, dominio @unisa.it.
+    /// @brief Formato accettato per l'e-mail normalizzata: parte locale senza spazi, dominio \@unisa.it.
     private static final String FORMATO_EMAIL = "[a-z0-9._%+-]+@unisa\\.it";
 
     /// @brief Nome del docente
@@ -42,7 +42,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @post getEmail() restituisce l'e-mail normalizzata
      * @post getNome() e getCognome() restituiscono i valori forniti
      *
-     * @throws ValidazioneException se nome o cognome sono vuoti o l'e-mail non è valida.
+     * @throws ValidazioneException se nome o cognome sono nulli o vuoti o l'e-mail non è valida.
      *
      * @see validaCampi(String, String, String)
      * @see normalizzaEmail(String)
@@ -54,11 +54,11 @@ public class Docente implements Serializable, Comparable<Docente>{
         this.cognome = cognome;
     }
     
-     /** 
+    /** 
       * @brief Restituisce l'e-mail istituzionale normalizzata.
       * 
       * @return e-mail del docente, mai null. 
-      */
+     */
     public String getEmail() { 
         return email;
     }
@@ -93,8 +93,6 @@ public class Docente implements Serializable, Comparable<Docente>{
      *
      * @return valore negativo, zero o positivo se this precede, è pari o segue altro.
      *
-     * @throws NullPointerException se altro è null.
-     *
      * @see it.unisa.diem.oop.service.GestioneDocenti#elencaOrdinati()
      */
     @Override
@@ -123,6 +121,8 @@ public class Docente implements Serializable, Comparable<Docente>{
 
     /**
      * @brief Calcola l'hash code coerente con equals (basato sulla sola e-mail).
+     * 
+     * @post due docenti con la stessa e-mail hanno lo stesso hash code.
      * 
      * @return valore hash.
      */
@@ -165,11 +165,16 @@ public class Docente implements Serializable, Comparable<Docente>{
     }
 
     /*!
-     * @brief Verifica che l'e-mail abbia un formato sintatticamente valido per l'Università di Salerno (@unisa.it).
+     * @brief Verifica che l'e-mail abbia un formato sintatticamente valido per l'Università di Salerno (\@unisa.it).
      *
      * @param[in] email e-mail da controllare.
      *
+     * @pre nessuna: email null viene gestita.
+     *
      * @return true se email non è null e rispetta il formato atteso, false altrimenti.
+     *
+     * @see normalizzaEmail
+     * @see FORMATO_EMAIL.
      */
     private boolean isEmailValida(String email) {
         return email != null && normalizzaEmail(email).matches(FORMATO_EMAIL);

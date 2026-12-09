@@ -16,6 +16,7 @@ import it.unisa.diem.oop.model.Prenotazione;
  * - se l'archivio non esiste, i metodi di caricamento restituiscono liste vuote;
  * - se l'archivio esiste ma è illeggibile o malformato, sollevano
  *   PersistenzaException senza modificarlo.
+ * - il salvataggio è atomico: se fallisce, l'archivio resta nello stato precedente.
  *
  * @see FileArchivioRepository
  * @see it.unisa.diem.oop.service.ArchivioService
@@ -69,8 +70,10 @@ public interface ArchivioRepository {
      * @post se il metodo termina normalmente, caricaAule(), caricaDocenti() e
      *       caricaPrenotazioni() restituiscono liste con elementi equivalenti
      *       a quelli salvati e nello stesso ordine.
-     * @post se viene sollevata l'eccezione, l'archivio persistente resta quello precedente.
+     * @post se viene sollevata l'eccezione, l'archivio persistente resta nello stato precedente
+     *       (se non esisteva, continua a non esistere).
      * @post le liste passate come parametro non vengono modificate.
+     * @post se l'archivio non esisteva, viene creato.
      *
      * @throws PersistenzaException se la scrittura non va a buon fine.
      */

@@ -1,17 +1,16 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.oop.controller;
 
 import java.util.List;
 import it.unisa.diem.oop.model.Aula;
 
-/*!
- * @brief Operazione della vista Ricerca disponibilità invocata da PrenotazioneController.
+/**
+ * @brief Contratto della vista Ricerca disponibilità, usato da PrenotazioneController.
  *
- * @see it.unisa.diem.oop.controller.PrenotazioneController#cercaAuleDisponibili
+ * Il controller non dipende dall'implementazione grafica (JavaFX): chiama solo
+ * i metodi di questa interfaccia.
+ *
+ * @see PrenotazioneController#cercaAuleDisponibili
+ * @see PrenotazioneController#ripristinaFiltriDisponibilita()
  * @see it.unisa.diem.oop.view.DisponibilitaPanel
  */
 public interface VistaDisponibilita {
@@ -23,12 +22,18 @@ public interface VistaDisponibilita {
      * 
      * @pre  auleDisponibili != null
      * 
-     * @post la tabella mostra esattamente gli elementi di auleDisponibili.
+     * @post la tabella mostra gli elementi di auleDisponibili, nello stesso ordine;
+     *       se la lista è vuota la tabella è vuota.
+     * @post la lista passata non viene modificata.
      */
     void mostraAuleDisponibili(List<Aula> auleDisponibili);
     
-    /*!
-     * @brief Svuota tutti i filtri (aula, docente, data, fascia oraria).
+    /**
+     * @brief Svuota i campi di ricerca della sezione (data, fascia oraria, capienza minima).
+     *
+     * @pre  nessuna.
+     *
+     * @post i campi di ricerca della vista sono vuoti.
      */
     void pulisciFiltri();
 }
