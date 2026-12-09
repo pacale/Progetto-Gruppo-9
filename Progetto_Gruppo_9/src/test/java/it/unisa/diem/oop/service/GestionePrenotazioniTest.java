@@ -217,7 +217,7 @@ public class GestionePrenotazioniTest {
                                                        GIOVEDI.plusDays(1), ORE_9, ORE_11);
         Prenotazione presto = lezioneP3RossiGiovedi9_11();
 
-        assertEquals(Arrays.asList(presto, tardi), gestione.elencaFiltrate(null, null, null, null, null));
+        assertEquals(Arrays.asList(presto, tardi), gestione.elencaFiltrate(null, null, null, null, null, null));
     }
 
     @Test
@@ -226,25 +226,42 @@ public class GestionePrenotazioniTest {
         Prenotazione magnaBianchi = gestione.inserisciSingola("MAGNA", "l.bianchi@unisa.it", TipoAttivita.ESAME,
                                                               "Fisica", GIOVEDI, ORE_9, ORE_11);
 
-        assertEquals(Arrays.asList(p3Rossi), gestione.elencaFiltrate("p3", null, null, null, null));
-        assertEquals(Arrays.asList(magnaBianchi), gestione.elencaFiltrate(null, "L.BIANCHI@unisa.it", null, null, null));
-        assertTrue(gestione.elencaFiltrate("P3", "l.bianchi@unisa.it", null, null, null).isEmpty());
+        assertEquals(Arrays.asList(p3Rossi), gestione.elencaFiltrate("p3", null, null, null, null, null));
+        assertEquals(Arrays.asList(magnaBianchi), gestione.elencaFiltrate(null, "L.BIANCHI@unisa.it", null, null, null,null));
+        assertTrue(gestione.elencaFiltrate("P3", "l.bianchi@unisa.it", null, null, null, null).isEmpty());
     }
 
     @Test
     public void elencaFiltratePerDataEFasciaInteramenteCompresa() throws Exception {
         Prenotazione p = lezioneP3RossiGiovedi9_11();
 
-        assertEquals(Arrays.asList(p), gestione.elencaFiltrate(null, null, GIOVEDI, LocalTime.of(8, 0), ORE_11));
-        assertTrue(gestione.elencaFiltrate(null, null, GIOVEDI, LocalTime.of(10, 0), ORE_13).isEmpty());
-        assertTrue(gestione.elencaFiltrate(null, null, GIOVEDI.plusDays(1), null, null).isEmpty());
+        assertEquals(Arrays.asList(p), gestione.elencaFiltrate(null, null, GIOVEDI,GIOVEDI, LocalTime.of(8, 0), ORE_11));
+        assertTrue(gestione.elencaFiltrate(null, null, GIOVEDI,GIOVEDI, LocalTime.of(10, 0), ORE_13).isEmpty());
+        assertTrue(gestione.elencaFiltrate(null, null, GIOVEDI.plusDays(1),GIOVEDI.plusDays(1), null, null).isEmpty());
+    }
+    
+    @Test
+    public void elencaFiltratePerIntervalloDiDate() throws Exception {
+        Prenotazione giovedi = lezioneP3RossiGiovedi9_11();
+        Prenotazione lunedi = gestione.inserisciSingola("MAGNA", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",
+                                                        GIOVEDI.plusDays(4), ORE_9, ORE_11);
+
+        assertEquals(Arrays.asList(giovedi, lunedi), gestione.elencaFiltrate(null, null, GIOVEDI, GIOVEDI.plusDays(4), null, null));
+        assertEquals(Arrays.asList(lunedi), gestione.elencaFiltrate(null, null, GIOVEDI.plusDays(1), null, null, null));
+        assertEquals(Arrays.asList(giovedi), gestione.elencaFiltrate(null, null, null, GIOVEDI.plusDays(3), null, null));
+        assertEquals(Arrays.asList(giovedi), gestione.elencaFiltrate(null, null, GIOVEDI.minusDays(1), GIOVEDI.plusDays(1), ORE_9, ORE_11));
+    }
+
+    @Test
+    public void intervalloDiDateInvertitoERifiutato() {
+        assertThrows(ValidazioneException.class, () -> gestione.elencaFiltrate(null, null, GIOVEDI.plusDays(1), GIOVEDI, null, null));
     }
 
     @Test
     public void fasciaOrariaIncompletaOIncoerenteERifiutata() {
-        assertThrows(ValidazioneException.class, () -> gestione.elencaFiltrate(null, null, GIOVEDI, ORE_9, null));
-        assertThrows(ValidazioneException.class, () -> gestione.elencaFiltrate(null, null, GIOVEDI, null, ORE_9));
-        assertThrows(ValidazioneException.class, () -> gestione.elencaFiltrate(null, null, GIOVEDI, ORE_11, ORE_9));
+        assertThrows(ValidazioneException.class, () -> gestione.elencaFiltrate(null, null, GIOVEDI, GIOVEDI, ORE_9, null));
+        assertThrows(ValidazioneException.class, () -> gestione.elencaFiltrate(null, null, GIOVEDI, GIOVEDI, null, ORE_9));
+        assertThrows(ValidazioneException.class, () -> gestione.elencaFiltrate(null, null, GIOVEDI, GIOVEDI, ORE_11, ORE_9));
     }
 
     @Test

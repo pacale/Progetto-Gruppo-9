@@ -144,22 +144,45 @@ public class PrenotazioneTest {
 
     @Test
     public void senzaFiltriLaPrenotazioneECompresa() {
-        assertTrue(lezione.eCompresaIn(null, null, null));
+        assertTrue(lezione.eCompresaIn(null, null, null,null));
     }
 
     @Test
     public void filtroPerData() {
-        assertTrue(lezione.eCompresaIn(GIORNO, null, null));
-        assertFalse(lezione.eCompresaIn(GIORNO.plusDays(1), null, null));
+        assertTrue(lezione.eCompresaIn(GIORNO,GIORNO, null, null));
+        assertFalse(lezione.eCompresaIn(GIORNO.plusDays(1),GIORNO.plusDays(1), null, null));
     }
 
     @Test
     public void filtroPerFasciaRichiedeIntervalloInteramenteContenuto() {
-        assertTrue(lezione.eCompresaIn(GIORNO, ORE_9, ORE_11));                     // estremi coincidenti
-        assertTrue(lezione.eCompresaIn(GIORNO, LocalTime.of(8, 0), ORE_13));
-        assertFalse(lezione.eCompresaIn(GIORNO, LocalTime.of(10, 0), ORE_13));      // solo sovrapposta
-        assertFalse(lezione.eCompresaIn(GIORNO, LocalTime.of(8, 0), LocalTime.of(10, 0)));
-        assertFalse(lezione.eCompresaIn(GIORNO.plusDays(1), ORE_9, ORE_11));        // fascia ok ma data no
+        assertTrue(lezione.eCompresaIn(GIORNO,GIORNO, ORE_9, ORE_11));                     // estremi coincidenti
+        assertTrue(lezione.eCompresaIn(GIORNO,GIORNO, LocalTime.of(8, 0), ORE_13));
+        assertFalse(lezione.eCompresaIn(GIORNO,GIORNO, LocalTime.of(10, 0), ORE_13));      // solo sovrapposta
+        assertFalse(lezione.eCompresaIn(GIORNO,GIORNO, LocalTime.of(8, 0), LocalTime.of(10, 0)));
+        assertFalse(lezione.eCompresaIn(GIORNO.plusDays(1),GIORNO.plusDays(1), ORE_9, ORE_11));        // fascia ok ma data no
+    }
+    
+    @Test
+    public void filtroPerIntervalloDiDateConEstremiInclusi() {
+        assertTrue(lezione.eCompresaIn(GIORNO.minusDays(2), GIORNO.plusDays(2), null, null));
+        assertTrue(lezione.eCompresaIn(GIORNO, GIORNO.plusDays(2), null, null));            // primo giorno incluso
+        assertTrue(lezione.eCompresaIn(GIORNO.minusDays(2), GIORNO, null, null));           // ultimo giorno incluso
+        assertFalse(lezione.eCompresaIn(GIORNO.plusDays(1), GIORNO.plusDays(5), null, null));
+        assertFalse(lezione.eCompresaIn(GIORNO.minusDays(5), GIORNO.minusDays(1), null, null));
+    }
+
+    @Test
+    public void filtroPerIntervalloConUnSoloEstremo() {
+        assertTrue(lezione.eCompresaIn(GIORNO, null, null, null));                // dal giorno in poi
+        assertFalse(lezione.eCompresaIn(GIORNO.plusDays(1), null, null, null));
+        assertTrue(lezione.eCompresaIn(null, GIORNO, null, null));                // fino al giorno
+        assertFalse(lezione.eCompresaIn(null, GIORNO.minusDays(1), null, null));
+    }
+
+    @Test
+    public void filtroPerIntervalloEFasciaOraria() {
+        assertTrue(lezione.eCompresaIn(GIORNO.minusDays(1), GIORNO.plusDays(1), LocalTime.of(8, 0), ORE_13));
+        assertFalse(lezione.eCompresaIn(GIORNO.minusDays(1), GIORNO.plusDays(1), LocalTime.of(10, 0), ORE_13));
     }
 
     //ordinamento
