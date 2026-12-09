@@ -33,7 +33,7 @@ import javafx.util.StringConverter;
  * @brief Pannello JavaFX della sezione Prenotazioni.
  *
  * Mostra la TableView delle prenotazioni in ordine cronologico, i filtri per
- * aula, docente, data e fascia oraria, e i comandi di nuova prenotazione e
+ * aula, docente, intervallo di date e fascia oraria, i comandi di nuova prenotazione e
  * cancellazione. Il layout è definito in PrenotazioniPanel.fxml (fx:root di
  * tipo VBox) e questa classe ne è il controller FXML.
  *
@@ -54,7 +54,8 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
     /// @brief Filtri.
     @FXML private ComboBox<Aula> comboFiltroAula;
     @FXML private ComboBox<Docente> comboFiltroDocente;
-    @FXML private DatePicker pickerDataFiltro;
+    @FXML private DatePicker pickerDataDaFiltro;
+    @FXML private DatePicker pickerDataAFiltro;
     @FXML private TextField campoOraInizioFiltro;
     @FXML private TextField campoOraFineFiltro;
 
@@ -157,7 +158,9 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
                 return null; // non usato: la ComboBox non è editabile
             }
         });
-        pickerDataFiltro.setEditable(false);
+        
+        pickerDataDaFiltro.setEditable(false);
+        pickerDataAFiltro.setEditable(false);
     }
 
     ///@brief Abilita Cancella solo quando in tabella è selezionata una prenotazione.
@@ -195,7 +198,8 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
         controller.filtraPrenotazioni(
                 (aula == null) ? null : aula.getCodice(),
                 (docente == null) ? null : docente.getEmail(),
-                pickerDataFiltro.getValue(),
+                pickerDataDaFiltro.getValue(),
+                pickerDataAFiltro.getValue(),
                 campoOraInizioFiltro.getText(),
                 campoOraFineFiltro.getText());
     }
@@ -253,7 +257,8 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
     public void pulisciFiltri() {
         comboFiltroAula.setValue(null);
         comboFiltroDocente.setValue(null);
-        pickerDataFiltro.setValue(null);
+        pickerDataDaFiltro.setValue(null);
+        pickerDataAFiltro.setValue(null);
         campoOraInizioFiltro.clear();
         campoOraFineFiltro.clear();
     }

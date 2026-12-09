@@ -273,24 +273,29 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
          return siSovrapponeA(altra.data, altra.oraInizio, altra.oraFine) && (aula.equals(altra.aula) || docente.equals(altra.docente));
     }
 
-    /*!
-     * @brief Verifica se la prenotazione soddisfa un filtro per data ed eventuale fascia oraria.
+     /*!
+     * @brief Verifica se la prenotazione soddisfa un filtro per intervallo di date ed eventuale fascia oraria.
      *
-     * @param[in] dataFiltro      data richiesta, oppure null per non filtrare per data.
+     * La fascia oraria vale per ogni giorno dell'intervallo: la prenotazione è compresa
+     * se la sua data è nell'intervallo e il suo orario è interamente dentro la fascia.
+     *
+     * @param[in] dataDa          primo giorno dell'intervallo (incluso), oppure null per nessun limite inferiore.
+     * @param[in] dataA           ultimo giorno dell'intervallo (incluso), oppure null per nessun limite superiore.
      * @param[in] oraInizioFiltro inizio della fascia oraria, oppure null.
      * @param[in] oraFineFiltro   fine della fascia oraria, oppure null.
      *
+     * @pre  se entrambe valorizzate, !dataDa.isAfter(dataA)
      * @pre  oraInizioFiltro e oraFineFiltro sono entrambi null o entrambi non null
      * @pre  se valorizzati, oraInizioFiltro.isBefore(oraFineFiltro)
      *
-     * @return true se (dataFiltro == null || data.equals(dataFiltro)) e, se la fascia è indicata,
-     *         oraInizio >= oraInizioFiltro && oraFine <= oraFineFiltro (la prenotazione deve essere
-     *         interamente contenuta nella fascia); false altrimenti.
+     * @return true se la prenotazione rientra nei filtri indicati, false altrimenti.
      *
-     * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalTime, LocalTime)
+     * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalDate, LocalTime, LocalTime)
      */
-    public boolean eCompresaIn(LocalDate dataFiltro, LocalTime oraInizioFiltro, LocalTime oraFineFiltro) {
-        if (dataFiltro != null && !data.equals(dataFiltro)) 
+    public boolean eCompresaIn(LocalDate dataDa, LocalDate dataA, LocalTime oraInizioFiltro, LocalTime oraFineFiltro) {
+        if (dataDa != null && data.isBefore(dataDa))
+            return false;
+        if (dataA != null && data.isAfter(dataA))
             return false;
         if (oraInizioFiltro == null)
             return true;   // per precondizione anche oraFineFiltro è null

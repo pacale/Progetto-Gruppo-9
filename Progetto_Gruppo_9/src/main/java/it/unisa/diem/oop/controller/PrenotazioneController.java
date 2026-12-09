@@ -83,7 +83,8 @@ public class PrenotazioneController {
      *
      * @param[in] codiceAula     codice dell'aula, oppure null per tutte.
      * @param[in] emailDocente   e-mail del docente, oppure null per tutti.
-     * @param[in] data           data, oppure null per tutte.
+     * @param[in] dataDa         primo giorno dell'intervallo, oppure null per nessun limite.
+     * @param[in] dataA          ultimo giorno dell'intervallo, oppure null per nessun limite.
      * @param[in] oraInizioTesto inizio fascia come testo HH:mm, eventualmente vuoto.
      * @param[in] oraFineTesto   fine fascia come testo HH:mm, eventualmente vuoto.
      *
@@ -92,16 +93,16 @@ public class PrenotazioneController {
      *
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate
      */
-    public void filtraPrenotazioni(String codiceAula, String emailDocente, LocalDate data, String oraInizioTesto, String oraFineTesto) {
+   public void filtraPrenotazioni(String codiceAula, String emailDocente, LocalDate dataDa, LocalDate dataA, String oraInizioTesto, String oraFineTesto) {
          try {
-             
+
             LocalTime inizio = parseOraOpzionale(oraInizioTesto, "Ora inizio fascia");
             LocalTime fine = parseOraOpzionale(oraFineTesto, "Ora fine fascia");
-            
-            vistaPrenotazioni.mostraPrenotazioni(gestionePrenotazioni.elencaFiltrate(codiceAula, emailDocente, data, inizio, fine));
-            
+
+            vistaPrenotazioni.mostraPrenotazioni(gestionePrenotazioni.elencaFiltrate(codiceAula, emailDocente, dataDa, dataA, inizio, fine));
+
         } catch (ValidazioneException e) {
-            
+
             vistaMessaggi.mostraErrore(e.getMessage());
         }
     }
@@ -353,7 +354,7 @@ public class PrenotazioneController {
         
         vistaPrenotazioni.aggiornaSelettoriFiltro(gestioneAule.elencaTutte(), gestioneDocenti.elencaOrdinati());
         
-        filtraPrenotazioni(null, null, null, null, null);
+        filtraPrenotazioni(null, null, null, null, null, null);
     }
 }
 

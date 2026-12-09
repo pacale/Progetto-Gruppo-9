@@ -171,7 +171,8 @@ public class GestionePrenotazioni {
      *
      * @param[in] codiceAula   codice dell'aula, oppure null per tutte.
      * @param[in] emailDocente e-mail del docente, oppure null per tutti.
-     * @param[in] data         data, oppure null per tutte.
+     * @param[in] dataDa       primo giorno dell'intervallo (incluso), oppure null per nessun limite.
+     * @param[in] dataA        ultimo giorno dell'intervallo (incluso), oppure null per nessun limite.
      * @param[in] oraInizio    inizio della fascia oraria, oppure null.
      * @param[in] oraFine      fine della fascia oraria, oppure null.
      *
@@ -179,19 +180,20 @@ public class GestionePrenotazioni {
      *
      * @return lista ordinata secondo it.unisa.diem.oop.model.Prenotazione#compareTo.
      *
-     * @throws ValidazioneException se la fascia oraria è incompleta (solo un estremo) o incoerente.
+     * @throws ValidazioneException se dataDa è successiva a dataA, oppure se la fascia oraria
+     *         è incompleta (solo un estremo) o incoerente.
      *
-     * @see validaFiltriTemporali(LocalDate, LocalTime, LocalTime)
-     * @see it.unisa.diem.oop.model.Prenotazione#eCompresaIn(LocalDate, LocalTime, LocalTime)
+     * @see validaFiltriTemporali(LocalDate, LocalDate, LocalTime, LocalTime)
+     * @see it.unisa.diem.oop.model.Prenotazione#eCompresaIn(LocalDate, LocalDate, LocalTime, LocalTime)
      */
-    public List<Prenotazione> elencaFiltrate(String codiceAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
-        validaFiltriTemporali(data, oraInizio, oraFine);
+    public List<Prenotazione> elencaFiltrate(String codiceAula, String emailDocente, LocalDate dataDa, LocalDate dataA, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
+        validaFiltriTemporali(dataDa, dataA, oraInizio, oraFine);
         String chiaveAula = codiceAula == null ? null : codiceAula.trim().toUpperCase();
         String chiaveDocente = emailDocente == null ? null : emailDocente.trim().toLowerCase();
 
         List<Prenotazione> risultato = new ArrayList<>();
         for (Prenotazione p : archivio.getPrenotazioniInterne())
-            if ((chiaveAula == null || p.getAula().getCodice().equals(chiaveAula)) && (chiaveDocente == null || p.getDocente().getEmail().equals(chiaveDocente)) && p.eCompresaIn(data, oraInizio, oraFine))
+            if ((chiaveAula == null || p.getAula().getCodice().equals(chiaveAula)) && (chiaveDocente == null || p.getDocente().getEmail().equals(chiaveDocente)) && p.eCompresaIn(dataDa, dataA, oraInizio, oraFine))
                 risultato.add(p);
         Collections.sort(risultato);
         return risultato;
@@ -347,19 +349,23 @@ public class GestionePrenotazioni {
         }
     }
 
-    /*!
+        /*!
      * @brief Controlla la coerenza dei filtri temporali.
      *
-     * @param[in] data      data del filtro, oppure null.
+     * @param[in] dataDa    inizio dell'intervallo di date, oppure null.
+     * @param[in] dataA     fine dell'intervallo di date, oppure null.
      * @param[in] oraInizio inizio fascia, oppure null.
      * @param[in] oraFine   fine fascia, oppure null.
      *
-     * @post se il metodo termina normalmente, oraInizio e oraFine sono entrambi null o
-     *       entrambi valorizzati con oraInizio.isBefore(oraFine).
+     * @post se il metodo termina normalmente, dataDa non è successiva a dataA (quando entrambe
+     *       valorizzate) e oraInizio e oraFine sono entrambi null o entrambi valorizzati con
+     *       oraInizio.isBefore(oraFine).
      *
-     * @throws ValidazioneException se la fascia è incompleta o incoerente.
+     * @throws ValidazioneException se l'intervallo di date è invertito o la fascia è incompleta o incoerente.
      */
-    private void validaFiltriTemporali(LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
+    private void validaFiltriTemporali(LocalDate dataDa, LocalDate dataA, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
+        if (dataDa != null && dataA != null && dataDa.isAfter(dataA))
+            throw new ValidazioneException("La data \"Dal\" non può essere successiva alla data \"Al\".");
         if ((oraInizio == null) != (oraFine == null))
             throw new ValidazioneException("Per filtrare per fascia oraria indicare sia l'ora di inizio sia l'ora di fine.");
         if (oraInizio != null && !oraInizio.isBefore(oraFine))
