@@ -58,7 +58,7 @@ public interface ArchivioRepository {
      */
     List<Prenotazione> caricaPrenotazioni() throws PersistenzaException;
 
-    /**
+    /*!
      * @brief Salva in un'unica operazione lo stato completo dell'archivio.
      *
      * @param[in] aule         elenco completo delle aule da salvare.
@@ -66,9 +66,11 @@ public interface ArchivioRepository {
      * @param[in] prenotazioni elenco completo delle prenotazioni da salvare.
      *
      * @pre  aule != null && docenti != null && prenotazioni != null
-     * @post se il metodo termina normalmente, una successiva chiamata ai metodi
-     *       carica* restituisce liste con gli stessi elementi.
+     * @post se il metodo termina normalmente, caricaAule(), caricaDocenti() e
+     *       caricaPrenotazioni() restituiscono liste con elementi equivalenti
+     *       a quelli salvati e nello stesso ordine.
      * @post se viene sollevata l'eccezione, l'archivio persistente resta quello precedente.
+     * @post le liste passate come parametro non vengono modificate.
      *
      * @throws PersistenzaException se la scrittura non va a buon fine.
      */

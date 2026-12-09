@@ -19,7 +19,7 @@ import java.time.LocalTime;
  * comune; se la fine di una coincide con l'inizio dell'altra NON c'è
  * sovrapposizione.
  *
- * @invariant id != null && !id.isEmpty()
+ * @invariant id != null && !id.trim().isEmpty()
  * @invariant aula != null && docente != null && tipoAttivita != null
  * @invariant denominazione != null && !denominazione.trim().isEmpty()
  * @invariant data != null && oraInizio != null && oraFine != null
@@ -74,8 +74,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @post tutti i getter restituiscono i valori forniti
      * @post isRicorrente() == (serieId != null)
      *
-     * @throws ValidazioneException se un campo obbligatorio è null/vuoto, se oraFine non segue oraInizio
-     *         o se serieId e dataTermineSerie non sono entrambi null o entrambi valorizzati.
+     * @throws VValidazioneException se un campo obbligatorio è null/vuoto, se oraFine non segue oraInizio,
+     *         se serieId e dataTermineSerie non sono entrambi null o entrambi valorizzati,
+     *         o se data è successiva a dataTermineSerie.
      *
      * @see validaDati(String, Aula, Docente, TipoAttivita, String, LocalDate, LocalTime, LocalTime)
      */
@@ -282,7 +283,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @pre  oraInizioFiltro e oraFineFiltro sono entrambi null o entrambi non null
      * @pre  se valorizzati, oraInizioFiltro.isBefore(oraFineFiltro)
      *
-     * @return true se la prenotazione rientra nei filtri indicati, false altrimenti.
+     * @return true se (dataFiltro == null || data.equals(dataFiltro)) e, se la fascia è indicata,
+     *         oraInizio >= oraInizioFiltro && oraFine <= oraFineFiltro (la prenotazione deve essere
+     *         interamente contenuta nella fascia); false altrimenti.
      *
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalTime, LocalTime)
      */
@@ -319,7 +322,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @param[in] nuovaAula aula aggiornata da associare.
      *
-     * @pre  nuovaAula != null
+     * @pre  nessuna: la validità di nuovaAula è verificata dal costruttore.
      *
      * @post il risultato ha gli stessi campi di this tranne getAula() == nuovaAula
      *
@@ -364,8 +367,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @param[in] oraInizio     ora di inizio da validare.
      * @param[in] oraFine       ora di fine da validare.
      *
-     * @post se il metodo termina normalmente, tutti i campi sono non null,
-     *       denominazione non è vuota e oraInizio.isBefore(oraFine).
+     * @post se il metodo termina normalmente, tutti i parametri sono non null,
+     *       id e denominazione non sono vuoti e oraInizio.isBefore(oraFine).
      *
      * @throws ValidazioneException se almeno un vincolo è violato.
      */

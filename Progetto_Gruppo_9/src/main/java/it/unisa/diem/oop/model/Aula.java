@@ -8,7 +8,7 @@ import it.unisa.diem.oop.exception.ValidazioneException;
  *
  * Un'aula è identificata dal codice, confrontato senza distinzione tra
  * maiuscole e minuscole. Essendo immutabile, la modifica di un'aula
- * avviene sostituendo l'istanza (vedi GestioneAule::modifica) e propagando la
+ * avviene sostituendo l'istanza e propagando la
  * nuova istanza alle prenotazioni tramite Prenotazione::conAula.
  *
  * @invariant codice != null && !codice.isEmpty() && codice è in forma normalizzata
@@ -113,7 +113,7 @@ public class Aula implements Serializable, Comparable<Aula> {
      * 
      * @param[in] obj oggetto da confrontare.
      * 
-     * @pre  nessuna.
+     * @pre  nessuno.
      * 
      * @post il metodo non modifica né this né obj.
      * 
@@ -132,7 +132,7 @@ public class Aula implements Serializable, Comparable<Aula> {
     /**
      * @brief Calcola l'hash code coerente con equals (basato sul solo codice).
      * 
-     * @post
+     * @post due aule con lo stesso codice hanno lo stesso hash code.
      * 
      * @return valore hash.
      */
@@ -146,7 +146,12 @@ public class Aula implements Serializable, Comparable<Aula> {
      *
      * @param[in] altra oggetto da confrontare.
      *
-     * @return true se obj è un Aula con lo stesso codice, false altrimenti.
+     * @pre  altra != null
+     *
+     * @post il metodo non modifica né this né altra.
+     *
+     * @return un valore negativo, zero o positivo se this è rispettivamente
+     *         minore, uguale o maggiore di altra nell'ordinamento descritto.
      */
     @Override
     public int compareTo(Aula altra) {
@@ -174,7 +179,8 @@ public class Aula implements Serializable, Comparable<Aula> {
      * 
      * @pre  nessuna.
      * 
-     * @post se il metodo termina normalmente, tutti i parametri rispettano.
+     * @post se il metodo termina normalmente, codice, nome ed edificio non sono null né vuoti
+     *       e capienza > 0.
      * 
      * @throws ValidazioneException se almeno un vincolo è violato; il messaggio indica il primo campo errato.
      */
@@ -196,7 +202,7 @@ public class Aula implements Serializable, Comparable<Aula> {
      * 
      * @pre  codice != null
      * 
-     * @post il risultato non ha spazi iniziali/finali ed è in un formato uniforme di maiuscole/minuscole
+     * @post il risultato è codice senza spazi iniziali/finali e interamente in maiuscolo.
      * 
      * @return codice normalizzato.
      */
