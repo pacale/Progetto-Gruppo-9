@@ -82,14 +82,18 @@ public class Docente implements Serializable, Comparable<Docente>{
     }
 
     /*!
-     * @brief Confronta due docenti per cognome e, a parità, per nome.
+     * @brief Confronta due docenti per cognome, a parità per nome e, a ulteriore parità, per e-mail
+     *        (cognome e nome senza distinzione tra maiuscole e minuscole).
      *
      * @param[in] altro docente con cui confrontarsi.
      *
      * @pre  altro != null
+     *
      * @post il metodo non modifica né this né altro.
      *
      * @return valore negativo, zero o positivo se this precede, è pari o segue altro.
+     *
+     * @throws NullPointerException se altro è null.
      *
      * @see it.unisa.diem.oop.service.GestioneDocenti#elencaOrdinati()
      */
@@ -144,7 +148,8 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @param[in] nome    nome da validare.
      * @param[in] cognome cognome da validare.
      *
-     * @post 
+     * @post se il metodo termina normalmente, email è valida e nome e cognome
+     *       non sono null né vuoti.
      *
      * @throws ValidazioneException se almeno un vincolo è violato.
      *
