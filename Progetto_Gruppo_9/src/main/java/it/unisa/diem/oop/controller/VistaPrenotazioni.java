@@ -38,7 +38,7 @@ public interface VistaPrenotazioni {
     void aggiornaSelettoriFiltro(List<Aula> aule, List<Docente> docenti);
 
     /*!
-     * @brief Svuota tutti i filtri (aula, docente, data, fascia oraria).
+     * @brief Svuota tutti i filtri (aula, docente, intervallo di date, fascia oraria).
      */
     void pulisciFiltri();
 

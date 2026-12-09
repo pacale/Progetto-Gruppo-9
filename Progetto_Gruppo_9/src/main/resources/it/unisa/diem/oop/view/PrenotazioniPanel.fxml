@@ -68,12 +68,22 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" spacing="6.0">
                            <children>
-                              <Label minHeight="-Infinity" minWidth="-Infinity" text="Data:" textFill="#003366">
+                              <Label minHeight="-Infinity" minWidth="-Infinity" text="Dal:" textFill="#003366">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Label>
-                              <DatePicker fx:id="pickerDataFiltro" prefWidth="155.0" promptText="Tutte le date" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6;" />
+                              <DatePicker fx:id="pickerDataDaFiltro" prefWidth="135.0" promptText="Qualsiasi" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6;" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="6.0">
+                           <children>
+                              <Label minHeight="-Infinity" minWidth="-Infinity" text="Al:" textFill="#003366">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <DatePicker fx:id="pickerDataAFiltro" prefWidth="135.0" promptText="Qualsiasi" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6;" />
                            </children>
                         </HBox>
                      </children>

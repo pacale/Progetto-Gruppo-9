@@ -85,7 +85,7 @@ public class PrenotazioneControllerTest {
     public void salvaPrenotazioneRicorrenteRiuscita() throws Exception {
         assertTrue(controller.salvaPrenotazione(p3, rossi, TipoAttivita.LEZIONE, "Analisi I", GIOVEDI, "09:00", "11:00", true, GIOVEDI.plusWeeks(2)));
 
-        assertEquals(3, gestione.elencaFiltrate(null, null, null, null, null).size());
+        assertEquals(3, gestione.elencaFiltrate(null, null, null, null, null,null).size());
     }
 
     @Test
@@ -96,7 +96,7 @@ public class PrenotazioneControllerTest {
         assertFalse(salvaLezione("09.00", "11:00"));
 
         assertEquals(4, viste.erroriForm.size());
-        assertTrue(gestione.elencaFiltrate(null, null, null, null, null).isEmpty());
+        assertTrue(gestione.elencaFiltrate(null, null, null, null, null, null).isEmpty());
     }
 
     @Test
@@ -116,7 +116,7 @@ public class PrenotazioneControllerTest {
 
     @Test
     public void filtraConFasciaIncompletaMostraErroreELasciaLaTabella() {
-        controller.filtraPrenotazioni(null, null, GIOVEDI, "09:00", "");
+        controller.filtraPrenotazioni(null, null, GIOVEDI,GIOVEDI, "09:00", "");
 
         assertEquals(1, viste.errori.size());
         assertNull(viste.prenotazioniMostrate);
@@ -126,10 +126,18 @@ public class PrenotazioneControllerTest {
     public void filtraConFasciaValida() {
         salvaLezione("09:00", "11:00");
 
-        controller.filtraPrenotazioni("P3", null, GIOVEDI, "08:00", "12:00");
+        controller.filtraPrenotazioni("P3", null, GIOVEDI, GIOVEDI, "08:00", "12:00");
 
         assertTrue(viste.errori.isEmpty());
         assertEquals(1, viste.prenotazioniMostrate.size());
+    }
+    
+    @Test
+    public void filtraConIntervalloDiDateInvertitoMostraErrore() {
+        controller.filtraPrenotazioni(null, null, GIOVEDI.plusDays(1), GIOVEDI, "", "");
+
+        assertEquals(1, viste.errori.size());
+        assertNull(viste.prenotazioniMostrate);
     }
 
     @Test
@@ -184,21 +192,21 @@ public class PrenotazioneControllerTest {
     @Test
     public void cancellaPrenotazioneSingolaDopoConferma() throws Exception {
         salvaLezione("09:00", "11:00");
-        Prenotazione p = gestione.elencaFiltrate(null, null, null, null, null).get(0);
+        Prenotazione p = gestione.elencaFiltrate(null,null, null, null, null, null).get(0);
 
         viste.rispostaConferma = false;
         controller.cancellaPrenotazione(p);
-        assertEquals(1, gestione.elencaFiltrate(null, null, null, null, null).size());
+        assertEquals(1, gestione.elencaFiltrate(null, null, null, null, null, null).size());
 
         viste.rispostaConferma = true;
         controller.cancellaPrenotazione(p);
-        assertTrue(gestione.elencaFiltrate(null, null, null, null, null).isEmpty());
+        assertTrue(gestione.elencaFiltrate(null,null, null, null, null, null).isEmpty());
     }
 
     private List<Prenotazione> serieDiQuattro() throws Exception {
         controller.salvaPrenotazione(p3, rossi, TipoAttivita.LEZIONE, "Analisi I", GIOVEDI,
                                      "09:00", "11:00", true, GIOVEDI.plusWeeks(3));
-        return gestione.elencaFiltrate(null, null, null, null, null);
+        return gestione.elencaFiltrate(null, null, null, null, null, null);
     }
 
     @Test
@@ -207,15 +215,15 @@ public class PrenotazioneControllerTest {
 
         viste.rispostaSerie = SceltaCancellazioneSerie.ANNULLA;
         controller.cancellaPrenotazione(serie.get(1));
-        assertEquals(4, gestione.elencaFiltrate(null, null, null, null, null).size());
+        assertEquals(4, gestione.elencaFiltrate(null, null, null, null, null, null).size());
 
         viste.rispostaSerie = SceltaCancellazioneSerie.SOLO_OCCORRENZA;
         controller.cancellaPrenotazione(serie.get(1));
-        assertEquals(3, gestione.elencaFiltrate(null, null, null, null, null).size());
+        assertEquals(3, gestione.elencaFiltrate(null, null, null, null, null, null).size());
 
         viste.rispostaSerie = SceltaCancellazioneSerie.OCCORRENZE_SUCCESSIVE;
         controller.cancellaPrenotazione(serie.get(2));
-        assertEquals(Arrays.asList(serie.get(0)), gestione.elencaFiltrate(null, null, null, null, null));
+        assertEquals(Arrays.asList(serie.get(0)), gestione.elencaFiltrate(null, null, null, null, null, null));
         assertEquals(0, viste.conferme);   // per le serie la scelta sostituisce la conferma
     }
 
