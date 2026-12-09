@@ -39,20 +39,28 @@ public interface VistaDocenti {
      *
      * @param[in] docenteDaModificare docente da precompilare, oppure null per un nuovo inserimento.
      *
-     * @post alla conferma del form, la vista invoca it.unisa.diem.oop.controller.DocenteController#salvaDocente con i dati inseriti.
+     * @pre  nessuna.
+     *
+     * @post il form è aperto: precompilato con i dati di docenteDaModificare se non è null, con campi vuoti altrimenti.
+     * @post alla conferma del form la vista invoca DocenteController#salvaDocente passando come emailOriginale
+     *       l'e-mail di docenteDaModificare (null per un inserimento) e i testi digitati;
+     *       se salvaDocente restituisce true il form si chiude, se restituisce false resta aperto con i campi compilati.
      *
      * @see it.unisa.diem.oop.controller.DocenteController#salvaDocente
+     * @see #mostraErroreForm(String)
      */
     void apriFormDocente(Docente docenteDaModificare);
     
     /*!
-    * @brief Mostra un messaggio di errore all'interno del form docente aperto.
-    *
-    * @param[in] messaggio descrizione del campo o del vincolo violato.
-    *
-    * @pre il form è stato aperto tramite apriFormDocente
-    * @post alla successiva visualizzazione il form mostra messaggio e mantiene i dati digitati.
-    */
+     * @brief Mostra un messaggio di errore all'interno del form docente aperto.
+     *
+     * @param[in] messaggio testo dell'errore da mostrare all'utente.
+     *
+     * @pre  il form è stato aperto tramite apriFormDocente(Docente) e non è stato chiuso
+     * @pre  messaggio != null
+     *
+     * @post il form resta aperto, mostra messaggio e mantiene i dati digitati.
+     */
     void mostraErroreForm(String messaggio);
 }
 

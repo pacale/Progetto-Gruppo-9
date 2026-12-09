@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.oop.controller;
 
 import java.util.List;
@@ -22,9 +17,10 @@ public interface VistaAule {
      * 
      * @param[in] aule aule da visualizzare.
      * 
-     * @pre  aule != null
+     * @pre  aule != null, senza elementi null
      * 
-     * @post la tabella mostra esattamente gli elementi di aule.
+     * @post la tabella mostra gli elementi di aule nello stesso ordine; se la lista è vuota la tabella è vuota.
+     * @post la lista passata non viene modificata.
      */
     void mostraAule(List<Aula> aule);
     
@@ -40,19 +36,27 @@ public interface VistaAule {
      *
      * @param[in] aulaDaModificare aula da precompilare, oppure null per un nuovo inserimento.
      *
-     * @post alla conferma del form, la vista invoca it.unisa.diem.oop.controller.AulaController#salvaAula con i dati inseriti.
+     * @pre  nessuna.
      *
+     * @post il form è aperto: precompilato con i dati di aulaDaModificare se non è null, con campi vuoti altrimenti.
+     * @post alla conferma del form la vista invoca AulaController#salvaAula passando come codiceOriginale
+     *       il codice di aulaDaModificare (null per un inserimento) e i testi digitati;
+     *       se salvaAula restituisce true il form si chiude, se restituisce false resta aperto con i campi compilati.
+     *
+     * @see #mostraErroreForm
      * @see it.unisa.diem.oop.controller.AulaController#salvaAula
      */
     void apriFormAula(Aula aulaDaModificare);
     
     /*!
      * @brief Mostra un messaggio di errore all'interno del form aula aperto.
-    *
-    * @param[in] messaggio descrizione del campo o del vincolo violato.
-    *
-    * @pre il form è stato aperto tramite apriFormAula
-    * @post alla successiva visualizzazione il form mostra messaggio e mantiene i dati digitati.
-    */
+     *
+     * @param[in] messaggio testo dell'errore da mostrare all'utente.
+     *
+     * @pre  il form è stato aperto tramite apriFormAula(Aula) e non è stato chiuso
+     * @pre  messaggio != null
+     *
+     * @post il form resta aperto, mostra messaggio e mantiene i dati digitati.
+     */
     void mostraErroreForm(String messaggio);
 }

@@ -113,7 +113,7 @@ public class Aula implements Serializable, Comparable<Aula> {
      * 
      * @param[in] obj oggetto da confrontare.
      * 
-     * @pre  nessuno.
+     * @pre  nessuna.
      * 
      * @post il metodo non modifica né this né obj.
      * 
@@ -142,13 +142,17 @@ public class Aula implements Serializable, Comparable<Aula> {
     }
     
      /*!
-     * @brief Confronta due aule in base al nome e se i nomi sono uguali in base al codice.
+     * @brief Confronta due aule in base per nome (ignorando maiuscole/minuscole) e, a parità di nome, per codice.
      *
-     * @param[in] altra oggetto da confrontare.
+     * @param[in] altra aula con cui confrontarsi.
      *
      * @pre  altra != null
      *
      * @post il metodo non modifica né this né altra.
+     *
+     * @note L'ordinamento naturale non è consistente con equals: equals considera il solo codice,
+     *       quindi due aule con lo stesso codice e nome diverso sono uguali ma non hanno compareTo pari a zero.
+     *       Nell'applicazione questo non accade perché GestioneAule garantisce l'unicità dei codici.
      *
      * @return un valore negativo, zero o positivo se this è rispettivamente
      *         minore, uguale o maggiore di altra nell'ordinamento descritto.
@@ -195,8 +199,8 @@ public class Aula implements Serializable, Comparable<Aula> {
             throw new ValidazioneException("La capienza dell'aula deve essere un numero intero maggiore di zero.");
     }
     
-     /**
-     * @brief Normalizza il codice aula (trim e formato uniforme) per il confronto case-insensitive.
+     /*!
+     * @brief Normalizza il codice aula (trim e maiuscolo) per il confronto case-insensitive.
      * 
      * @param[in] codice codice grezzo inserito dall'utente.
      * 

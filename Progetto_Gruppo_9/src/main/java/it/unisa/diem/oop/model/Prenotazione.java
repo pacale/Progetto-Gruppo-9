@@ -25,7 +25,7 @@ import java.time.LocalTime;
  * @invariant data != null && oraInizio != null && oraFine != null
  * @invariant oraInizio.isBefore(oraFine)
  * @invariant (serieId == null) == (dataTermineSerie == null)
- * @invariant serieId != null implica !data.isAfter(dataTermineSerie)
+ * @invariant serieId != null || !data.isAfter(dataTermineSerie)
  * @invariant i campi non cambiano dopo la costruzione (classe immutabile)
  *
  * @see it.unisa.diem.oop.service.GestionePrenotazioni
@@ -50,9 +50,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     private final String denominazione;
     /// @brief Giorno in cui si svolge l'attività.       
     private final LocalDate data;
-    ///@brief Ora di inizio (formato HH:mm).
+    ///@brief Ora di inizio.
     private final LocalTime oraInizio;
-    /// @brief Ora di fine (formato HH:mm), strettamente successiva a oraInizio.
+    /// @brief Ora di fine, strettamente successiva a oraInizio.
     private final LocalTime oraFine;
     
     /*!
@@ -74,7 +74,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @post tutti i getter restituiscono i valori forniti
      * @post isRicorrente() == (serieId != null)
      *
-     * @throws VValidazioneException se un campo obbligatorio è null/vuoto, se oraFine non segue oraInizio,
+     * @throws ValidazioneException se un campo obbligatorio è null/vuoto, se oraFine non segue oraInizio,
      *         se serieId e dataTermineSerie non sono entrambi null o entrambi valorizzati,
      *         o se data è successiva a dataTermineSerie.
      *
@@ -199,8 +199,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
 
     /**
      * @brief Restituisce l'istante di fine combinando data e ora di fine.
-     *
-     * Serve a distinguere le prenotazioni passate da quelle in corso o future.
+     *        Serve a distinguere le prenotazioni passate da quelle in corso o future.
      *
      * @return LocalDateTime pari a data + oraFine.
      *
@@ -222,7 +221,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
    /*!
      * @brief Indica se la prenotazione è in corso o futura rispetto a un istante di riferimento.
      *
-     * @param[in] riferimento istante rispetto a cui valutare (di norma it.unisa.diem.oop.service.ArchivioService#getIstanteCorrente()).
+     * @param[in] riferimento istante rispetto a cui valutare.
      *
      * @pre  riferimento != null
      * @post il metodo non modifica lo stato della prenotazione.
@@ -247,6 +246,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @pre  altraData != null && altroInizio != null && altraFine != null
      * @pre  altroInizio.isBefore(altraFine)
      *
+     * @post il metodo non modifica lo stato della prenotazione.
+     *
      * @return true se data.equals(altraData) && oraInizio &lt; altraFine && altroInizio &lt; oraFine;
      *         false altrimenti (intervalli adiacenti NON si sovrappongono).
      *
@@ -265,6 +266,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @return true se le due prenotazioni si sovrappongono temporalmente e condividono
      *         l'aula oppure il docente; false altrimenti.
+     *
+     * @post il metodo non modifica né this né altra.
      *
      * @see siSovrapponeA(LocalDate, LocalTime, LocalTime)
      * @see it.unisa.diem.oop.exception.ConflittoPrenotazioneException
@@ -288,7 +291,6 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @pre  oraInizioFiltro e oraFineFiltro sono entrambi null o entrambi non null
      * @pre  se valorizzati, oraInizioFiltro.isBefore(oraFineFiltro)
      *
-     * @return true se la prenotazione rientra nei filtri indicati, false altrimenti.
      *
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalDate, LocalTime, LocalTime)
      */
@@ -308,6 +310,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @param[in] altra prenotazione con cui confrontarsi.
      *
      * @pre  altra != null
+     *
+     * @post il metodo non modifica né this né altra.
      *
      * @return valore negativo, zero o positivo se this precede, è pari o segue altra.
      */
@@ -346,7 +350,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @param[in] nuovoDocente docente aggiornato da associare.
      *
-     * @pre  nuovoDocente != null
+     * @pre  nessuna: la validità di nuovoDocente è verificata dal costruttore.
      * 
      * @post il risultato ha gli stessi campi di this tranne getDocente() == nuovoDocente
      *
@@ -371,6 +375,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @param[in] data          data da validare.
      * @param[in] oraInizio     ora di inizio da validare.
      * @param[in] oraFine       ora di fine da validare.
+     *
+     * @pre  nessuna: i vincoli sui parametri sono verificati dal metodo.
      *
      * @post se il metodo termina normalmente, tutti i parametri sono non null,
      *       id e denominazione non sono vuoti e oraInizio.isBefore(oraFine).

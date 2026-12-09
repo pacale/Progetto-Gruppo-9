@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.oop.controller;
 
 import java.time.*;
@@ -19,7 +14,7 @@ import java.util.*;
  *
  * Usa GestioneAule e GestioneDocenti per popolare form e filtri e per
  * verificare che esista almeno un'aula e un docente prima di aprire il form
- * di inserimento. Dipende solo dalle interfacce VistaPrenotazioni,
+ * di inserimento. Per l'interfaccia utente dipende solo dalle interfacce VistaPrenotazioni,
  * VistaDisponibilita e VistaMessaggi, non da JavaFX.
  *
  * @invariant tutti gli attributi sono != null
@@ -72,6 +67,8 @@ public class PrenotazioneController {
     /*!
      * @brief Mostra tutte le prenotazioni in ordine cronologico e aggiorna i selettori di filtro.
      * 
+     * @post la vista mostra tutte le prenotazioni e i selettori di filtro sono aggiornati.
+     *
      * @see it.unisa.diem.oop.controller.PrenotazioneController#aggiornaSelettoriEFiltri()
      */
     public void caricaPrenotazioni() {
@@ -119,9 +116,11 @@ public class PrenotazioneController {
     }
     
     /*!
-     * @brief Azzera i filtri e mostra di nuovo tutte le disponibilita.
-     * 
-     * @see it.unisa.diem.oop.controller.VistaPrenotazioni#pulisciFiltri()
+     * @brief Azzera i filtri della sezione Ricerca disponibilità.
+     *
+     * @post i filtri della vista disponibilità sono vuoti.
+     *
+     * @see VistaDisponibilita#pulisciFiltri()
      */
     public void ripristinaFiltriDisponibilita() {
         
@@ -177,8 +176,12 @@ public class PrenotazioneController {
      * @param[in] prenotazioneSelezionata prenotazione selezionata, oppure null se nessuna.
      *
      * @post prenotazione singola: cancellata dopo conferma.
-     * @post occorrenza di serie: cancellata solo lei o lei e le successive in base alla scelta;
-     *       nessuna modifica se la scelta è ANNULLA.
+     * @post se prenotazioneSelezionata è null viene mostrato un errore e l'archivio resta invariato;
+     *       prenotazione singola: se l'utente conferma viene cancellata, altrimenti non accade nulla;
+     *       occorrenza di serie: viene cancellata solo lei o lei e le successive, in base alla scelta
+     *       (SOLO_OCCORRENZA oppure OCCORRENZE_SUCCESSIVE); con ANNULLA non accade nulla;
+     *       in caso di successo i filtri sono azzerati, la tabella ricaricata e viene mostrato un messaggio;
+     *       se il servizio rifiuta l'operazione (DominioException) viene mostrato il motivo.
      *
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#cancellaSingola
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#cancellaSerieDaData
@@ -236,8 +239,8 @@ public class PrenotazioneController {
     /*!
      * @brief Converte i dati del form e registra una prenotazione singola o ricorrente.
      *
-     * @param[in] aula           aula selezionata.
-     * @param[in] docente        docente selezionato.
+     * @param[in] aula           aula selezionata, oppure null se nessuna.
+     * @param[in] docente        docente selezionato, oppure null se nessuno.
      * @param[in] tipoAttivita   tipo di attività selezionato.
      * @param[in] denominazione  denominazione digitata.
      * @param[in] data           data (o prima occorrenza).
@@ -246,8 +249,10 @@ public class PrenotazioneController {
      * @param[in] ricorrente     true se è richiesta la ricorrenza settimanale.
      * @param[in] dataTermine    data di termine della serie; ignorata se ricorrente è false.
      *
-     * @post se restituisce true l'archivio contiene la/le nuove prenotazioni e la tabella è aggiornata;
-     *       se restituisce false l'archivio è invariato ed è stato mostrato il motivo.
+     * @post se restituisce true l'archivio contiene la/le nuove prenotazioni, i filtri sono azzerati,
+     *       la tabella è ricaricata e viene mostrato un messaggio di conferma;
+     *       se restituisce false l'archivio è invariato e il motivo è mostrato nel form tramite
+     *       VistaPrenotazioni#mostraErroreForm(String).
      *
      * @return true se l'inserimento è riuscito (il form può chiudersi), false altrimenti
      *         (il form resta aperto con i campi compilati).
@@ -293,7 +298,7 @@ public class PrenotazioneController {
      *
      * @return l'ora convertita, mai null.
      *
-     * @throws ValidazioneException se il testo è vuoto o non rispetta il formato HH:mm (24 ore).
+     * @throws ValidazioneException se il testo è null, vuoto o non rispetta il formato HH:mm (24 ore).
      */
     private LocalTime parseOra(String testo, String nomeCampo) throws ValidazioneException {
         
@@ -316,7 +321,7 @@ public class PrenotazioneController {
      *
      * @return l'ora convertita, oppure null se testo è vuoto.
      *
-     * @throws ValidazioneException se il testo non vuoto non rispetta il formato HH:mm.
+     * @throws ValidazioneException se il testo non è vuoto e non rispetta il formato HH:mm.
      *
      * @see it.unisa.diem.oop.controller.PrenotazioneController#parseOra
      */
@@ -331,7 +336,7 @@ public class PrenotazioneController {
      *
      * @return la capienza, oppure null se testo è vuoto.
      *
-     * @throws ValidazioneException se il testo non vuoto non è un intero positivo.
+     * @throws ValidazioneException se il testo non è vuoto non è un intero positivo.
      */
     private Integer parseCapienzaOpzionale(String testo) throws ValidazioneException {
          if (testo == null || testo.trim().isEmpty()) return null;
