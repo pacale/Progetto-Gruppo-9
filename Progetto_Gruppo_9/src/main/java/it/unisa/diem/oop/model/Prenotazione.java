@@ -288,6 +288,12 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @pre  oraInizioFiltro e oraFineFiltro sono entrambi null o entrambi non null
      * @pre  se valorizzati, oraInizioFiltro.isBefore(oraFineFiltro)
      *
+     * @post il metodo non modifica lo stato della prenotazione.
+     *
+     * @return true se (dataFiltro == null || data.equals(dataFiltro)) e, se la fascia è indicata,
+     *         oraInizio &le oraInizioFiltro && oraFine &ge oraFineFiltro (la prenotazione deve essere
+     *         interamente contenuta nella fascia); false altrimenti.
+     *
      * @return true se la prenotazione rientra nei filtri indicati, false altrimenti.
      *
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalDate, LocalTime, LocalTime)
