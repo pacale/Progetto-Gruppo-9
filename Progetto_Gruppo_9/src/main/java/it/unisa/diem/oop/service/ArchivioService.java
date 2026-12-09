@@ -31,7 +31,7 @@ import java.util.LinkedHashMap;
  * @invariant aule, docenti e prenotazioni non sono mai null
  * @invariant per ogni coppia (k, a) in aule: k è il codice normalizzato di a
  * @invariant per ogni coppia (k, d) in docenti: k è l'e-mail normalizzata di d
- * @invariant non esistono due prenotazioni p, q distinte con p.confliggeCon(q)
+ * @invariant non esistono due prenotazioni p, q con p.getId() diverso da q.getId() e p.confliggeCon(q)
  * @invariant ogni prenotazione attiva o futura si riferisce ad un'aula in aule
  *            e a un docente in docenti
  *
@@ -86,16 +86,22 @@ public class ArchivioService {
     }
 
     /**
-     * @brief Carica aule, docenti e prenotazioni dal repository.
-     * 
-     * @pre  il metodo è invocato una sola volta, all'avvio dell'applicazione.
-     * 
-     * @post se il metodo termina normalmente, lo stato in memoria rispecchia l'archivio su file
-     *       (vuoto se il file non esiste).
-     * @post se viene sollevata l'eccezione, il file su disco non è stato modificato.
-     * 
+     * @brief Carica aule, docenti e prenotazioni dal repository, sostituendo lo stato in memoria.
+     *
+     * I dati letti sono assunti coerenti con gli invarianti della classe: non viene verificato
+     * nulla (conflitti, riferimenti ad aule o docenti mancanti). Se due aule o due docenti
+     * hanno la stessa chiave, l'ultimo letto sostituisce i precedenti.
+     *
+     * @pre  nessuna.
+     *
+     * @post se il metodo termina normalmente, lo stato in memoria rispecchia l'archivio
+     *       (vuoto se l'archivio non esiste).
+     * @post se viene sollevata l'eccezione, lo stato in memoria e l'archivio su disco sono invariati.
+     *
      * @throws PersistenzaException se l'archivio esiste ma è illeggibile o malformato.
      * 
+     * @see it.unisa.diem.oop.persistence.ArchivioRepository#caricaAule()
+     * @see it.unisa.diem.oop.persistence.ArchivioRepository#caricaAule()
      * @see it.unisa.diem.oop.persistence.ArchivioRepository#caricaAule()
      * @see it.unisa.diem.oop.app.Main
      */
@@ -139,7 +145,9 @@ public class ArchivioService {
      *       vanno fatte PRIMA di invocare questo metodo)
      *
      * @post se il metodo termina normalmente, memoria e file contengono lo stato modificato.
-     * @post se viene sollevata l'eccezione, la memoria contiene lo stesso stato precedente la chiamata.
+     * @post se viene sollevata un'eccezione, la memoria ha lo stesso contenuto (stessi elementi,
+     *       stesso ordine) precedente alla chiamata e il file è nello stato garantito dal repository
+     *       in caso di errore di salvataggio (invariato).
      *
      * @throws PersistenzaException se il salvataggio su file fallisce.
      *
@@ -161,27 +169,50 @@ public class ArchivioService {
 
     /**
      * @brief Restituisce la mappa interna delle aule (visibilità package).
-     * 
-     * @return riferimento diretto alla mappa interna (modificabile dai servizi del package).
+     *
+     * @post la mappa restituita è sempre la stessa istanza: anche dopo un ripristino
+     *       i riferimenti ottenuti in precedenza restano validi.
+     *
+     * @return riferimento diretto alla mappa interna, mai null.
+     *
+     * @note Le modifiche devono essere eseguite dentro l'operazione passata a
+     *       salvaORollback(Runnable): altrimenti non vengono salvate su file né annullate in caso di errore.
+     *
+     * @see #salvaORollback(Runnable)
      */
     Map<String, Aula> getAuleInterne() {
         return aule;
     }
 
     /**
-     * @brief Restituisce la mappa interna dei docenti (visibilità package).
-     * 
-     * @return riferimento diretto alla mappa interna (modificabile dai servizi del package).
+     * @brief Restituisce la mappa interna delle aule (visibilità package).
+     *
+     * @post la mappa restituita è sempre la stessa istanza: anche dopo un ripristino
+     *       i riferimenti ottenuti in precedenza restano validi.
+     *
+     * @return riferimento diretto alla mappa interna, mai null.
+     *
+     * @note Le modifiche devono essere eseguite dentro l'operazione passata a
+     *       salvaORollback(Runnable): altrimenti non vengono salvate su file né annullate in caso di errore.
+     *
+     * @see #salvaORollback(Runnable)
      */
     Map<String, Docente> getDocentiInterni() {
         return docenti;
     }
 
     /**
-     * @brief Restituisce la lista interna delle prenotazioni (visibilità package).
-     * 
-     * @return riferimento diretto alla lista interna (modificabile dai servizi del package).
-     * 
+     * @brief Restituisce la mappa interna delle aule (visibilità package).
+     *
+     * @post la mappa restituita è sempre la stessa istanza: anche dopo un ripristino
+     *       i riferimenti ottenuti in precedenza restano validi.
+     *
+     * @return riferimento diretto alla mappa interna, mai null.
+     *
+     * @note Le modifiche devono essere eseguite dentro l'operazione passata a
+     *       salvaORollback(Runnable): altrimenti non vengono salvate su file né annullate in caso di errore.
+     *
+     * @see #salvaORollback(Runnable)
      */
     List<Prenotazione> getPrenotazioniInterne() {
         return prenotazioni;
