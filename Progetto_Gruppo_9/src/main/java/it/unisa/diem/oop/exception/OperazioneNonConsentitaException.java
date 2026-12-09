@@ -14,7 +14,7 @@ public class OperazioneNonConsentitaException extends DominioException {
     /// @brief Versione di serializzazione della classe. 
     private static final long serialVersionUID = 1L;
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione spiegando perché l'operazione è vietata.
      *
      * @param[in] messaggio descrizione in italiano del vincolo che impedisce

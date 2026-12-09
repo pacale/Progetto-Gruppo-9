@@ -14,7 +14,7 @@ public class DuplicatoException extends DominioException {
     /// @brief Versione di serializzazione della classe. 
     private static final long serialVersionUID = 1L;
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione indicando la chiave duplicata.
      *
      * @param[in] messaggio descrizione in italiano che riporta il codice o

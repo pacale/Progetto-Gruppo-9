@@ -101,8 +101,8 @@ public class ArchivioService {
      * @throws PersistenzaException se l'archivio esiste ma è illeggibile o malformato.
      * 
      * @see it.unisa.diem.oop.persistence.ArchivioRepository#caricaAule()
-     * @see it.unisa.diem.oop.persistence.ArchivioRepository#caricaAule()
-     * @see it.unisa.diem.oop.persistence.ArchivioRepository#caricaAule()
+     * @see it.unisa.diem.oop.persistence.ArchivioRepository#caricaDocenti()
+     * @see it.unisa.diem.oop.persistence.ArchivioRepository#caricaPrenotazioni()
      * @see it.unisa.diem.oop.app.Main
      */
     public void caricaDatiIniziali() throws PersistenzaException {
@@ -185,7 +185,7 @@ public class ArchivioService {
     }
 
     /**
-     * @brief Restituisce la mappa interna delle aule (visibilità package).
+     * @brief Restituisce la mappa interna dei docenti (visibilità package).
      *
      * @post la mappa restituita è sempre la stessa istanza: anche dopo un ripristino
      *       i riferimenti ottenuti in precedenza restano validi.
@@ -202,12 +202,12 @@ public class ArchivioService {
     }
 
     /**
-     * @brief Restituisce la mappa interna delle aule (visibilità package).
+     * @brief Restituisce la lista interna delle prenotazioni (visibilità package).
      *
-     * @post la mappa restituita è sempre la stessa istanza: anche dopo un ripristino
+     * @post la lista restituita è sempre la stessa istanza: anche dopo un ripristino
      *       i riferimenti ottenuti in precedenza restano validi.
      *
-     * @return riferimento diretto alla mappa interna, mai null.
+     * @return riferimento diretto alla lista interna, mai null.
      *
      * @note Le modifiche devono essere eseguite dentro l'operazione passata a
      *       salvaORollback(Runnable): altrimenti non vengono salvate su file né annullate in caso di errore.

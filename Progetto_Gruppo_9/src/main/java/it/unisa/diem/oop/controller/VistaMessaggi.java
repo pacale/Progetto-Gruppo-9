@@ -10,7 +10,7 @@ package it.unisa.diem.oop.controller;
  *
  * Disaccoppia i controller da JavaFX: nei test JUnit si può fornire
  * un'implementazione fittizia che registra i messaggi o risponde sempre "sì"
- * alle conferme (V9).
+ * alle conferme.
  *
  * @see it.unisa.diem.oop.view.MainFrame
  */

@@ -103,7 +103,7 @@ public class FileArchivioRepository implements ArchivioRepository {
      *
      * @throws PersistenzaException se il file esiste ma è illeggibile o malformato.
      *
-     * @see ArchivioRepository#caricaAule()
+     * @see ArchivioRepository#caricaDocenti()
      * @see it.unisa.diem.oop.service.ArchivioService
      * @see #leggiSnapshotDaFile()
      */
@@ -123,7 +123,7 @@ public class FileArchivioRepository implements ArchivioRepository {
      *
      * @throws PersistenzaException se il file esiste ma è illeggibile o malformato.
      *
-     * @see ArchivioRepository#caricaAule()
+     * @see ArchivioRepository#caricaPrenotazioni()
      * @see it.unisa.diem.oop.service.ArchivioService
      * @see #leggiSnapshotDaFile()
      */
@@ -197,7 +197,7 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @pre  la cartella che contiene destinazione esiste ed è scrivibile
      *
      * @post se il metodo termina normalmente, il file destinazione contiene contenuto.
-     * @post se viene sollevata l'eccezione, il file destinazione è invariato  e il file temporaneo è stato eliminato (se possibile).
+     * @post se viene sollevata l'eccezione, il file destinazione è invariato e il file temporaneo è stato eliminato (se possibile).
      *
      * @throws PersistenzaException se la scrittura o la rinomina falliscono.
      */
@@ -221,13 +221,13 @@ public class FileArchivioRepository implements ArchivioRepository {
         }
     }
 
-    /**
+    /*!
      * @brief Controlla che un file esistente sia un file regolare leggibile.
      *
      * @param[in] percorso percorso del file da controllare.
      *
      * @pre  percorso != null
-     * @post @post se il metodo termina normalmente, il file non esiste oppure è un file regolare leggibile.
+     * @post se il metodo termina normalmente, il file non esiste oppure è un file regolare leggibile.
      *
      * @throws PersistenzaException se il file esiste ma non è leggibile o non è un file regolare.
      */
@@ -236,7 +236,7 @@ public class FileArchivioRepository implements ArchivioRepository {
             throw new PersistenzaException("Il file di archivio " + percorso + " non è un file leggibile.");
     }
     
-    /**
+    /*!
      * @brief Elimina il file temporaneo rimasto dopo una scrittura fallita, ignorando ulteriori errori.
      *
      * @param[in] file file da eliminare, oppure null.

@@ -142,7 +142,7 @@ public class Aula implements Serializable, Comparable<Aula> {
     }
     
      /*!
-     * @brief Confronta due aule in base per nome (ignorando maiuscole/minuscole) e, a parità di nome, per codice.
+     * @brief Confronta due aule per nome (ignorando maiuscole/minuscole) e, a parità di nome, per codice.
      *
      * @param[in] altra aula con cui confrontarsi.
      *

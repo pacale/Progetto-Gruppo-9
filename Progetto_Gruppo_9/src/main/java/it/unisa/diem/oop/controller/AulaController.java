@@ -39,9 +39,9 @@ public class AulaController {
      * @param[in] vistaMessaggi vista per i messaggi all'utente.
      * @param[in] vista         vista della sezione Aule.
      * 
-     * @post il controller è collegato al servizio e alle viste fornite
-     *
      * @pre  tutti i parametri != null
+     *
+     * @post il controller è collegato al servizio e alle viste fornite
      */
     public AulaController(GestioneAule gestioneAule, VistaMessaggi vistaMessaggi, VistaAule vista) {
         this.gestioneAule = gestioneAule;

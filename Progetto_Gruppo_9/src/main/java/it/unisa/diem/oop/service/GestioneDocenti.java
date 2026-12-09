@@ -32,7 +32,7 @@ import java.util.Map;
  */
 public class GestioneDocenti {
 
-    /// @brief Servizio di archivio condiviso con gli altri servizi. */
+    /// @brief Servizio di archivio condiviso con gli altri servizi.
     private final ArchivioService archivio;
 
     /*!
@@ -215,7 +215,7 @@ public class GestioneDocenti {
      * 
      * @pre  email != null
      * 
-     * @return e-mail normalizzata, coerente con it.unisa.diem.oop.Docente#getEmail.
+     * @return e-mail normalizzata, coerente con it.unisa.diem.oop.Docente#getEmail().
      */
     private String normalizzaEmail(String email) {
         return email.trim().toLowerCase();
@@ -265,6 +265,8 @@ public class GestioneDocenti {
 
     /*!
      * @brief Indica se testo contiene filtro, senza distinguere maiuscole e minuscole.
+     *
+     * @pre  testo != null.
      *
      * @param[in] testo  testo in cui cercare (non null).
      * @param[in] filtro sottostringa da cercare, oppure null/vuoto per non filtrare.

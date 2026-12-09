@@ -47,6 +47,8 @@ public class DocenteController {
     /*!
      * @brief Mostra nella vista l'elenco dei docenti ordinato per cognome e nome.
      * 
+     * @post la vista mostra la lista restituita da it.unisa.diem.oop.service.GestioneDocenti#elencaOrdinati()
+     *
      * @see it.unisa.diem.oop.service.GestioneDocenti#elencaOrdinati()
      *
      */

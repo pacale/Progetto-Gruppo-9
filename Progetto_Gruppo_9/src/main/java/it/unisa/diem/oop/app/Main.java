@@ -21,28 +21,32 @@ import javafx.stage.Stage;
 /**
  * @brief Punto di avvio dell'applicazione JavaFX di gestione prenotazione aule.
  *
- * inizializza ArchivioService e collega i servizi,
+ * Inizializza ArchivioService e collega i servizi,
  * i controller e la finestra principale.
  */
 public class Main extends Application{
     /// La scelta di usare le classi Path e Paths serve per rendere il percorso indipendente dalla macchina sulla quale si fa girare
+    /// @brief Percorso predefinito del file di archivio (indipendente dal sistema operativo).
     private static final Path PERCORSO_ARCHIVIO_DEFAULT = Paths.get("archivio_prenotazioni.dat");
  
-     /**
+     /*!
      * @brief Entry point standard Java; avvia il runtime JavaFX.
-     * @param args argomenti da riga di comando.
+     *
+     * @param[in] args argomenti da riga di comando.
      */
     public static void main(String[] args) {
         launch(args);
     }
     
-    /**
+    /*!
      * @brief Entry point JavaFX: carica l'archivio e mostra la finestra principale.
      *
      * In caso di errore di caricamento segnala il problema tramite Alert JavaFX
      * e termina l'applicazione senza sovrascrivere il file.
      *
-     * @param primaryStage stage primario fornito da JavaFX.
+     * @param[in] primaryStage stage primario fornito da JavaFX.
+     *
+     * @pre primaryStage != null
      */
     @Override
     public void start(Stage primaryStage) {
@@ -66,10 +70,13 @@ public class Main extends Application{
         return archivio;
     }
     
-    /**
+    /*!
      * @brief Istanzia servizi, controller e MainFrame, collegandoli sullo Stage primario.
-     * @param archivioService servizio di archivio già caricato.
-     * @param primaryStage stage primario JavaFX.
+     *
+     * @param[in] archivioService servizio di archivio già caricato.
+     * @param[in] primaryStage    stage primario JavaFX.
+     *
+     * @pre archivioService != null && primaryStage != null
      */
     private void costruisciECollegaApplicazione(ArchivioService archivioService, Stage primaryStage) {
         GestioneAule gestioneAule = new GestioneAule(archivioService);
@@ -98,9 +105,12 @@ public class Main extends Application{
         finestra.mostra();
     }
     
-    /**
+    /*!
      * @brief Mostra un Alert JavaFX di tipo ERROR in caso di fallimento all'avvio.
-     * @param messaggio descrizione dell'errore da visualizzare all'utente.
+     *
+     * @param[in] messaggio descrizione dell'errore da visualizzare all'utente.
+     *
+     * @pre messaggio != null
      */
     private void mostraErroreAvvio(String messaggio) {
         Alert alert = new Alert(Alert.AlertType.ERROR);

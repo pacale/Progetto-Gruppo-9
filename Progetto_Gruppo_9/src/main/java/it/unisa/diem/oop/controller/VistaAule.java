@@ -7,7 +7,7 @@ import it.unisa.diem.oop.model.Aula;
  * @brief Operazioni della vista Aule invocate da AulaController.
  *
  * @see it.unisa.diem.oop.controller.AulaController
- * @see it.unisa.diem.oop.view.AulePanel
+ * @see it.unisa.diem.oop.view.AulaPanel
  */
 
 public interface VistaAule {

@@ -1,4 +1,3 @@
-
 package it.unisa.diem.oop.exception;
 
 /**
@@ -6,7 +5,7 @@ package it.unisa.diem.oop.exception;
  *
  * Casi tipici: campi obbligatori vuoti, e-mail in formato non valido,
  * capienza non positiva, ora di fine non successiva all'ora di inizio,
- * data di termine della ricorrenza non successiva alla prima occorrenza,
+ * data di termine della ricorrenza precedente alla prima occorrenza,
  * filtri orari incoerenti.
  *
  * @see it.unisa.diem.oop.model.Aula

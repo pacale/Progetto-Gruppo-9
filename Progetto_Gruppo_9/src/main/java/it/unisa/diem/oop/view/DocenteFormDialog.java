@@ -44,11 +44,11 @@ public class DocenteFormDialog extends Stage {
     /// @brief true se l'ultima chiusura del form è avvenuta tramite il pulsante Salva.
     private boolean confermato = false;
 
-    /**
+    /*!
      * @brief Crea il form caricando il layout da DocenteFormDialog.fxml.
      *
      * @param[in] owner finestra che apre il form.
-     * @param[in] titolo, titolo della finestra.
+     * @param[in] titolo  titolo della finestra.
      *
      * @pre  owner != null
      * @post il form è pronto ma non ancora visibile; campi ed etichetta di errore sono vuoti.
@@ -145,9 +145,7 @@ public class DocenteFormDialog extends Stage {
         close();
     }
 
-    /*!
-     * @brief Gestore del pulsante Annulla: chiude il form senza conferma.
-     */
+    ///@brief Gestore del pulsante Annulla: chiude il form senza conferma. 
     @FXML
     private void onAnnulla() {
         confermato = false;

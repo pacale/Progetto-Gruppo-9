@@ -106,7 +106,7 @@ public class DocentiPanel extends VBox implements VistaDocenti {
         btnCancella.setDisable(nessunaSelezione);
     }
 
-    /**
+    /*!
      * @brief Collega il pannello al suo controller.
      *
      * @param[in] controller controller della sezione Docenti.
@@ -127,27 +127,32 @@ public class DocentiPanel extends VBox implements VistaDocenti {
     }
 
     //gestori degli eventi (agganciati dall'FXML)
-
+    
+    /// @brief Gestore del pulsante Cerca: inoltra i filtri digitati al controller.
     @FXML
     private void onCerca() {
         controller.cercaDocenti(campoCognome.getText(), campoEmail.getText());
     }
-
+    
+    /// @brief Gestore del pulsante Ripristina Filtri.
     @FXML
     private void onRipristina() {
         controller.ripristinaFiltri();
     }
-
+    
+    /// @brief Gestore del pulsante Nuova Aula.
     @FXML
     private void onInserisci() {
         controller.apriFormInserimento();
     }
-
+    
+    /// @brief Gestore del pulsante Modifica: passa al controller l'aula selezionata.
     @FXML
     private void onModifica() {
         controller.apriFormModifica(getDocenteSelezionato());
     }
-
+    
+    /// @brief Gestore del pulsante Cancella: passa al controller l'aula selezionata.
     @FXML
     private void onCancella() {
         controller.cancellaDocente(getDocenteSelezionato());
@@ -155,7 +160,7 @@ public class DocentiPanel extends VBox implements VistaDocenti {
 
     //VistaDocenti: metodi chiamati dal controller
 
-    /**
+    /*!
      * @brief Sostituisce il contenuto della tabella con l'elenco fornito, nell'ordine ricevuto.
      *
      * @param[in] docenti docenti da visualizzare.
@@ -179,7 +184,7 @@ public class DocentiPanel extends VBox implements VistaDocenti {
         campoEmail.clear();
     }
 
-    /**
+    /*!
      * @brief Apre il form docente e lo ripropone finché il salvataggio non riesce
      *        o l'utente annulla.
      *
@@ -213,7 +218,7 @@ public class DocentiPanel extends VBox implements VistaDocenti {
         }
     }
 
-    /**
+    /*!
      * @brief Inoltra un messaggio di errore al form docente aperto.
      *
      * @param[in] messaggio descrizione del campo o del vincolo violato.

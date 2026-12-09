@@ -106,6 +106,8 @@ public class PrenotazioneController {
 
     /*!
      * @brief Azzera i filtri e mostra di nuovo tutte le prenotazioni.
+     *
+     * @post i filtri della vista sono vuoti, i selettori sono aggiornati e la tabella contiene tutte le prenotazioni.
      * 
      * @see it.unisa.diem.oop.controller.VistaPrenotazioni#pulisciFiltri()
      */
@@ -175,7 +177,6 @@ public class PrenotazioneController {
      *
      * @param[in] prenotazioneSelezionata prenotazione selezionata, oppure null se nessuna.
      *
-     * @post prenotazione singola: cancellata dopo conferma.
      * @post se prenotazioneSelezionata è null viene mostrato un errore e l'archivio resta invariato;
      *       prenotazione singola: se l'utente conferma viene cancellata, altrimenti non accade nulla;
      *       occorrenza di serie: viene cancellata solo lei o lei e le successive, in base alla scelta
@@ -336,7 +337,7 @@ public class PrenotazioneController {
      *
      * @return la capienza, oppure null se testo è vuoto.
      *
-     * @throws ValidazioneException se il testo non è vuoto non è un intero positivo.
+     * @throws ValidazioneException se il testo non è vuoto e non è un intero positivo.
      */
     private Integer parseCapienzaOpzionale(String testo) throws ValidazioneException {
          if (testo == null || testo.trim().isEmpty()) return null;

@@ -74,7 +74,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @post tutti i getter restituiscono i valori forniti
      * @post isRicorrente() == (serieId != null)
      *
-     * @throws VValidazioneException se un campo obbligatorio è null/vuoto, se oraFine non segue oraInizio,
+     * @throws ValidazioneException se un campo obbligatorio è null/vuoto, se oraFine non segue oraInizio,
      *         se serieId e dataTermineSerie non sono entrambi null o entrambi valorizzati,
      *         o se data è successiva a dataTermineSerie.
      *
@@ -263,6 +263,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @pre  altra != null
      *
+     * @post il metodo non modifica né this né altra.
+     *
      * @return true se le due prenotazioni si sovrappongono temporalmente e condividono
      *         l'aula oppure il docente; false altrimenti.
      *
@@ -290,11 +292,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @post il metodo non modifica lo stato della prenotazione.
      *
-     * @return true se (dataFiltro == null || data.equals(dataFiltro)) e, se la fascia è indicata,
-     *         oraInizio &le oraInizioFiltro && oraFine &ge oraFineFiltro (la prenotazione deve essere
-     *         interamente contenuta nella fascia); false altrimenti.
-     *
-     * @return true se la prenotazione rientra nei filtri indicati, false altrimenti.
+     * @return true se (dataDa == null || !data.isBefore(dataDa)), (dataA == null || !data.isAfter(dataA))   *         e, se la fascia oraria è indicata, oraInizio &ge; oraInizioFiltro && oraFine &le; oraFineFiltro
+     *         (la prenotazione è interamente contenuta nella fascia); false altrimenti.
      *
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalDate, LocalTime, LocalTime)
      */
@@ -351,8 +350,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @brief Restituisce una copia della prenotazione con il docente sostituito.
      *
      * @param[in] nuovoDocente docente aggiornato da associare.
-     *
-     * @pre  nuovoDocente != null
+     * 
+     * @pre  nessuna: la validità di nuovoDocente è verificata dal costruttore.* @pre  nuovoDocente != null
      * 
      * @post il risultato ha gli stessi campi di this tranne getDocente() == nuovoDocente
      *
@@ -377,6 +376,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @param[in] data          data da validare.
      * @param[in] oraInizio     ora di inizio da validare.
      * @param[in] oraFine       ora di fine da validare.
+     *
+     * @pre nessuna.
      *
      * @post se il metodo termina normalmente, tutti i parametri sono non null,
      *       id e denominazione non sono vuoti e oraInizio.isBefore(oraFine).

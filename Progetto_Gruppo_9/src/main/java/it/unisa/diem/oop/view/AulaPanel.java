@@ -129,7 +129,7 @@ public class AulaPanel extends VBox implements VistaAule {
         return tabellaAule.getSelectionModel().getSelectedItem();
     }
 
-    ///gestori degli eventi (agganciati dall'FXML)
+    //gestori degli eventi (agganciati dall'FXML)
 
     /// @brief Gestore del pulsante Cerca: inoltra i filtri digitati al controller.
     @FXML
@@ -161,7 +161,7 @@ public class AulaPanel extends VBox implements VistaAule {
         controller.cancellaAula(getAulaSelezionata());
     }
 
-    ///VistaAule: metodi chiamati dal controller
+    //VistaAule: metodi chiamati dal controller
 
     /*!
      * @brief Sostituisce il contenuto della tabella con l'elenco fornito.

@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.oop.view;
 
 import it.unisa.diem.oop.controller.PrenotazioneController;
@@ -16,7 +11,6 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -121,7 +115,7 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
                 campoCapienzaMin.getText());
     }
 
-    ///VistaDisponibilita: metodo chiamato dal controller
+    //VistaDisponibilita: metodo chiamato dal controller
 
     /*!
      * @brief Aggiorna la tabella dei risultati con le aule libere trovate.
@@ -135,7 +129,12 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
     public void mostraAuleDisponibili(List<Aula> auleDisponibili) {
         datiRisultati.setAll(auleDisponibili);
     }
-
+    
+    /*!
+     * @brief Svuota i campi di ricerca della sezione.
+     *
+     * @post i campi data, ora inizio, ora fine e capienza minima sono vuoti.
+     */
     @Override
     public void pulisciFiltri() {
         

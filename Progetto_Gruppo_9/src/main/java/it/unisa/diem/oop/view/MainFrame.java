@@ -114,32 +114,49 @@ public class MainFrame extends BorderPane implements VistaMessaggi {
         tabPrenotazioni.setOnSelectionChanged(evento -> { if (tabPrenotazioni.isSelected()) azione.run();});
     }
     
+    /*!
+     * @brief Registra l'azione da eseguire ogni volta che l'utente apre la scheda Aule.
+     * @param[in] azione azione da eseguire.
+     * @pre azione != null
+     */
     public void setAzioneAllaSelezioneAule(Runnable azione) {
         tabAule.setOnSelectionChanged(evento -> { if (tabAule.isSelected()) azione.run();});
     }
-    
+    /*!
+     * @brief Registra l'azione da eseguire ogni volta che l'utente apre la scheda Docenti.
+     * @param[in] azione azione da eseguire.
+     * @pre azione != null
+     */
     public void setAzioneAllaSelezioneDocenti(Runnable azione) {
         tabDocenti.setOnSelectionChanged(evento -> { if (tabDocenti.isSelected()) azione.run();});
     }
-    
+    /*!
+     * @brief Registra l'azione da eseguire ogni volta che l'utente apre la scheda Ricerca disponibilità.
+     * @param[in] azione azione da eseguire.
+     * @pre azione != null
+     */
     public void setAzioneAllaSelezioneDisponibilita(Runnable azione) {
         tabDisponibilita.setOnSelectionChanged(evento -> { if (tabDisponibilita.isSelected()) azione.run();});
     }
     
     
-
+    /// @brief Restituisce lo Stage primario. @return stage primario, mai null.
     public Stage getPrimaryStage(){ 
         return primaryStage; 
     }
+    ///@brief Restituisce il pannello della sezione Aule. @return pannello Aule, mai null. 
     public AulaPanel getAulaPanel(){ 
         return aulaPanel; 
     }
+    /// @brief Restituisce il pannello della sezione Docenti. @return pannello Docenti, mai null.
     public DocentiPanel getDocentiPanel(){ 
         return docentiPanel; 
     }
+    /// @brief Restituisce il pannello della sezione Prenotazioni. @return pannello Prenotazioni, mai null. 
     public PrenotazioniPanel getPrenotazioniPanel(){ 
         return prenotazioniPanel; 
     }
+    /// @brief Restituisce il pannello della sezione Ricerca disponibilità. @return pannello Disponibilità, mai null.
     public DisponibilitaPanel getDisponibilitaPanel(){ 
         return disponibilitaPanel; 
     }
@@ -171,8 +188,8 @@ public class MainFrame extends BorderPane implements VistaMessaggi {
     /*!
      * @brief Chiede conferma all'utente con un Alert di tipo CONFIRMATION (OK / Annulla).
      *
-     * @param[in] titolo, titolo della finestra.
-     * @param[in] messaggio, domanda da porre.
+     * @param[in] titolo  titolo della finestra.
+     * @param[in] messaggio  domanda da porre.
      *
      * @return true solo se l'utente preme OK; false per Annulla o chiusura della finestra.
      */
@@ -184,11 +201,11 @@ public class MainFrame extends BorderPane implements VistaMessaggi {
     }
 
     /*!
-     * @brief Crea una finestra di dialogo (Alert) che viene visualizzata sopra la finestra principale e impedisce di interagire con essa finché l'Alert non viene chiuso.(modale)
+     * @brief Crea una finestra di dialogo (Alert) modale rispetto alla finestra principale.
      *
-     * @param[in] tipo, tipo di Alert.
-     * @param[in] titolo, titolo della finestra.
-     * @param[in] messaggio, testo del corpo.
+     * @param[in] tipo      tipo di Alert.
+     * @param[in] titolo    titolo della finestra.
+     * @param[in] messaggio testo del corpo.
      *
      * @return l'Alert configurato, non ancora mostrato.
      */

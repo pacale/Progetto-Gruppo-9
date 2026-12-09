@@ -34,7 +34,7 @@ import java.util.UUID;
  */
 public class GestionePrenotazioni {
 
-    /// @brief Servizio di archivio condiviso con gli altri servizi. */
+    /// @brief Servizio di archivio condiviso con gli altri servizi.
     private final ArchivioService archivio;
     
     /// @brief Formato delle date nei messaggi per l'utente.
@@ -300,7 +300,7 @@ public class GestionePrenotazioni {
      * @param[in] dataInizio  data della prima occorrenza.
      * @param[in] dataTermine data di termine (inclusa se cade nello stesso giorno della settimana).
      *
-     * @pre  dataInizio.isBefore(dataTermine)
+     * @pre  dataInizio != null && dataTermine != null && dataInizio.isBefore(dataTermine)
      * 
      * @post il primo elemento è dataInizio, elementi consecutivi distano 7 giorni,
      *       l'ultimo elemento non supera dataTermine.

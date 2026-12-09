@@ -4,7 +4,6 @@ package it.unisa.diem.oop.service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import it.unisa.diem.oop.exception.DuplicatoException;
 import it.unisa.diem.oop.exception.ElementoNonTrovatoException;
@@ -176,7 +175,7 @@ public class GestioneAule {
      * @param[in] codice sottostringa del codice (case-insensitive), oppure null/vuoto per ignorarla.
      * @param[in] capienzaMinima capienza minima richiesta, oppure null per ignorarla.
      *
-     * @pre  capienzaMinima == null || capienzaMinima &gt 0
+     * @pre  nessuna: capienzaMinima è validata dal metodo.
      * 
      * @post l'archivio non viene modificato.
      *
@@ -278,6 +277,8 @@ public class GestioneAule {
 
     /*!
      * @brief Indica se testo contiene filtro, senza distinguere maiuscole e minuscole.
+     *
+     * @pre testo != null.
      *
      * @param[in] testo  testo in cui cercare (non null).
      * @param[in] filtro sottostringa da cercare, oppure null/vuoto per non filtrare.

@@ -125,7 +125,7 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
     /*!
      * @brief Collega una colonna a una funzione che estrae il testo da una prenotazione.
      *
-     * @param[in] colonna, colonna da configurare.
+     * @param[in] colonna  colonna da configurare.
      * @param[in] estrattore funzione che, data la prenotazione della riga, restituisce il testo da mostrare.
      *
      * @post la colonna mostra il testo calcolato e non è ordinabile dall'utente.
@@ -233,9 +233,9 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
     }
 
     /*!
-     * @brief Aggiorna le voci dei filtri aula e docente, mantenendo la scelta corrente se ancora presente.
+     * @brief Aggiorna le voci dei filtri aula e docente, con gli elenchi forniti.
      *
-     * @param[in] aule, aule attualmente in archivio.
+     * @param[in] aule aule attualmente in archivio.
      * @param[in] docenti docenti attualmente in archivio.
      *
      * @pre  aule != null && docenti != null

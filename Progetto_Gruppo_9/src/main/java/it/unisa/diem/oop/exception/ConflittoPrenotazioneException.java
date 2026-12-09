@@ -27,14 +27,15 @@ public class ConflittoPrenotazioneException extends DominioException {
     /// @brief Descrizione della risorsa contesa (es. "Aula P3" o "Docente m.rossi@unisa.it"). 
     private final String risorsaInConflitto;
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione con i dettagli del conflitto.
      * 
      * @param[in] messaggio          descrizione in italiano del conflitto.
      * @param[in] dataConflitto      prima data in cui si verifica la sovrapposizione.
      * @param[in] risorsaInConflitto aula o docente su cui si verifica la sovrapposizione.
      * 
-     * @pre  messaggio != null && dataConflitto != null && risorsaInConflitto != null
+     * @pre  messaggio != null && !messaggio.isEmpty() && dataConflitto != null && risorsaInConflitto != null && !risorsaInConflitto.isEmpty()
+     * @post getMessage().equals(messaggio)
      * @post getDataConflitto().equals(dataConflitto)
      * @post getRisorsaInConflitto().equals(risorsaInConflitto)
      */

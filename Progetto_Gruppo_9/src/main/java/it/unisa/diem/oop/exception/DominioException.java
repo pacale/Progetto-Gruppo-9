@@ -23,7 +23,7 @@ public class DominioException extends Exception {
     /// @brief Versione di serializzazione della classe. 
     private static final long serialVersionUID = 1L;
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione con un messaggio destinato all'utente.
      *
      * @param[in] messaggio descrizione dell'errore in italiano.
@@ -35,7 +35,7 @@ public class DominioException extends Exception {
         super(messaggio);
     }
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione con un messaggio e la causa tecnica originaria.
      *
      * La causa viene conservata ma non deve essere mostrata all'utente.

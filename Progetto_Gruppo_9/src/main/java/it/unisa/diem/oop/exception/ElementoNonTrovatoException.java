@@ -1,4 +1,3 @@
-
 package it.unisa.diem.oop.exception;
 
 /**
@@ -15,7 +14,7 @@ public class ElementoNonTrovatoException extends DominioException {
     /// @brief Versione di serializzazione della classe. 
     private static final long serialVersionUID = 1L;
 
-    /**
+    /*!
      * @brief Costruisce l'eccezione indicando l'elemento non trovato.
      *
      * @param[in] messaggio descrizione in italiano dell'elemento cercato.

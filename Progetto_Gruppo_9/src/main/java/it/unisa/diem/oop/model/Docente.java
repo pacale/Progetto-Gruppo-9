@@ -44,8 +44,8 @@ public class Docente implements Serializable, Comparable<Docente>{
      *
      * @throws ValidazioneException se nome o cognome sono nulli o vuoti o l'e-mail non è valida.
      *
-     * @see validaCampi(String, String, String)
-     * @see normalizzaEmail(String)
+     * @see validaCampi
+     * @see normalizzaEmail
      */
     public Docente(String email, String nome, String cognome) throws ValidazioneException {
         validaCampi(email, nome, cognome);
@@ -107,6 +107,10 @@ public class Docente implements Serializable, Comparable<Docente>{
      *
      * @param[in] obj oggetto da confrontare.
      *
+     * @pre  nessuna.
+     *
+     * @post il metodo non modifica né this né obj.
+     *
      * @return true se obj è un Docente con la stessa e-mail, false altrimenti.
      */
     @Override
@@ -148,12 +152,14 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @param[in] nome    nome da validare.
      * @param[in] cognome cognome da validare.
      *
+     * @pre nessuna.
+     *
      * @post se il metodo termina normalmente, email è valida e nome e cognome
      *       non sono null né vuoti.
      *
      * @throws ValidazioneException se almeno un vincolo è violato.
      *
-     * @see isEmailValida(String)
+     * @see isEmailValida
      */
     private void validaCampi(String email, String nome, String cognome) throws ValidazioneException{
         if (!isEmailValida(email))
