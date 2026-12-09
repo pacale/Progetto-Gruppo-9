@@ -44,13 +44,16 @@ public interface VistaPrenotazioni {
 
     /*!
      * @brief Chiede all'utente come cancellare un'occorrenza appartenente a una serie.
-     *
-     * @param[in] prenotazione occorrenza selezionata.
-     *
-     * @pre  prenotazione != null && prenotazione.isRicorrente()
-     *
-     * @return la scelta dell'utente; ANNULLA se chiude il dialogo.
-     *
+    *
+    * @param[in] prenotazione occorrenza selezionata.
+    *
+    * @pre  prenotazione != null && prenotazione.isRicorrente()
+    *
+    * @post la vista non modifica prenotazione né l'archivio.
+    *
+    * @return la scelta dell'utente (SOLO_OCCORRENZA, OCCORRENZE_SUCCESSIVE oppure ANNULLA),
+    *         mai null; ANNULLA se l'utente chiude il dialogo senza scegliere.
+    *
      * @see it.unisa.diem.oop.controller.SceltaCancellazioneSerie
      */
     SceltaCancellazioneSerie chiediModalitaCancellazioneSerie(Prenotazione prenotazione);
@@ -61,21 +64,31 @@ public interface VistaPrenotazioni {
      * @param[in] aule    aule selezionabili nel form.
      * @param[in] docenti docenti selezionabili nel form.
      *
+     * @pre  aule != null && docenti != null, senza elementi null
      * @pre  !aule.isEmpty() && !docenti.isEmpty()
-     * 
-     * @post alla conferma del form, la vista invoca it.unisa.diem.oop.controller.PrenotazioneController#salvaPrenotazione.
+     *
+     * @post il form è aperto con campi vuoti e con aule e docenti come voci selezionabili.
+     * @post alla conferma del form la vista invoca PrenotazioneController#salvaPrenotazione passando
+     *       l'aula e il docente scelti (null se nessuno), il tipo di attività, la denominazione,
+     *       la data, i testi di ora inizio e ora fine, il flag di ricorrenza e la data di termine;
+     *       se salvaPrenotazione restituisce true il form si chiude, se restituisce false resta aperto
+     *       con i campi compilati.
+     * @post le liste passate non vengono modificate.
      *
      * @see it.unisa.diem.oop.controller.PrenotazioneController#salvaPrenotazione
+     * @see #mostraErroreForm
      */
     void apriFormPrenotazione(List<Aula> aule, List<Docente> docenti);
    
     /*!
-    * @brief Mostra un messaggio di errore all'interno del form prenotazione aperto.
-    *
-    * @param[in] messaggio descrizione del campo o del vincolo violato.
-    *
-    * @pre il form è stato aperto tramite apriFormPrenotazione
-    * @post alla successiva visualizzazione il form mostra messaggio e mantiene i dati digitati.
-    */
+     * @brief Mostra un messaggio di errore all'interno del form prenotazione aperto.
+     *
+     * @param[in] messaggio testo dell'errore da mostrare all'utente.
+     *
+     * @pre  il form è stato aperto tramite apriFormPrenotazione(List, List) e non è stato chiuso
+     * @pre  messaggio != null
+     *
+     * @post il form resta aperto, mostra messaggio e mantiene i dati digitati.
+     */
     void mostraErroreForm(String messaggio);
 }

@@ -1,10 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
-
 package it.unisa.diem.oop.controller;
 
 import it.unisa.diem.oop.exception.DominioException;
@@ -20,7 +13,7 @@ import it.unisa.diem.oop.service.GestioneAule;
  * form di inserimento/modifica tramite VistaAule, salvataggio dei dati
  * inseriti, conferma ed esecuzione della cancellazione. Converte il testo
  * digitato in valori tipizzati e trasforma ogni DominioException in un
- * messaggio per l'utente. Dipende solo dalle interfacce VistaAule e
+ * messaggio per l'utente. Per l'interfaccia utente dipende solo dalle interfacce VistaAule e
  * VistaMessaggi, non da JavaFX.
  *
  * @invariant gestioneAule != null && vistaMessaggi != null && vista != null
@@ -46,6 +39,8 @@ public class AulaController {
      * @param[in] vistaMessaggi vista per i messaggi all'utente.
      * @param[in] vista         vista della sezione Aule.
      * 
+     * @post il controller è collegato al servizio e alle viste fornite
+     *
      * @pre  tutti i parametri != null
      */
     public AulaController(GestioneAule gestioneAule, VistaMessaggi vistaMessaggi, VistaAule vista) {
@@ -103,6 +98,8 @@ public class AulaController {
     
     /*!
      * @brief Apre il form vuoto per l'inserimento di una nuova aula.
+     *
+     * @post il form di inserimento è aperto con campi vuoti.
      * 
      * @see it.unisa.diem.oop.controller.VistaAule#apriFormAula
      */
@@ -115,7 +112,8 @@ public class AulaController {
      * 
      * @param[in] aulaSelezionata aula selezionata in tabella, oppure null se nessuna.
      * 
-     * @post se aulaSelezionata è null viene mostrato un errore; altrimenti il form è aperto e precompilato.
+     * @post se aulaSelezionata è null viene mostrato un errore e il form non viene aperto;
+     *       altrimenti il form è aperto e precompilato con i dati di aulaSelezionata.
      */
     public void apriFormModifica(Aula aulaSelezionata) {
         if (aulaSelezionata == null) {
@@ -130,11 +128,16 @@ public class AulaController {
      * 
      * @param[in] aulaSelezionata aula da cancellare, oppure null se nessuna.
      * 
-     * @post se l'utente conferma e l'operazione è consentita, l'aula è rimossa e la tabella aggiornata;
-     *       altrimenti viene mostrato il motivo del rifiuto.
+     * @post se aulaSelezionata è null, o l'aula ha prenotazioni in corso o future, viene mostrato un errore
+     *       e l'archivio resta invariato;
+     *       se l'utente non conferma, non accade nulla;
+     *       se l'utente conferma e la cancellazione riesce, l'aula è rimossa, la tabella ricaricata
+     *       e viene mostrato un messaggio di conferma;
+     *       se il servizio rifiuta l'operazione (DominioException), viene mostrato il motivo.
      * 
      * @see it.unisa.diem.oop.service.GestioneAule#cancella
      * @see it.unisa.diem.oop.controller.VistaMessaggi#chiediConferma
+     * @see GestioneAule#hasPrenotazioniAttive(String)
      */
     public void cancellaAula(Aula aulaSelezionata) {
         if (aulaSelezionata == null) {
@@ -168,15 +171,17 @@ public class AulaController {
      * @param[in] pianoTesto      piano come testo (intero obbligatorio).
      * @param[in] capienzaTesto   capienza come testo (intero obbligatorio &gt; 0).
      * 
-     * @post in caso di successo l'archivio è aggiornato, la tabella ricaricata e viene mostrato un messaggio
-     *       di conferma; in caso di errore l'archivio è invariato e viene mostrato il motivo.
+     * @post in caso di successo l'archivio è aggiornato, la tabella ricaricata (con filtri azzerati) e
+     *       viene mostrato un messaggio di conferma;
+     *       in caso di errore l'archivio è invariato e il motivo è mostrato nel form tramite
+     *       VistaAule#mostraErroreForm(String).
      * 
      * @return true se l'operazione è riuscita (il form può chiudersi),
      *         false altrimenti (il form resta aperto con i campi compilati).
      *
      * @see it.unisa.diem.oop.service.GestioneAule#inserisci
      * @see it.unisa.diem.oop.service.GestioneAule#modifica
-     * @see it.unisa.diem.oop.view.AulaFormDialog#mostraErroreValidazione
+     * @see VistaAule#mostraErroreForm(String)
      */
     public boolean salvaAula(String codiceOriginale, String codice, String nome, String edificio, String pianoTesto, String capienzaTesto) {
         try {
@@ -200,7 +205,7 @@ public class AulaController {
      * 
      * @return il valore intero, oppure null se testo è null o vuoto.
      * 
-     * @throws ValidazioneException se il testo non vuoto non è un intero.
+     * @throws ValidazioneException se il testo non è vuoto e non è un intero.
      */
     private Integer parseInteroOpzionale(String testo, String nomeCampo) throws ValidazioneException {
         return (testo == null || testo.trim().isEmpty()) ? null : parseInteroObbligatorio(testo, nomeCampo);
@@ -214,7 +219,7 @@ public class AulaController {
      * 
      * @return il valore intero.
      * 
-     * @throws ValidazioneException se il testo è vuoto o non è un intero.
+     * @throws ValidazioneException se il testo è null, vuoto o non è un intero.
      */
     private int parseInteroObbligatorio(String testo, String nomeCampo) throws ValidazioneException {
         if (testo == null || testo.trim().isEmpty())
@@ -227,9 +232,9 @@ public class AulaController {
     }
 
     /*!
-     * @brief Ricarica la tabella dopo un'operazione andata a buon fine.
-     * 
-     * @post la vista mostra lo stato aggiornato dell'archivio.
+     * @brief Azzera i filtri e ricarica la tabella dopo un'operazione andata a buon fine.
+     *
+     * @post i filtri della vista sono vuoti e la vista mostra lo stato aggiornato dell'archivio.
      */
     private void notificaAggiornamentoVista() {
         ripristinaFiltri();   // filtri vuoti e tabella completa: la vista resta coerente con l'archivio
