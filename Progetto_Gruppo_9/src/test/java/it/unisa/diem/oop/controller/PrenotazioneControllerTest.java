@@ -233,4 +233,15 @@ public class PrenotazioneControllerTest {
 
         assertEquals(1, viste.errori.size());
     }
+    
+    @Test
+    public void salvataggioSuFileFallitoTieneApertoIlFormConIlMessaggio() throws Exception {
+        repository.fallisciSalvataggio = true;
+
+        assertFalse(salvaLezione("09:00", "11:00"));
+
+        assertEquals(Arrays.asList("Errore di scrittura simulato."), viste.erroriForm);
+        assertTrue(gestione.elencaFiltrate(null, null, null, null, null, null).isEmpty());
+        assertTrue(repository.prenotazioni.isEmpty());
+    }
 }

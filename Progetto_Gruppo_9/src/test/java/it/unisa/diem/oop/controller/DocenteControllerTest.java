@@ -10,6 +10,11 @@ import it.unisa.diem.oop.service.GestioneDocenti;
 import it.unisa.diem.oop.service.RepositoryInMemoria;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import it.unisa.diem.oop.model.Aula;
+import it.unisa.diem.oop.model.Prenotazione;
+import it.unisa.diem.oop.model.TipoAttivita;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -128,6 +133,45 @@ public class DocenteControllerTest {
 
         assertEquals(1, viste.errori.size());
         assertEquals(0, viste.conferme);
+    }
+    
+    private DocenteController creaControllerCon(RepositoryInMemoria repository) throws Exception {
+        ArchivioService archivio = new ArchivioService(repository, RepositoryInMemoria.orologioAlle(LocalDateTime.of(2026, 12, 3, 12, 0)));
+        archivio.caricaDatiIniziali();
+        gestione = new GestioneDocenti(archivio);
+        viste = new VisteFinte();
+        return new DocenteController(gestione, viste, viste);
+    }
+    
+    @Test
+    public void cancellaConPrenotazioniFutureMostraErroreSenzaChiedereConferma() throws Exception {
+        RepositoryInMemoria repository = new RepositoryInMemoria();
+        Aula p3 = new Aula("P3", "Aula P3", "E", 0, 40);
+        repository.aule.add(p3);
+        repository.docenti.addAll(Arrays.asList(rossi, bianchi));
+        repository.prenotazioni.add(new Prenotazione("1", null, p3, rossi, TipoAttivita.LEZIONE, "Analisi I",
+                LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11, 0), null));
+        controller = creaControllerCon(repository);
+
+        controller.cancellaDocente(rossi);
+
+        assertEquals(1, viste.errori.size());
+        assertEquals(0, viste.conferme);
+        assertEquals(2, gestione.elencaOrdinati().size());
+    }
+    
+    @Test
+    public void cancellaConSalvataggioFallitoMostraErroreEMantieneIlDocente() throws Exception {
+        RepositoryInMemoria repository = new RepositoryInMemoria();
+        repository.docenti.addAll(Arrays.asList(rossi, bianchi));
+        controller = creaControllerCon(repository);
+        repository.fallisciSalvataggio = true;
+
+        controller.cancellaDocente(bianchi);
+
+        assertEquals(Arrays.asList("Errore di scrittura simulato."), viste.errori);
+        assertTrue(viste.info.isEmpty());
+        assertEquals(2, gestione.elencaOrdinati().size());
     }
 }
 

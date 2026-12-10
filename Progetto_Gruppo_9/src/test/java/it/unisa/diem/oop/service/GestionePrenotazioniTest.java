@@ -310,4 +310,33 @@ public class GestionePrenotazioniTest {
                 TipoAttivita.LEZIONE, "Analisi I", GIOVEDI, GIOVEDI.plusWeeks(3), ORE_9, ORE_11));
         assertTrue(archivio.getPrenotazioniInterne().isEmpty());
     }
+    
+    @Test
+    public void cancellaSingolaRimuoveAncheUnaPrenotazionePassata() throws Exception {
+        // Prenotazione di una settimana prima di ADESSO: è già finita.
+        Prenotazione passata = new Prenotazione("PASSATA", null, p3, rossi, TipoAttivita.LEZIONE, "Analisi I", ADESSO.toLocalDate().minusWeeks(1), ORE_9, ORE_11, null);
+        
+        repository.prenotazioni.add(passata);
+        archivio.caricaDatiIniziali();
+        assertFalse(passata.isAttivaOFutura(ADESSO));
+
+        gestione.cancellaSingola("PASSATA");
+
+        assertTrue(archivio.getPrenotazioniInterne().isEmpty());
+        assertTrue(repository.prenotazioni.isEmpty());
+    }
+
+    @Test
+    public void cancellaSingolaRimuoveAncheUnaPrenotazioneInCorso() throws Exception {
+        // ADESSO sono le 8:00: la prenotazione 7:00-10:00 dello stesso giorno è in corso.
+        Prenotazione inCorso = new Prenotazione("IN_CORSO", null, p3, rossi, TipoAttivita.LEZIONE, "Analisi I", ADESSO.toLocalDate(), LocalTime.of(7, 0), LocalTime.of(10, 0), null);
+        repository.prenotazioni.add(inCorso);
+        archivio.caricaDatiIniziali();
+        assertTrue(inCorso.isAttivaOFutura(ADESSO));
+
+        gestione.cancellaSingola("IN_CORSO");
+
+        assertTrue(archivio.getPrenotazioniInterne().isEmpty());
+        assertTrue(repository.prenotazioni.isEmpty());
+    }
 }
