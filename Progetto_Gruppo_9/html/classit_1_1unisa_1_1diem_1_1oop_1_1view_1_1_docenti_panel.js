@@ -1,0 +1,26 @@
+var classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel =
+[
+    [ "DocentiPanel", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ad6281e626ff99484cd9a3704c9936861", null ],
+    [ "aggiornaStatoPulsanti", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a5bfa412c3edeb6126339ac08b3d31a84", null ],
+    [ "apriFormDocente", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#aa0b8c04b74a1f7398f47b1073e36774c", null ],
+    [ "configuraColonneTabella", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a5255033836e88ad712a8dad758ff522b", null ],
+    [ "getDocenteSelezionato", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ad53918a0a3965c910f4c7f501585d129", null ],
+    [ "initialize", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a88ff8a4111ff85e7daaabf3ee69e0645", null ],
+    [ "mostraDocenti", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ab5eae362233ee6d720b4b44f396fedab", null ],
+    [ "mostraErroreForm", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a2f7021cdf4b3485453a3c2da18a0c128", null ],
+    [ "onCancella", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a699171bab92a6800ecc8e3b71789a41b", null ],
+    [ "onCerca", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ae5322c46c95e42193ed4d16d53ed0f13", null ],
+    [ "onInserisci", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ad533f77d6f193b76c51396400419ad68", null ],
+    [ "onModifica", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a34a9cc902581f1e0d33519a009e3db1b", null ],
+    [ "onRipristina", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a10ed18026f3a4a4b5b38688a6a715ca1", null ],
+    [ "pulisciFiltri", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ad6d99e53c5d23e63d7f44d602f41f7f1", null ],
+    [ "setController", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a2ed082508bf329f2571fb7c0e9e0b152", null ],
+    [ "btnCancella", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a0121db712db48cfd6c08b2452b350d8e", null ],
+    [ "btnModifica", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ac6c6938ee7cd0002048d3bb12dcd2352", null ],
+    [ "campoCognome", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a53d293f7309d3e027967e62104ea39db", null ],
+    [ "campoEmail", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ada1a982a397ff24d47cdc97b9b22378d", null ],
+    [ "controller", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ab1876c5f5ba23953010bf6a157d48d60", null ],
+    [ "datiDocenti", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#ae83777a353b9ca509b8762340d2926ac", null ],
+    [ "formAperto", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#aa5ade4dd167872aa9235b22f8d0ea6ab", null ],
+    [ "tabellaDocenti", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_docenti_panel.html#a22dd2a10520f7548b5c014671ebfdd37", null ]
+];

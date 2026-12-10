@@ -1,0 +1,4 @@
+var classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_operazione_non_consentita_exception =
+[
+    [ "OperazioneNonConsentitaException", "classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_operazione_non_consentita_exception.html#a94b5b37aae687b6431dcb0164cb763ab", null ]
+];
