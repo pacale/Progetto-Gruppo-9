@@ -81,8 +81,7 @@ public class DocentiPanel extends VBox implements VistaDocenti {
     private void initialize() {
         configuraColonneTabella();
         tabellaDocenti.setItems(datiDocenti);
-        tabellaDocenti.getSelectionModel().selectedItemProperty().addListener(
-                (osservabile, vecchiaSelezione, nuovaSelezione) -> aggiornaStatoPulsanti());
+        tabellaDocenti.getSelectionModel().selectedItemProperty().addListener((osservabile, vecchiaSelezione, nuovaSelezione) -> aggiornaStatoPulsanti());
         aggiornaStatoPulsanti();
     }
     

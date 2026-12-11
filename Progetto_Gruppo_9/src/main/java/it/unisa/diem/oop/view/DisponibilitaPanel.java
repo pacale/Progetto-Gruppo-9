@@ -109,10 +109,7 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
      */
     @FXML
     private void onCerca() {
-        controller.cercaAuleDisponibili(pickerData.getValue(),
-                campoOraInizio.getText(),
-                campoOraFine.getText(),
-                campoCapienzaMin.getText());
+        controller.cercaAuleDisponibili(pickerData.getValue(), campoOraInizio.getText(), campoOraFine.getText(), campoCapienzaMin.getText());
     }
 
     //VistaDisponibilita: metodo chiamato dal controller
@@ -138,10 +135,11 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
     @Override
     public void pulisciFiltri() {
         
-        pickerData.setValue(null);
+        pickerData.setValue(LocalDate.now());
         campoOraInizio.clear();
         campoOraFine.clear();
         campoCapienzaMin.clear();
+        datiRisultati.clear();
     }
 } 
    

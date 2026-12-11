@@ -195,8 +195,7 @@ public class MainFrame extends BorderPane implements VistaMessaggi {
      */
     @Override
     public boolean chiediConferma(String titolo, String messaggio) {
-        Optional<ButtonType> risposta =
-                creaAlert(Alert.AlertType.CONFIRMATION, titolo, messaggio).showAndWait();
+        Optional<ButtonType> risposta = creaAlert(Alert.AlertType.CONFIRMATION, titolo, messaggio).showAndWait();
         return risposta.isPresent() && risposta.get() == ButtonType.OK;
     }
 

@@ -183,7 +183,13 @@ public class GestionePrenotazioniTest {
         assertThrows(ValidazioneException.class, () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it",
                 TipoAttivita.LEZIONE, "X", GIOVEDI, null, ORE_9, ORE_11));
     }
-
+    
+    @Test
+    public void serieOltreUnAnnoERifiutata() {
+        assertThrows(ValidazioneException.class, () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, GIOVEDI.plusYears(1).plusDays(1), ORE_9, ORE_11));
+        assertTrue(archivio.getPrenotazioniInterne().isEmpty());
+    }
+    
     @Test
     public void cercaAuleDisponibiliEscludeLeAuleOccupate() throws Exception {
         lezioneP3RossiGiovedi9_11();

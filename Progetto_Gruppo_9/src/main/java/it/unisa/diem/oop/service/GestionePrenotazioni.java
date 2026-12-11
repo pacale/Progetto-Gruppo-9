@@ -421,5 +421,7 @@ public class GestionePrenotazioni {
             throw new ValidazioneException("Per una prenotazione ricorrente indicare la data della prima occorrenza e la data di termine.");
         if (!dataInizio.isBefore(dataTermine))
             throw new ValidazioneException("La data di termine deve essere successiva alla data della prima occorrenza.");
+         if (dataTermine.isAfter(dataInizio.plusYears(1)))
+            throw new ValidazioneException("Una serie ricorrente non può durare più di un anno dalla prima occorrenza.");
     }
 }

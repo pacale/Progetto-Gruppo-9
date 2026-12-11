@@ -103,8 +103,7 @@ public class FileArchivioRepositoryTest {
         FileArchivioRepository repositoryInCartellaInesistente =
                 new FileArchivioRepository(cartella.resolve("non-esiste").resolve("archivio.dat"));
 
-        assertThrows(PersistenzaException.class, () -> repositoryInCartellaInesistente.salvaTutto(
-                Arrays.asList(aula), Arrays.asList(docente), Arrays.asList(prenotazione)));
+        assertThrows(PersistenzaException.class, () -> repositoryInCartellaInesistente.salvaTutto(Arrays.asList(aula), Arrays.asList(docente), Arrays.asList(prenotazione)));
     }
 
     @Test

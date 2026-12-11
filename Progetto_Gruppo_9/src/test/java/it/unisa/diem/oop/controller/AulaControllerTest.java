@@ -33,8 +33,7 @@ public class AulaControllerTest {
         repository = new RepositoryInMemoria();
         p3 = new Aula("P3", "Aula P3", "E", 0, 40);
         repository.aule.add(p3);
-        ArchivioService archivio = new ArchivioService(repository,
-                RepositoryInMemoria.orologioAlle(LocalDateTime.of(2026, 12, 3, 12, 0)));
+        ArchivioService archivio = new ArchivioService(repository, RepositoryInMemoria.orologioAlle(LocalDateTime.of(2026, 12, 3, 12, 0)));
         archivio.caricaDatiIniziali();
         gestione = new GestioneAule(archivio);
         viste = new VisteFinte();

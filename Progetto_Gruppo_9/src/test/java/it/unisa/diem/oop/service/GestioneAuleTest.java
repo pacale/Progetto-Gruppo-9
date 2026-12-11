@@ -53,8 +53,7 @@ public class GestioneAuleTest {
     }
 
     private Prenotazione prenotazione(String id, Aula aula, LocalDate data) throws ValidazioneException {
-        return new Prenotazione(id, null, aula, rossi, TipoAttivita.LEZIONE, "Analisi I",
-                                data, LocalTime.of(9, 0), LocalTime.of(11, 0), null);
+        return new Prenotazione(id, null, aula, rossi, TipoAttivita.LEZIONE, "Analisi I",data, LocalTime.of(9, 0), LocalTime.of(11, 0), null);
     }
 
     /// Ricarica l'archivio dopo aver aggiunto prenotazioni direttamente al repository.
@@ -144,8 +143,7 @@ public class GestioneAuleTest {
 
     @Test
     public void modificaDiAulaInesistenteSollevaEccezione() {
-        assertThrows(ElementoNonTrovatoException.class,
-                     () -> gestione.modifica("ZZ", new Aula("ZZ", "X", "Y", 0, 10)));
+        assertThrows(ElementoNonTrovatoException.class, () -> gestione.modifica("ZZ", new Aula("ZZ", "X", "Y", 0, 10)));
     }
 
 
