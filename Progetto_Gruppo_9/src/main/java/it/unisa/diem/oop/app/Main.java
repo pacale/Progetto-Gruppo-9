@@ -27,7 +27,7 @@ import javafx.stage.Stage;
 public class Main extends Application{
     /// La scelta di usare le classi Path e Paths serve per rendere il percorso indipendente dalla macchina sulla quale si fa girare
     /// @brief Percorso predefinito del file di archivio (indipendente dal sistema operativo).
-    private static final Path PERCORSO_ARCHIVIO_DEFAULT = Paths.get(System.getProperty("user.home"), "archivio_prenotazioni.dat");
+        private static final Path PERCORSO_ARCHIVIO_DEFAULT = Paths.get("archivio_prenotazioni.dat");
  
      /*!
      * @brief Entry point standard Java; avvia il runtime JavaFX.
