@@ -115,7 +115,7 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
         impostaColonna(colData, p -> p.getData().format(FORMATO_DATA));
         impostaColonna(colOraInizio, p -> p.getOraInizio().toString());
         impostaColonna(colOraFine, p -> p.getOraFine().toString());
-        impostaColonna(colAula, p -> p.getAula().getCodice());
+        impostaColonna(colAula, p -> p.getAula().getCodice() + " - " + p.getAula().getNome());
         impostaColonna(colDocente, p -> p.getDocente().getCognome() + " " + p.getDocente().getNome());
         impostaColonna(colTipo, p -> p.getTipoAttivita().getDescrizione());
         impostaColonna(colDenominazione, p -> p.getDenominazione());

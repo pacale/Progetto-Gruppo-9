@@ -146,7 +146,7 @@
                         <TableColumn fx:id="colData" prefWidth="95.0" text="Data" />
                         <TableColumn fx:id="colOraInizio" prefWidth="70.0" text="Inizio" />
                         <TableColumn fx:id="colOraFine" prefWidth="70.0" text="Fine" />
-                        <TableColumn fx:id="colAula" prefWidth="115.0" text="Aula" />
+                        <TableColumn fx:id="colAula" prefWidth="160.0" text="Aula" />
                         <TableColumn fx:id="colDocente" prefWidth="165.0" text="Docente" />
                         <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
                         <TableColumn fx:id="colDenominazione" prefWidth="195.0" text="Denominazione" />
