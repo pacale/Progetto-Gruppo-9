@@ -203,6 +203,7 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
 
     // gestori degli eventi (agganciati dall'FXML)
 
+    // @brief Gestore del pulsante Filtra: inoltra al controller i filtri selezionati.
     @FXML
     private void onFiltra() {
         Aula aula = comboFiltroAula.getValue();
