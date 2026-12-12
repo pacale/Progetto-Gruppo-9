@@ -43,10 +43,15 @@ public class AulaPanel extends VBox implements VistaAule {
 
     /// @brief Tabella che elenca le aule.
     @FXML private TableView<Aula> tabellaAule;
+    /// @brief Colonna del codice dell'aula.
     @FXML private TableColumn<Aula, String>  colCodice;
+    /// @brief Colonna del nome dell'aula.
     @FXML private TableColumn<Aula, String>  colNome;
+    /// @brief Colonna dell'edificio dell'aula.
     @FXML private TableColumn<Aula, String>  colEdificio;
+    /// @brief Colonna del piano dell'aula.
     @FXML private TableColumn<Aula, Integer> colPiano;
+    /// @brief Colonna della capienza dell'aula.
     @FXML private TableColumn<Aula, Integer> colCapienza;
 
     /// @brief Pulsante Modifica: abilitato solo se c'è un'aula selezionata.
@@ -79,7 +84,7 @@ public class AulaPanel extends VBox implements VistaAule {
         }
     }
     
-    ///@brief Chiamato automaticamente da FXMLLoader dopo l'iniezione dei campi @FXML.
+    ///@brief Chiamato automaticamente da FXMLLoader dopo l'iniezione dei campi \@FXML.
     @FXML
     private void initialize() {
         configuraColonneTabella();

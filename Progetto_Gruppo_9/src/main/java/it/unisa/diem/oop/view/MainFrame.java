@@ -35,17 +35,24 @@ public class MainFrame extends BorderPane implements VistaMessaggi {
     /// @brief Stage primario fornito da JavaFX, owner di tutti gli Alert.
     private final Stage primaryStage;
 
-    /// @brief Navigazione tra le sezioni.
+        /// @brief Contenitore a schede per la navigazione tra le sezioni.
     @FXML private TabPane tabPane;
+    /// @brief Scheda della sezione Aule.
     @FXML private Tab tabAule;
+    /// @brief Scheda della sezione Docenti.
     @FXML private Tab tabDocenti;
+    /// @brief Scheda della sezione Prenotazioni.
     @FXML private Tab tabPrenotazioni;
+    /// @brief Scheda della sezione Ricerca disponibilità.
     @FXML private Tab tabDisponibilita;
 
-    /// @brief Pannelli delle quattro sezioni.
+    /// @brief Pannello della sezione Aule.
     private final AulaPanel aulaPanel;
+    /// @brief Pannello della sezione Docenti.
     private final DocentiPanel docentiPanel;
+    /// @brief Pannello della sezione Prenotazioni.
     private final PrenotazioniPanel prenotazioniPanel;
+    /// @brief Pannello della sezione Ricerca disponibilità.
     private final DisponibilitaPanel disponibilitaPanel;
 
     /*!

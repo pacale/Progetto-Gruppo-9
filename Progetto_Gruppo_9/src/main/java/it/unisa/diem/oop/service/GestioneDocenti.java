@@ -215,7 +215,7 @@ public class GestioneDocenti {
      * 
      * @pre  email != null
      * 
-     * @return e-mail normalizzata, coerente con it.unisa.diem.oop.Docente#getEmail().
+     * @return e-mail normalizzata, coerente con it.unisa.diem.oop.model.Docente#getEmail().
      */
     private String normalizzaEmail(String email) {
         return email.trim().toLowerCase();

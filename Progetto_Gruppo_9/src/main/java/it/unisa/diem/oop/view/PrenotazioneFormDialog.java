@@ -34,16 +34,19 @@ import javafx.util.StringConverter;
  */
 public class PrenotazioneFormDialog extends Stage {
 
-    /// @brief Selettori di aula, docente e tipo di attività.
+        /// @brief Selettore dell'aula da prenotare.
     @FXML private ComboBox<Aula> comboAula;
+    /// @brief Selettore del docente responsabile.
     @FXML private ComboBox<Docente> comboDocente;
+    /// @brief Selettore della tipologia di attività.
     @FXML private ComboBox<TipoAttivita> comboTipoAttivita;
     /// @brief Campo per la denominazione dell'attività.
     @FXML private TextField campoDenominazione;
     /// @brief Data della prenotazione (o della prima occorrenza, se ricorrente).
     @FXML private DatePicker pickerData;
-    /// @brief Orari come testo HH:mm (convertiti dal controller).
+    /// @brief Ora di inizio come testo HH:mm (convertita dal controller).
     @FXML private TextField campoOraInizio;
+    /// @brief Ora di fine come testo HH:mm (convertita dal controller).
     @FXML private TextField campoOraFine;
     /// @brief Selezione della ricorrenza settimanale.
     @FXML private CheckBox checkRicorrente;

@@ -43,13 +43,18 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
     /// @brief Capienza minima facoltativa (testo, convertito dal controller).
     @FXML private TextField campoCapienzaMin;
 
-    /// @brief Tabella delle aule libere trovate.
+        /// @brief Tabella delle aule libere trovate.
     @FXML private TableView<Aula> tabellaRisultati;
+    /// @brief Colonna del codice dell'aula.
     @FXML private TableColumn<Aula, String>  colCodice;
+    /// @brief Colonna del nome dell'aula.
     @FXML private TableColumn<Aula, String>  colNome;
+    /// @brief Colonna dell'edificio dell'aula.
     @FXML private TableColumn<Aula, String>  colEdificio;
+    /// @brief Colonna del piano dell'aula.
     @FXML private TableColumn<Aula, Integer> colPiano;
-    @FXML private TableColumn<Aula, Integer> colCapienza;
+    /// @brief Colonna della capienza dell'aula.
+    @FXML private TableColumn<Aula, Integer> colCapienza;;
 
     /// @brief Lista osservabile collegata una sola volta alla tabella.
     private final ObservableList<Aula> datiRisultati = FXCollections.observableArrayList();
@@ -74,7 +79,7 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
     }
 
     
-    ///@brief Chiamato automaticamente da FXMLLoader dopo l'iniezione dei campi @FXML.
+    ///@brief Chiamato automaticamente da FXMLLoader dopo l'iniezione dei campi \@FXML.
     @FXML
     private void initialize() {
         configuraColonneTabella();
@@ -128,9 +133,10 @@ public class DisponibilitaPanel extends VBox implements VistaDisponibilita {
     }
     
     /*!
-     * @brief Svuota i campi di ricerca della sezione.
+     * @brief Ripristina i campi di ricerca della sezione e svuota la tabella dei risultati.
      *
-     * @post i campi data, ora inizio, ora fine e capienza minima sono vuoti.
+     * @post pickerData è impostato alla data odierna; ora inizio, ora fine, capienza minima
+     *       e tabella dei risultati sono vuoti.
      */
     @Override
     public void pulisciFiltri() {

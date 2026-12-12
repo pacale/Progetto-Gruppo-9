@@ -131,7 +131,7 @@ public class GestionePrenotazioni {
      * @param[in] tipoAttivita  tipo di attività.
      * @param[in] denominazione denominazione dell'attività.
      * @param[in] dataInizio    data della prima occorrenza.
-     * @param[in] dataTermine   data di termine della serie (strettamente successiva a dataInizio).
+     * @param[in] dataTermine   data di termine della serie (strettamente successiva a dataInizio e non oltre un anno da essa).
      * @param[in] oraInizio     ora di inizio di ogni occorrenza.
      * @param[in] oraFine       ora di fine di ogni occorrenza.
      *
@@ -144,7 +144,7 @@ public class GestionePrenotazioni {
      * @return lista delle occorrenze create, in ordine cronologico.
      *
      * @throws ElementoNonTrovatoException    se aula o docente non esistono.
-     * @throws ValidazioneException           se i dati o l'intervallo di ricorrenza non sono validi.
+     * @throws ValidazioneException           se i dati o l'intervallo di ricorrenza non sono validi (inclusa durata superiore a un anno).
      * @throws ConflittoPrenotazioneException se almeno un'occorrenza è in conflitto.
      * @throws PersistenzaException           se il salvataggio su file fallisce.
      *
@@ -407,14 +407,14 @@ public class GestionePrenotazioni {
     }
 
     /*!
-     * @brief Verifica che la data di termine segua strettamente la prima occorrenza.
+     * @brief Verifica che la data di termine segua strettamente la prima occorrenza e non superi un anno di durata.
      *
      * @param[in] dataInizio  data della prima occorrenza.
      * @param[in] dataTermine data di termine della serie.
      *
-     * @post se il metodo termina normalmente, dataInizio.isBefore(dataTermine).
+     * @post se il metodo termina normalmente, dataInizio.isBefore(dataTermine)e !dataTermine.isAfter(dataInizio.plusYears(1)).
      *
-     * @throws ValidazioneException se una delle date è null o dataTermine non è successiva a dataInizio.
+     * @throws ValidazioneException se una delle date è null o dataTermine non è successiva a dataInizio o la serie supera un anno dalla prima occorrenza..
      */
     private void validaIntervalloRicorrenza(LocalDate dataInizio, LocalDate dataTermine) throws ValidazioneException {
         if (dataInizio == null || dataTermine == null)

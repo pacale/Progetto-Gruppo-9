@@ -118,11 +118,13 @@ public class PrenotazioneController {
     }
     
     /*!
-     * @brief Azzera i filtri della sezione Ricerca disponibilità.
+     * @brief Azzera i filtri della sezione Ricerca disponibilità e aggiorna selettori e tabella prenotazioni.
      *
-     * @post i filtri della vista disponibilità sono vuoti.
+     * @post i filtri della vista disponibilità sono ripristinati ai valori iniziali,
+     *       i selettori di filtro sono aggiornati e la tabella prenotazioni mostra tutte le prenotazioni.
      *
      * @see VistaDisponibilita#pulisciFiltri()
+     * @see aggiornaSelettoriEFiltri()
      */
     public void ripristinaFiltriDisponibilita() {
         

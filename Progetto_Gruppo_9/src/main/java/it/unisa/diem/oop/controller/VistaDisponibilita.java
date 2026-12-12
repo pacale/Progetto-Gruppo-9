@@ -29,11 +29,12 @@ public interface VistaDisponibilita {
     void mostraAuleDisponibili(List<Aula> auleDisponibili);
     
     /**
-     * @brief Svuota i campi di ricerca della sezione (data, fascia oraria, capienza minima).
+     * @brief Ripristina i campi di ricerca della sezione (data odierna, fascia oraria e capienza minima vuote)
+     *        e svuota l'eventuale tabella dei risultati.
      *
      * @pre  nessuna.
      *
-     * @post i campi di ricerca della vista sono vuoti.
+     * @post la data è reimpostata a oggi, gli altri campi di ricerca e la tabella risultati sono vuoti.
      */
     void pulisciFiltri();
 }

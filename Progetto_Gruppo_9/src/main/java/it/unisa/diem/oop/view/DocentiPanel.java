@@ -39,10 +39,13 @@ public class DocentiPanel extends VBox implements VistaDocenti {
     /// @brief Filtro di ricerca sull'e-mail.
     @FXML private TextField campoEmail;
 
-    /// @brief Tabella che elenca i docenti.
+        /// @brief Tabella che elenca i docenti.
     @FXML private TableView<Docente> tabellaDocenti;
+    /// @brief Colonna del cognome del docente.
     @FXML private TableColumn<Docente, String> colCognome;
+    /// @brief Colonna del nome del docente.
     @FXML private TableColumn<Docente, String> colNome;
+    /// @brief Colonna dell'e-mail istituzionale del docente.
     @FXML private TableColumn<Docente, String> colEmail;
 
     /// @brief Pulsante Modifica: abilitato solo se c'è un docente selezionato.
@@ -76,7 +79,7 @@ public class DocentiPanel extends VBox implements VistaDocenti {
     }
 
     
-     /// @brief Chiamato automaticamente da FXMLLoader dopo l'iniezione dei campi @FXML.
+     /// @brief Chiamato automaticamente da FXMLLoader dopo l'iniezione dei campi \@FXML.
     @FXML
     private void initialize() {
         configuraColonneTabella();
@@ -134,19 +137,19 @@ public class DocentiPanel extends VBox implements VistaDocenti {
         controller.ripristinaFiltri();
     }
     
-    /// @brief Gestore del pulsante Nuova Aula.
+    /// @brief Gestore del pulsante Nuovo Docente.
     @FXML
     private void onInserisci() {
         controller.apriFormInserimento();
     }
     
-    /// @brief Gestore del pulsante Modifica: passa al controller l'aula selezionata.
+    /// @brief Gestore del pulsante Modifica: passa al controller il docente selezionato.
     @FXML
     private void onModifica() {
         controller.apriFormModifica(getDocenteSelezionato());
     }
     
-    /// @brief Gestore del pulsante Cancella: passa al controller l'aula selezionata.
+    /// @brief Gestore del pulsante Cancella: passa al controller il docente selezionato.
     @FXML
     private void onCancella() {
         controller.cancellaDocente(getDocenteSelezionato());

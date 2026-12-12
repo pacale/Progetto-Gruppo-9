@@ -51,23 +51,36 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
     /// @brief Formato con cui le date vengono mostrate in tabella.
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    /// @brief Filtri.
+        /// @brief Filtro per aula.
     @FXML private ComboBox<Aula> comboFiltroAula;
+    /// @brief Filtro per docente.
     @FXML private ComboBox<Docente> comboFiltroDocente;
+    /// @brief Filtro per data iniziale dell'intervallo.
     @FXML private DatePicker pickerDataDaFiltro;
+    /// @brief Filtro per data finale dell'intervallo.
     @FXML private DatePicker pickerDataAFiltro;
+    /// @brief Filtro per ora di inizio della fascia oraria (testo HH:mm).
     @FXML private TextField campoOraInizioFiltro;
+    /// @brief Filtro per ora di fine della fascia oraria (testo HH:mm).
     @FXML private TextField campoOraFineFiltro;
 
     /// @brief Tabella delle prenotazioni: tutte le colonne mostrano testo già formattato.
     @FXML private TableView<Prenotazione> tabellaPrenotazioni;
+    /// @brief Colonna della data della prenotazione.
     @FXML private TableColumn<Prenotazione, String> colData;
+    /// @brief Colonna dell'ora di inizio.
     @FXML private TableColumn<Prenotazione, String> colOraInizio;
+    /// @brief Colonna dell'ora di fine.
     @FXML private TableColumn<Prenotazione, String> colOraFine;
+    /// @brief Colonna del codice aula.
     @FXML private TableColumn<Prenotazione, String> colAula;
+    /// @brief Colonna del docente responsabile.
     @FXML private TableColumn<Prenotazione, String> colDocente;
+    /// @brief Colonna della tipologia di attività.
     @FXML private TableColumn<Prenotazione, String> colTipo;
+    /// @brief Colonna della denominazione dell'attività.
     @FXML private TableColumn<Prenotazione, String> colDenominazione;
+    /// @brief Colonna che indica se la prenotazione è ricorrente ("Sì"/"No").
     @FXML private TableColumn<Prenotazione, String> colRicorrente;
 
     /// @brief Pulsante Cancella: abilitato solo se c'è una prenotazione selezionata.
@@ -98,7 +111,7 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
         }
     }
 
-    ///@brief Chiamato automaticamente da FXMLLoader dopo l'iniezione dei campi @FXML.
+    ///@brief Chiamato automaticamente da FXMLLoader dopo l'iniezione dei campi \@FXML.
 
     @FXML
     private void initialize() {
@@ -203,16 +216,19 @@ public class PrenotazioniPanel extends VBox implements VistaPrenotazioni {
                 campoOraFineFiltro.getText());
     }
 
+    /// @brief Gestore del pulsante Ripristina Filtri.
     @FXML
     private void onRipristina() {
         controller.ripristinaFiltri();
     }
 
+    /// @brief Gestore del pulsante Nuova Prenotazione.
     @FXML
     private void onNuova() {
         controller.apriFormInserimento();
     }
 
+    /// @brief Gestore del pulsante Cancella: passa al controller la prenotazione selezionata.
     @FXML
     private void onCancella() {
         controller.cancellaPrenotazione(getPrenotazioneSelezionata());

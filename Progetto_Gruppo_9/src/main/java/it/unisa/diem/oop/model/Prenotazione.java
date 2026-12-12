@@ -292,7 +292,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @post il metodo non modifica lo stato della prenotazione.
      *
-     * @return true se (dataDa == null || !data.isBefore(dataDa)), (dataA == null || !data.isAfter(dataA))   *         e, se la fascia oraria è indicata, oraInizio &ge; oraInizioFiltro && oraFine &le; oraFineFiltro
+     * @return true se (dataDa == null || !data.isBefore(dataDa)), (dataA == null || !data.isAfter(dataA))   
+     *         e, se la fascia oraria è indicata, oraInizio &ge; oraInizioFiltro && oraFine &le; oraFineFiltro
      *         (la prenotazione è interamente contenuta nella fascia); false altrimenti.
      *
      * @see it.unisa.diem.oop.service.GestionePrenotazioni#elencaFiltrate(String, String, LocalDate, LocalDate, LocalTime, LocalTime)
@@ -351,7 +352,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * @param[in] nuovoDocente docente aggiornato da associare.
      * 
-     * @pre  nessuna: la validità di nuovoDocente è verificata dal costruttore.* @pre  nuovoDocente != null
+     * @pre  nessuna: la validità di nuovoDocente è verificata dal costruttore.
      * 
      * @post il risultato ha gli stessi campi di this tranne getDocente() == nuovoDocente
      *
