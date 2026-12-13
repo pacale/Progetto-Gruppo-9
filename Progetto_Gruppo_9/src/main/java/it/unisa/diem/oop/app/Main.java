@@ -97,7 +97,7 @@ public class Main extends Application{
         finestra.setAzioneAllaSelezionePrenotazioni(() -> prenotazioneController.ripristinaFiltri());
         finestra.setAzioneAllaSelezioneAule(() -> aulaController.ripristinaFiltri());
         finestra.setAzioneAllaSelezioneDocenti(() -> docenteController.ripristinaFiltri());
-        finestra.setAzioneAllaSelezioneDisponibilita(() -> prenotazioneController.ripristinaFiltriDisponibilita());
+        //finestra.setAzioneAllaSelezioneDisponibilita(() -> prenotazioneController.ripristinaFiltriDisponibilita());
 
         aulaController.caricaAule();
         docenteController.caricaDocenti();
