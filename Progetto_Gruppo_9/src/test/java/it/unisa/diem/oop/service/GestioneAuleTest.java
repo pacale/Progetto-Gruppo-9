@@ -57,8 +57,8 @@ public class GestioneAuleTest {
     }
 
     /// Ricarica l'archivio dopo aver aggiunto prenotazioni direttamente al repository.
-    private void conPrenotazioni(Prenotazione... prenotazioni) throws PersistenzaException {
-        repository.prenotazioni.addAll(Arrays.asList(prenotazioni));
+    private void conPrenotazioni(List<Prenotazione> prenotazioni) throws PersistenzaException {
+        repository.prenotazioni.addAll(prenotazioni);
         archivio.caricaDatiIniziali();
     }
 
@@ -84,7 +84,7 @@ public class GestioneAuleTest {
     @Test
     public void inserisciRifiutaCodicePresenteNelloStoricoDiUnAulaCancellata() throws Exception {
         Aula vecchia = new Aula("P9", "Aula P9", "Edificio C", 0, 30);
-        conPrenotazioni(prenotazione("1", vecchia, IERI));   // P9 non è tra le aule in archivio
+        conPrenotazioni(Arrays.asList(prenotazione("1", vecchia, IERI)));   // P9 non è tra le aule in archivio
 
         assertThrows(DuplicatoException.class, () -> gestione.inserisci(new Aula("p9", "Nuova", "X", 0, 10)));
     }
@@ -107,7 +107,7 @@ public class GestioneAuleTest {
 
     @Test
     public void modificaSostituisceLAulaInTutteLePrenotazioniAnchePassate() throws Exception {
-    conPrenotazioni(prenotazione("1", p3, IERI), prenotazione("2", p3, DOMANI), prenotazione("3", magna, DOMANI));
+    conPrenotazioni(Arrays.asList(prenotazione("1", p3, IERI), prenotazione("2", p3, DOMANI), prenotazione("3", magna, DOMANI)));
     Aula p3Rinominata = new Aula("P3B", "Aula P3 rinnovata", "Edificio E", 0, 45);
 
     gestione.modifica("p3", p3Rinominata);
@@ -136,8 +136,7 @@ public class GestioneAuleTest {
 
     @Test
     public void modificaRifiutaUnCodiceGiaUsatoDaUnAltraAula() throws Exception {
-        assertThrows(DuplicatoException.class,
-                     () -> gestione.modifica("P3", new Aula("magna", "X", "Y", 0, 10)));
+        assertThrows(DuplicatoException.class, () -> gestione.modifica("P3", new Aula("magna", "X", "Y", 0, 10)));
         assertSame(p3, archivio.getAuleInterne().get("P3"));
     }
 
@@ -149,7 +148,7 @@ public class GestioneAuleTest {
 
     @Test
     public void cancellaBloccataSeCiSonoPrenotazioniFuture() throws Exception {
-        conPrenotazioni(prenotazione("1", p3, DOMANI));
+        conPrenotazioni(Arrays.asList(prenotazione("1", p3, DOMANI)));
 
         assertTrue(gestione.hasPrenotazioniAttive("p3"));
         assertThrows(OperazioneNonConsentitaException.class, () -> gestione.cancella("P3"));
@@ -158,9 +157,8 @@ public class GestioneAuleTest {
 
     @Test
     public void cancellaBloccataSeCeUnaPrenotazioneInCorso() throws Exception {
-        Prenotazione inCorso = new Prenotazione("1", null, p3, rossi, TipoAttivita.ESAME, "Esame",
-                ADESSO.toLocalDate(), LocalTime.of(11, 0), LocalTime.of(13, 0), null);
-        conPrenotazioni(inCorso);
+        Prenotazione inCorso = new Prenotazione("1", null, p3, rossi, TipoAttivita.ESAME, "Esame", ADESSO.toLocalDate(), LocalTime.of(11, 0), LocalTime.of(13, 0), null);
+        conPrenotazioni(Arrays.asList(inCorso));
 
         assertThrows(OperazioneNonConsentitaException.class, () -> gestione.cancella("P3"));
     }
@@ -168,7 +166,7 @@ public class GestioneAuleTest {
     @Test
     public void cancellaConservaLePrenotazioniPassateComeStorico() throws Exception {
         Prenotazione passata = prenotazione("1", p3, IERI);
-        conPrenotazioni(passata);
+        conPrenotazioni(Arrays.asList(passata));
 
         assertFalse(gestione.hasPrenotazioniAttive("P3"));
         gestione.cancella("p3");

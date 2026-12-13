@@ -43,8 +43,7 @@ public class RepositoryInMemoria implements ArchivioRepository {
     }
 
     @Override
-    public void salvaTutto(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni)
-            throws PersistenzaException {
+    public void salvaTutto(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni) throws PersistenzaException {
         if (fallisciSalvataggio) throw new PersistenzaException("Errore di scrittura simulato.");
         salvataggi++;
         this.aule = new ArrayList<>(aule);

@@ -40,8 +40,7 @@ public class FileArchivioRepositoryTest {
         repository = new FileArchivioRepository(file);
         aula = new Aula("P3", "Aula P3", "E", 0, 100);
         docente = new Docente("m.rossi@unisa.it", "Mario", "Rossi");
-        prenotazione = new Prenotazione("1", null, aula, docente, TipoAttivita.LEZIONE, "Analisi I",
-                                        LocalDate.of(2026, 12, 3), LocalTime.of(9, 0), LocalTime.of(11, 0), null);
+        prenotazione = new Prenotazione("1", null, aula, docente, TipoAttivita.LEZIONE, "Analisi I", LocalDate.of(2026, 12, 3), LocalTime.of(9, 0), LocalTime.of(11, 0), null);
     }
 
     @Test
@@ -54,7 +53,7 @@ public class FileArchivioRepositoryTest {
         assertTrue(repository.caricaAule().isEmpty());
         assertTrue(repository.caricaDocenti().isEmpty());
         assertTrue(repository.caricaPrenotazioni().isEmpty());
-        assertFalse(Files.exists(file));   // la lettura non crea il file
+        assertFalse(Files.exists(file));   //la lettura non crea il file
     }
 
     @Test
@@ -100,8 +99,7 @@ public class FileArchivioRepositoryTest {
 
     @Test
     public void salvataggioInCartellaInesistenteSollevaEccezione() {
-        FileArchivioRepository repositoryInCartellaInesistente =
-                new FileArchivioRepository(cartella.resolve("non-esiste").resolve("archivio.dat"));
+        FileArchivioRepository repositoryInCartellaInesistente = new FileArchivioRepository(cartella.resolve("non-esiste").resolve("archivio.dat"));
 
         assertThrows(PersistenzaException.class, () -> repositoryInCartellaInesistente.salvaTutto(Arrays.asList(aula), Arrays.asList(docente), Arrays.asList(prenotazione)));
     }

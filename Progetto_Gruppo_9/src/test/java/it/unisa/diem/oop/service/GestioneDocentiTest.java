@@ -22,6 +22,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -60,8 +61,8 @@ public class GestioneDocentiTest {
         return new Prenotazione(id, null, p3, docente, TipoAttivita.LEZIONE, "Analisi I", data, LocalTime.of(9, 0), LocalTime.of(11, 0), null);
     }
 
-    private void conPrenotazioni(Prenotazione... prenotazioni) throws PersistenzaException {
-        repository.prenotazioni.addAll(Arrays.asList(prenotazioni));
+    private void conPrenotazioni(List<Prenotazione> prenotazioni) throws PersistenzaException {
+        repository.prenotazioni.addAll(prenotazioni);
         archivio.caricaDatiIniziali();
     }
 
@@ -91,14 +92,14 @@ public class GestioneDocentiTest {
     @Test
     public void inserisciRifiutaEmailPresenteNelloStoricoDiUnDocenteCancellato() throws Exception {
         Docente cancellato = new Docente("x.neri@unisa.it", "Xeno", "Neri");
-        conPrenotazioni(prenotazione("1", cancellato, IERI));
+        conPrenotazioni(Arrays.asList(prenotazione("1", cancellato, IERI)));
 
         assertThrows(DuplicatoException.class, () -> gestione.inserisci(new Docente("X.Neri@unisa.it", "Altro", "Neri")));
     }
 
     @Test
     public void modificaAggiornaIlDocenteInTutteLePrenotazioni() throws Exception {
-        conPrenotazioni(prenotazione("1", rossi, IERI), prenotazione("2", rossi, DOMANI));
+        conPrenotazioni(Arrays.asList(prenotazione("1", rossi, IERI), prenotazione("2", rossi, DOMANI)));
         Docente rossiNuovaEmail = new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
 
         gestione.modifica("M.Rossi@unisa.it", rossiNuovaEmail);
@@ -122,7 +123,7 @@ public class GestioneDocentiTest {
 
     @Test
     public void cancellaBloccataSeCiSonoPrenotazioniFuture() throws Exception {
-        conPrenotazioni(prenotazione("1", rossi, DOMANI));
+        conPrenotazioni(Arrays.asList(prenotazione("1", rossi, DOMANI)));
 
         assertTrue(gestione.hasPrenotazioniAttive("M.ROSSI@unisa.it"));
         assertThrows(OperazioneNonConsentitaException.class, () -> gestione.cancella("m.rossi@unisa.it"));
@@ -131,7 +132,7 @@ public class GestioneDocentiTest {
 
     @Test
     public void cancellaConservaLeprenotazioniPassate() throws Exception {
-        conPrenotazioni(prenotazione("1", rossi, IERI));
+        conPrenotazioni(Arrays.asList(prenotazione("1", rossi, IERI)));
 
         gestione.cancella("m.rossi@unisa.it");
 
