@@ -81,8 +81,6 @@ public class PrestazioniTest {
         return prenotazioni;
     }
 
-    // ===================== RNFP01: tempi di risposta delle ricerche =====================
-
     @Test
     public void ricercaAuleDisponibiliEntroUnSecondo() {
         List<Aula> libere = assertTimeout(LIMITE,
@@ -115,8 +113,6 @@ public class PrestazioniTest {
 
         assertFalse(trovati.isEmpty());
     }
-
-    // ===================== RNFP02: reattività degli elenchi =====================
 
     @Test
     public void elencoCompletoPrenotazioniOrdinatoEntroUnSecondo() {

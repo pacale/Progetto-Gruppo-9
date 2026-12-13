@@ -57,8 +57,7 @@ public class GestionePrenotazioniTest {
     }
 
     private Prenotazione lezioneP3RossiGiovedi9_11() throws Exception {
-        return gestione.inserisciSingola("p3", "M.Rossi@unisa.it", TipoAttivita.LEZIONE, "Analisi I",
-                                         GIOVEDI, ORE_9, ORE_11);
+        return gestione.inserisciSingola("p3", "M.Rossi@unisa.it", TipoAttivita.LEZIONE, "Analisi I",GIOVEDI, ORE_9, ORE_11);
     }
 
     @Test
@@ -76,28 +75,22 @@ public class GestionePrenotazioniTest {
     @Test
     public void inserisciSingolaGeneraIdDistinti() throws Exception {
         Prenotazione a = lezioneP3RossiGiovedi9_11();
-        Prenotazione b = gestione.inserisciSingola("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "Analisi I",
-                                                   GIOVEDI, ORE_11, ORE_13);
+        Prenotazione b = gestione.inserisciSingola("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "Analisi I",GIOVEDI, ORE_11, ORE_13);
 
         assertNotEquals(a.getId(), b.getId());
     }
 
     @Test
     public void aulaODocenteInesistentiSonoRifiutati() {
-        assertThrows(ElementoNonTrovatoException.class, () -> gestione.inserisciSingola(
-                "ZZ", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, ORE_9, ORE_11));
-        assertThrows(ElementoNonTrovatoException.class, () -> gestione.inserisciSingola(
-                "P3", "nessuno@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, ORE_9, ORE_11));
-        assertThrows(ElementoNonTrovatoException.class, () -> gestione.inserisciSingola(
-                null, "m.rossi@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, ORE_9, ORE_11));
+        assertThrows(ElementoNonTrovatoException.class, () -> gestione.inserisciSingola("ZZ", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, ORE_9, ORE_11));
+        assertThrows(ElementoNonTrovatoException.class, () -> gestione.inserisciSingola("P3", "nessuno@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, ORE_9, ORE_11));
+        assertThrows(ElementoNonTrovatoException.class, () -> gestione.inserisciSingola(null, "m.rossi@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, ORE_9, ORE_11));
     }
 
     @Test
     public void datiNonValidiSonoRifiutati() {
-        assertThrows(ValidazioneException.class, () -> gestione.inserisciSingola(
-                "P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, ORE_11, ORE_9));
-        assertThrows(ValidazioneException.class, () -> gestione.inserisciSingola(
-                "P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, " ", GIOVEDI, ORE_9, ORE_11));
+        assertThrows(ValidazioneException.class, () -> gestione.inserisciSingola("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "X", GIOVEDI, ORE_11, ORE_9));
+        assertThrows(ValidazioneException.class, () -> gestione.inserisciSingola("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, " ", GIOVEDI, ORE_9, ORE_11));
         assertTrue(archivio.getPrenotazioniInterne().isEmpty());
     }
 
@@ -105,9 +98,7 @@ public class GestionePrenotazioniTest {
     public void conflittoSullaStessaAulaRiportaDataERisorsa() throws Exception {
         lezioneP3RossiGiovedi9_11();
 
-        ConflittoPrenotazioneException e = assertThrows(ConflittoPrenotazioneException.class,
-                () -> gestione.inserisciSingola("P3", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",
-                                                GIOVEDI, LocalTime.of(10, 0), ORE_13));
+        ConflittoPrenotazioneException e = assertThrows(ConflittoPrenotazioneException.class,() -> gestione.inserisciSingola("P3", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",GIOVEDI, LocalTime.of(10, 0), ORE_13));
 
         assertEquals(GIOVEDI, e.getDataConflitto());
         assertEquals("Aula P3", e.getRisorsaInConflitto());
@@ -118,9 +109,7 @@ public class GestionePrenotazioniTest {
     public void conflittoSulloStessoDocente() throws Exception {
         lezioneP3RossiGiovedi9_11();
 
-        ConflittoPrenotazioneException e = assertThrows(ConflittoPrenotazioneException.class,
-                () -> gestione.inserisciSingola("MAGNA", "m.rossi@unisa.it", TipoAttivita.ESAME, "Fisica",
-                                                GIOVEDI, LocalTime.of(10, 0), ORE_13));
+        ConflittoPrenotazioneException e = assertThrows(ConflittoPrenotazioneException.class,() -> gestione.inserisciSingola("MAGNA", "m.rossi@unisa.it", TipoAttivita.ESAME, "Fisica",GIOVEDI, LocalTime.of(10, 0), ORE_13));
 
         assertEquals("Docente m.rossi@unisa.it", e.getRisorsaInConflitto());
     }
@@ -138,8 +127,7 @@ public class GestionePrenotazioniTest {
     public void inserisciRicorrenteCreaUnaOccorrenzaASettimanaFinoAlTermineIncluso() throws Exception {
         LocalDate termine = GIOVEDI.plusWeeks(3);
 
-        List<Prenotazione> serie = gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE,
-                "Analisi I", GIOVEDI, termine, ORE_9, ORE_11);
+        List<Prenotazione> serie = gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE,"Analisi I", GIOVEDI, termine, ORE_9, ORE_11);
 
         assertEquals(4, serie.size());
         Set<String> id = new HashSet<>();
@@ -157,8 +145,7 @@ public class GestionePrenotazioniTest {
 
     @Test
     public void terminePrimaDelGiornoSettimanaleNonGeneraUnaOccorrenzaInPiu() throws Exception {
-        List<Prenotazione> serie = gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE,
-                "Analisi I", GIOVEDI, GIOVEDI.plusWeeks(2).minusDays(1), ORE_9, ORE_11);
+        List<Prenotazione> serie = gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE,"Analisi I", GIOVEDI, GIOVEDI.plusWeeks(2).minusDays(1), ORE_9, ORE_11);
 
         assertEquals(2, serie.size());
     }
@@ -168,9 +155,7 @@ public class GestionePrenotazioniTest {
         LocalDate terzaSettimana = GIOVEDI.plusWeeks(2);
         gestione.inserisciSingola("P3", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica", terzaSettimana, ORE_9, ORE_11);
 
-        ConflittoPrenotazioneException e = assertThrows(ConflittoPrenotazioneException.class,
-                () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "Analisi I",
-                                                   GIOVEDI, GIOVEDI.plusWeeks(4), ORE_9, ORE_11));
+        ConflittoPrenotazioneException e = assertThrows(ConflittoPrenotazioneException.class,() -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE, "Analisi I",GIOVEDI, GIOVEDI.plusWeeks(4), ORE_9, ORE_11));
 
         assertEquals(terzaSettimana, e.getDataConflitto());
         assertEquals(1, archivio.getPrenotazioniInterne().size());
@@ -178,10 +163,8 @@ public class GestionePrenotazioniTest {
 
     @Test
     public void termineNonSuccessivoAllInizioERifiutato() {
-        assertThrows(ValidazioneException.class, () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it",
-                TipoAttivita.LEZIONE, "X", GIOVEDI, GIOVEDI, ORE_9, ORE_11));
-        assertThrows(ValidazioneException.class, () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it",
-                TipoAttivita.LEZIONE, "X", GIOVEDI, null, ORE_9, ORE_11));
+        assertThrows(ValidazioneException.class, () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it",TipoAttivita.LEZIONE, "X", GIOVEDI, GIOVEDI, ORE_9, ORE_11));
+        assertThrows(ValidazioneException.class, () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it",TipoAttivita.LEZIONE, "X", GIOVEDI, null, ORE_9, ORE_11));
     }
     
     @Test
@@ -219,8 +202,7 @@ public class GestionePrenotazioniTest {
 
     @Test
     public void elencaFiltrateRestituisceLOrdineCronologico() throws Exception {
-        Prenotazione tardi = gestione.inserisciSingola("MAGNA", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",
-                                                       GIOVEDI.plusDays(1), ORE_9, ORE_11);
+        Prenotazione tardi = gestione.inserisciSingola("MAGNA", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",GIOVEDI.plusDays(1), ORE_9, ORE_11);
         Prenotazione presto = lezioneP3RossiGiovedi9_11();
 
         assertEquals(Arrays.asList(presto, tardi), gestione.elencaFiltrate(null, null, null, null, null, null));
@@ -249,8 +231,7 @@ public class GestionePrenotazioniTest {
     @Test
     public void elencaFiltratePerIntervalloDiDate() throws Exception {
         Prenotazione giovedi = lezioneP3RossiGiovedi9_11();
-        Prenotazione lunedi = gestione.inserisciSingola("MAGNA", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",
-                                                        GIOVEDI.plusDays(4), ORE_9, ORE_11);
+        Prenotazione lunedi = gestione.inserisciSingola("MAGNA", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",GIOVEDI.plusDays(4), ORE_9, ORE_11);
 
         assertEquals(Arrays.asList(giovedi, lunedi), gestione.elencaFiltrate(null, null, GIOVEDI, GIOVEDI.plusDays(4), null, null));
         assertEquals(Arrays.asList(lunedi), gestione.elencaFiltrate(null, null, GIOVEDI.plusDays(1), null, null, null));
@@ -273,8 +254,7 @@ public class GestionePrenotazioniTest {
     @Test
     public void cancellaSingolaRimuoveSoloQuellaPrenotazione() throws Exception {
         Prenotazione a = lezioneP3RossiGiovedi9_11();
-        Prenotazione b = gestione.inserisciSingola("MAGNA", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",
-                                                   GIOVEDI, ORE_9, ORE_11);
+        Prenotazione b = gestione.inserisciSingola("MAGNA", "l.bianchi@unisa.it", TipoAttivita.ESAME, "Fisica",GIOVEDI, ORE_9, ORE_11);
 
         gestione.cancellaSingola(a.getId());
 
@@ -288,22 +268,20 @@ public class GestionePrenotazioniTest {
 
     @Test
     public void cancellaSerieDaDataRimuoveLOccorrenzaELeSuccessive() throws Exception {
-        List<Prenotazione> serie = gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE,
-                "Analisi I", GIOVEDI, GIOVEDI.plusWeeks(3), ORE_9, ORE_11);
+        List<Prenotazione> serie = gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE,"Analisi I", GIOVEDI, GIOVEDI.plusWeeks(3), ORE_9, ORE_11);
 
         int cancellate = gestione.cancellaSerieDaData(serie.get(0).getSerieId(), serie.get(2).getData());
 
         assertEquals(2, cancellate);
         assertEquals(serie.subList(0, 2), archivio.getPrenotazioniInterne());
+        //da 0 a 1 , 2 escluso
     }
 
     @Test
     public void cancellaSerieSenzaOccorrenzeDaQuellaDataSollevaEccezione() throws Exception {
-        List<Prenotazione> serie = gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE,
-                "Analisi I", GIOVEDI, GIOVEDI.plusWeeks(1), ORE_9, ORE_11);
+        List<Prenotazione> serie = gestione.inserisciRicorrente("P3", "m.rossi@unisa.it", TipoAttivita.LEZIONE,"Analisi I", GIOVEDI, GIOVEDI.plusWeeks(1), ORE_9, ORE_11);
 
-        assertThrows(ElementoNonTrovatoException.class,
-                     () -> gestione.cancellaSerieDaData(serie.get(0).getSerieId(), GIOVEDI.plusWeeks(2)));
+        assertThrows(ElementoNonTrovatoException.class,() -> gestione.cancellaSerieDaData(serie.get(0).getSerieId(), GIOVEDI.plusWeeks(2)));
         assertThrows(ElementoNonTrovatoException.class, () -> gestione.cancellaSerieDaData("nessuna", GIOVEDI));
         assertEquals(2, archivio.getPrenotazioniInterne().size());
     }
@@ -312,8 +290,7 @@ public class GestionePrenotazioniTest {
     public void salvataggioFallitoNonRegistraNulla() {
         repository.fallisciSalvataggio = true;
 
-        assertThrows(PersistenzaException.class, () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it",
-                TipoAttivita.LEZIONE, "Analisi I", GIOVEDI, GIOVEDI.plusWeeks(3), ORE_9, ORE_11));
+        assertThrows(PersistenzaException.class, () -> gestione.inserisciRicorrente("P3", "m.rossi@unisa.it",TipoAttivita.LEZIONE, "Analisi I", GIOVEDI, GIOVEDI.plusWeeks(3), ORE_9, ORE_11));
         assertTrue(archivio.getPrenotazioniInterne().isEmpty());
     }
     

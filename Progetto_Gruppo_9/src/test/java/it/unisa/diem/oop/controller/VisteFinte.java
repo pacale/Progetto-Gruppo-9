@@ -38,28 +38,82 @@ public class VisteFinte implements VistaMessaggi, VistaAule, VistaDocenti, Vista
     public Object elementoNelForm;
 
     //VistaMessaggi
-    @Override public void mostraErrore(String messaggio) { errori.add(messaggio); }
-    @Override public void mostraInfo(String messaggio) { info.add(messaggio); }
-    @Override public boolean chiediConferma(String titolo, String messaggio) { conferme++; return rispostaConferma; }
+    @Override 
+    public void mostraErrore(String messaggio) { 
+        errori.add(messaggio); 
+    }
+    
+    @Override 
+    public void mostraInfo(String messaggio) { 
+        info.add(messaggio); 
+    }
+    
+    @Override
+    public boolean chiediConferma(String titolo, String messaggio) { 
+        conferme++; 
+        return rispostaConferma; 
+    }
 
     // VistaAule
-    @Override public void mostraAule(List<Aula> aule) { auleMostrate = aule; }
-    @Override public void apriFormAula(Aula aulaDaModificare) { formAperto = true; elementoNelForm = aulaDaModificare; }
+    @Override 
+    public void mostraAule(List<Aula> aule) { 
+        auleMostrate = aule; 
+    }
+    
+    @Override 
+    public void apriFormAula(Aula aulaDaModificare) { 
+        formAperto = true; 
+        elementoNelForm = aulaDaModificare; 
+    }
 
     // VistaDocenti
-    @Override public void mostraDocenti(List<Docente> docenti) { docentiMostrati = docenti; }
-    @Override public void apriFormDocente(Docente docenteDaModificare) { formAperto = true; elementoNelForm = docenteDaModificare; }
+    @Override 
+    public void mostraDocenti(List<Docente> docenti) { 
+        docentiMostrati = docenti; 
+    }
+    
+    @Override 
+    public void apriFormDocente(Docente docenteDaModificare) { 
+        formAperto = true; 
+        elementoNelForm = docenteDaModificare; 
+    }
 
     // VistaPrenotazioni
-    @Override public void mostraPrenotazioni(List<Prenotazione> prenotazioni) { prenotazioniMostrate = prenotazioni; }
-    @Override public void aggiornaSelettoriFiltro(List<Aula> aule, List<Docente> docenti) { auleSelettori = aule; docentiSelettori = docenti; }
-    @Override public SceltaCancellazioneSerie chiediModalitaCancellazioneSerie(Prenotazione p) { return rispostaSerie; }
-    @Override public void apriFormPrenotazione(List<Aula> aule, List<Docente> docenti) { formAperto = true; }
+    @Override
+    public void mostraPrenotazioni(List<Prenotazione> prenotazioni) { 
+        prenotazioniMostrate = prenotazioni; 
+    }
+    
+    @Override 
+    public void aggiornaSelettoriFiltro(List<Aula> aule, List<Docente> docenti) { 
+        auleSelettori = aule; 
+        docentiSelettori = docenti; 
+    }
+    
+    @Override 
+    public SceltaCancellazioneSerie chiediModalitaCancellazioneSerie(Prenotazione p) {
+        return rispostaSerie; 
+    }
+    
+    @Override 
+    public void apriFormPrenotazione(List<Aula> aule, List<Docente> docenti) {
+        formAperto = true; 
+    }
 
     //VistaDisponibilita
-    @Override public void mostraAuleDisponibili(List<Aula> aule) { auleDisponibiliMostrate = aule; }
+    @Override 
+    public void mostraAuleDisponibili(List<Aula> aule) { 
+        auleDisponibiliMostrate = aule; 
+    }
 
     //comuni a più viste
-    @Override public void pulisciFiltri() { filtriPuliti++; }
-    @Override public void mostraErroreForm(String messaggio) { erroriForm.add(messaggio); }
+    @Override 
+    public void pulisciFiltri() { 
+        filtriPuliti++; 
+    }
+    
+    @Override
+    public void mostraErroreForm(String messaggio) { 
+        erroriForm.add(messaggio); 
+    }
 }

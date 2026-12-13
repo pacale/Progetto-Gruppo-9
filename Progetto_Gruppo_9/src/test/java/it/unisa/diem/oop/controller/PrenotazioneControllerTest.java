@@ -8,8 +8,6 @@ package it.unisa.diem.oop.controller;
 
 
 import it.unisa.diem.oop.controller.PrenotazioneController;
-import it.unisa.diem.oop.controller.PrenotazioneController;
-import it.unisa.diem.oop.controller.SceltaCancellazioneSerie;
 import it.unisa.diem.oop.controller.SceltaCancellazioneSerie;
 import it.unisa.diem.oop.model.Aula;
 import it.unisa.diem.oop.model.Docente;
@@ -204,8 +202,7 @@ public class PrenotazioneControllerTest {
     }
 
     private List<Prenotazione> serieDiQuattro() throws Exception {
-        controller.salvaPrenotazione(p3, rossi, TipoAttivita.LEZIONE, "Analisi I", GIOVEDI,
-                                     "09:00", "11:00", true, GIOVEDI.plusWeeks(3));
+        controller.salvaPrenotazione(p3, rossi, TipoAttivita.LEZIONE, "Analisi I", GIOVEDI,"09:00", "11:00", true, GIOVEDI.plusWeeks(3));
         return gestione.elencaFiltrate(null, null, null, null, null, null);
     }
 

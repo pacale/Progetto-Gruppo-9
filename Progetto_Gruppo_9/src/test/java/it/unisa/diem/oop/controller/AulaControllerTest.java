@@ -150,10 +150,8 @@ public class AulaControllerTest {
     public void cancellaConPrenotazioniFutureMostraErroreSenzaChiedereConferma() throws Exception {
         Docente rossi = new Docente("m.rossi@unisa.it", "Mario", "Rossi");
         repository.docenti.add(rossi);
-        repository.prenotazioni.add(new Prenotazione("1", null, p3, rossi, TipoAttivita.LEZIONE, "X",
-                LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11, 0), null));
-        ArchivioService archivio = new ArchivioService(repository,
-                RepositoryInMemoria.orologioAlle(LocalDateTime.of(2026, 12, 3, 12, 0)));
+        repository.prenotazioni.add(new Prenotazione("1", null, p3, rossi, TipoAttivita.LEZIONE, "X",LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11, 0), null));
+        ArchivioService archivio = new ArchivioService(repository,RepositoryInMemoria.orologioAlle(LocalDateTime.of(2026, 12, 3, 12, 0)));
         archivio.caricaDatiIniziali();
         controller = new AulaController(new GestioneAule(archivio), viste, viste);
 
