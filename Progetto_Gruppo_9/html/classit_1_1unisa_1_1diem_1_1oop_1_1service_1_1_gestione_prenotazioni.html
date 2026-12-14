@@ -149,7 +149,7 @@ Membri privati</h2></td></tr>
 <tr class="memitem:a31d6913e04fbba0ceb5db942489c0ca2" id="r_a31d6913e04fbba0ceb5db942489c0ca2"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a31d6913e04fbba0ceb5db942489c0ca2">generaIdUnivoco</a> ()</td></tr>
 <tr class="memdesc:a31d6913e04fbba0ceb5db942489c0ca2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Genera un identificativo univoco per una prenotazione o una serie.  <br /></td></tr>
 <tr class="memitem:a744f2d1f21a886112721277573c0bfbf" id="r_a744f2d1f21a886112721277573c0bfbf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a744f2d1f21a886112721277573c0bfbf">validaIntervalloRicorrenza</a> (LocalDate dataInizio, LocalDate dataTermine)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:a744f2d1f21a886112721277573c0bfbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica che la data di termine segua strettamente la prima occorrenza.  <br /></td></tr>
+<tr class="memdesc:a744f2d1f21a886112721277573c0bfbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica che la data di termine segua strettamente la prima occorrenza e non superi un anno di durata.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -523,7 +523,7 @@ la conferma dell'utente è già stata acquisita dal controller</dd></dl>
     <tr><td class="paramdir">[in]</td><td class="paramname">tipoAttivita</td><td>tipo di attività. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">denominazione</td><td>denominazione dell'attività. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">dataInizio</td><td>data della prima occorrenza. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">dataTermine</td><td>data di termine della serie (strettamente successiva a dataInizio). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataTermine</td><td>data di termine della serie (strettamente successiva a dataInizio e non oltre un anno da essa). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>ora di inizio di ogni occorrenza. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>ora di fine di ogni occorrenza.</td></tr>
   </table>
@@ -537,7 +537,7 @@ se viene sollevata un'eccezione, nessuna occorrenza è stata registrata.</dd></d
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_elemento_non_trovato_exception.html" title="Segnala che l&#39;elemento richiesto non esiste nell&#39;archivio.">ElementoNonTrovatoException</a></td><td>se aula o docente non esistono. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_validazione_exception.html" title="Segnala che i dati forniti non rispettano i vincoli di dominio.">ValidazioneException</a></td><td>se i dati o l'intervallo di ricorrenza non sono validi. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_validazione_exception.html" title="Segnala che i dati forniti non rispettano i vincoli di dominio.">ValidazioneException</a></td><td>se i dati o l'intervallo di ricorrenza non sono validi (inclusa durata superiore a un anno). </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_conflitto_prenotazione_exception.html" title="Segnala che una prenotazione candidata si sovrappone a una già registrata.">ConflittoPrenotazioneException</a></td><td>se almeno un'occorrenza è in conflitto. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_persistenza_exception.html" title="Segnala un errore di I/O sull&#39;archivio o un file illeggibile/malformato.">PersistenzaException</a></td><td>se il salvataggio su file fallisce.</td></tr>
   </table>
@@ -545,7 +545,7 @@ se viene sollevata un'eccezione, nessuna occorrenza è stata registrata.</dd></d
 </dl>
 <dl class="section see"><dt>Si veda anche</dt><dd><a class="el" href="#acd33da045538017ea57e30d0a71d3f3a" title="Genera le date settimanali di una serie, dallo stesso giorno della settimana di dataInizio.">generaDateSettimanali(LocalDate, LocalDate)</a> </dd>
 <dd>
-<a class="el" href="#a744f2d1f21a886112721277573c0bfbf" title="Verifica che la data di termine segua strettamente la prima occorrenza.">validaIntervalloRicorrenza(LocalDate, LocalDate)</a> </dd></dl>
+<a class="el" href="#a744f2d1f21a886112721277573c0bfbf" title="Verifica che la data di termine segua strettamente la prima occorrenza e non superi un anno di durata...">validaIntervalloRicorrenza(LocalDate, LocalDate)</a> </dd></dl>
 
 </div>
 </div>
@@ -843,7 +843,7 @@ se viene sollevata un'eccezione, l'archivio è invariato.</dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p>Verifica che la data di termine segua strettamente la prima occorrenza. </p>
+<p>Verifica che la data di termine segua strettamente la prima occorrenza e non superi un anno di durata. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">dataInizio</td><td>data della prima occorrenza. </td></tr>
@@ -851,10 +851,10 @@ se viene sollevata un'eccezione, l'archivio è invariato.</dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>se il metodo termina normalmente, dataInizio.isBefore(dataTermine).</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>se il metodo termina normalmente, dataInizio.isBefore(dataTermine)e !dataTermine.isAfter(dataInizio.plusYears(1)).</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_validazione_exception.html" title="Segnala che i dati forniti non rispettano i vincoli di dominio.">ValidazioneException</a></td><td>se una delle date è null o dataTermine non è successiva a dataInizio. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1exception_1_1_validazione_exception.html" title="Segnala che i dati forniti non rispettano i vincoli di dominio.">ValidazioneException</a></td><td>se una delle date è null o dataTermine non è successiva a dataInizio o la serie supera un anno dalla prima occorrenza.. </td></tr>
   </table>
   </dd>
 </dl>

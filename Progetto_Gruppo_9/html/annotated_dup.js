@@ -54,6 +54,7 @@ var annotated_dup =
               [ "GestioneDocentiTest", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_gestione_docenti_test.html", null ],
               [ "GestionePrenotazioni", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_gestione_prenotazioni.html", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_gestione_prenotazioni" ],
               [ "GestionePrenotazioniTest", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_gestione_prenotazioni_test.html", null ],
+              [ "PrestazioniTest", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_prestazioni_test.html", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_prestazioni_test" ],
               [ "RepositoryInMemoria", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_repository_in_memoria.html", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_repository_in_memoria" ]
             ] ],
             [ "view", null, [

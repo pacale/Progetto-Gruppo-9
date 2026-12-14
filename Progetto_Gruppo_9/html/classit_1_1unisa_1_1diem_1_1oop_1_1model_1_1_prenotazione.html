@@ -404,9 +404,7 @@ i campi non cambiano dopo la costruzione (classe immutabile)</dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>nessuna: la validità di nuovoDocente è verificata dal costruttore.* </dd>
-<dd>
-nuovoDocente != null</dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>nessuna: la validità di nuovoDocente è verificata dal costruttore.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>il risultato ha gli stessi campi di this tranne <a class="el" href="#acacdac6023f1fc90a00d8ef7af7c219f" title="Restituisce il docente responsabile.">getDocente()</a> == nuovoDocente</dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1model_1_1_prenotazione.html" title="Modella una singola prenotazione di un&#39;aula o una singola occorrenza di una serie ricorrente.">Prenotazione</a>.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
@@ -496,7 +494,8 @@ oraInizioFiltro e oraFineFiltro sono entrambi null o entrambi non null </dd>
 <dd>
 se valorizzati, oraInizioFiltro.isBefore(oraFineFiltro)</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>il metodo non modifica lo stato della prenotazione.</dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se (dataDa == null || !data.isBefore(dataDa)), (dataA == null || !data.isAfter(dataA)) * e, se la fascia oraria è indicata, oraInizio &ge; oraInizioFiltro &amp;&amp; oraFine &le; oraFineFiltro (la prenotazione è interamente contenuta nella fascia); false altrimenti.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se (dataDa == null || !data.isBefore(dataDa)), (dataA == null || !data.isAfter(dataA)) <br  />
+ e, se la fascia oraria è indicata, oraInizio &ge; oraInizioFiltro &amp;&amp; oraFine &le; oraFineFiltro (la prenotazione è interamente contenuta nella fascia); false altrimenti.</dd></dl>
 <dl class="section see"><dt>Si veda anche</dt><dd><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_gestione_prenotazioni.html#a38d8265d926ce3fceba05d6b1d506b4e" title="Restituisce le prenotazioni in ordine cronologico, filtrate sui parametri valorizzati.">it.unisa.diem.oop.service.GestionePrenotazioni.elencaFiltrate(String, String, LocalDate, LocalDate, LocalTime, LocalTime)</a> </dd></dl>
 
 </div>

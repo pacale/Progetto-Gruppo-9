@@ -18,6 +18,13 @@ var classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame =
     [ "setAzioneAllaSelezioneDocenti", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a57688bfef19863fb6e652e55026bb695", null ],
     [ "setAzioneAllaSelezionePrenotazioni", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#ac916c79c0b7188694ef179f519bca2a0", null ],
     [ "aulaPanel", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a7a5ddf92126e97a8e065637f5dedca92", null ],
+    [ "disponibilitaPanel", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a287d73a9e1bd741d1b915225169bf8c4", null ],
+    [ "docentiPanel", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a92c395a859ffa894db1f7e222fbdedb3", null ],
+    [ "prenotazioniPanel", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a38e3e42d4eec05621160710414d4bcb0", null ],
     [ "primaryStage", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#af9f3831a8ef33ba18c4fa590de1198ce", null ],
-    [ "tabPane", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#aefc215e5cdef252831569287ef0156b8", null ]
+    [ "tabAule", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a60aefcfb5ef617e0314214f792cc244c", null ],
+    [ "tabDisponibilita", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a07a8b70d0c025753c1dfefdc7ed6348c", null ],
+    [ "tabDocenti", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a1d31df56c43e0562eb0bf94e6ab3c014", null ],
+    [ "tabPane", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#aefc215e5cdef252831569287ef0156b8", null ],
+    [ "tabPrenotazioni", "classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_main_frame.html#a4bb660e28e09a1a7626371c79eafddbc", null ]
 ];

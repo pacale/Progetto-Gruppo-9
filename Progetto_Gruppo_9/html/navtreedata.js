@@ -41,7 +41,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_aula_form_dialog.html#a410d75033f6a9cdd66769c3908add78e"
+"classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_aula_form_dialog.html#a3a065cd02d99202db3b510269b64161d",
+"functions_r.html"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';

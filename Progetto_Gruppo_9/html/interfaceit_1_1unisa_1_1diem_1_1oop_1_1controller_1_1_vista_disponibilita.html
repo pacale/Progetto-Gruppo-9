@@ -130,14 +130,14 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:ae75907ea99ad39f2f0b3d413848cc69a" id="r_ae75907ea99ad39f2f0b3d413848cc69a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae75907ea99ad39f2f0b3d413848cc69a">mostraAuleDisponibili</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1model_1_1_aula.html">Aula</a> &gt; auleDisponibili)</td></tr>
 <tr class="memdesc:ae75907ea99ad39f2f0b3d413848cc69a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la tabella dei risultati con le aule libere trovate.  <br /></td></tr>
 <tr class="memitem:a1b7373c10e09c57a67936fbbef379bd3" id="r_a1b7373c10e09c57a67936fbbef379bd3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1b7373c10e09c57a67936fbbef379bd3">pulisciFiltri</a> ()</td></tr>
-<tr class="memdesc:a1b7373c10e09c57a67936fbbef379bd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Svuota i campi di ricerca della sezione (data, fascia oraria, capienza minima).  <br /></td></tr>
+<tr class="memdesc:a1b7373c10e09c57a67936fbbef379bd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ripristina i campi di ricerca della sezione (data odierna, fascia oraria e capienza minima vuote) e svuota l'eventuale tabella dei risultati.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Contratto della vista Ricerca disponibilità, usato da <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1controller_1_1_prenotazione_controller.html" title="Gestisce ricerca disponibilità, inserimento, filtro e cancellazione delle prenotazioni.">PrenotazioneController</a>. </p>
 <p>Il controller non dipende dall'implementazione grafica (JavaFX): chiama solo i metodi di questa interfaccia.</p>
 <dl class="section see"><dt>Si veda anche</dt><dd><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1controller_1_1_prenotazione_controller.html#a54af698ddfb50e4efece8ec45ec178f5" title="Cerca le aule libere nella data e fascia oraria indicate.">PrenotazioneController.cercaAuleDisponibili</a> </dd>
 <dd>
-<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1controller_1_1_prenotazione_controller.html#ad34861c40e9219e68268b46034ecd35e" title="Azzera i filtri della sezione Ricerca disponibilità.">PrenotazioneController.ripristinaFiltriDisponibilita()</a> </dd>
+<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1controller_1_1_prenotazione_controller.html#ad34861c40e9219e68268b46034ecd35e" title="Azzera i filtri della sezione Ricerca disponibilità e aggiorna selettori e tabella prenotazioni.">PrenotazioneController.ripristinaFiltriDisponibilita()</a> </dd>
 <dd>
 <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_disponibilita_panel.html" title="Pannello JavaFX della sezione Ricerca disponibilità.">it.unisa.diem.oop.view.DisponibilitaPanel</a> </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
@@ -187,9 +187,9 @@ la lista passata non viene modificata. </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Svuota i campi di ricerca della sezione (data, fascia oraria, capienza minima). </p>
+<p>Ripristina i campi di ricerca della sezione (data odierna, fascia oraria e capienza minima vuote) e svuota l'eventuale tabella dei risultati. </p>
 <dl class="section pre"><dt>Precondizione</dt><dd>nessuna.</dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>i campi di ricerca della vista sono vuoti. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>la data è reimpostata a oggi, gli altri campi di ricerca e la tabella risultati sono vuoti. </dd></dl>
 
 <p>Implementato in <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1controller_1_1_viste_finte.html#a59078ca24cd8c5e45282335219a74246">it.unisa.diem.oop.controller.VisteFinte</a>, e <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1view_1_1_disponibilita_panel.html#a886ebf6088eecb0dfa1645653530fb13">it.unisa.diem.oop.view.DisponibilitaPanel</a>.</p>
 

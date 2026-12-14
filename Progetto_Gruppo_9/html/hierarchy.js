@@ -43,6 +43,7 @@ var hierarchy =
     [ "it.unisa.diem.oop.controller.PrenotazioneController", "classit_1_1unisa_1_1diem_1_1oop_1_1controller_1_1_prenotazione_controller.html", null ],
     [ "it.unisa.diem.oop.controller.PrenotazioneControllerTest", "classit_1_1unisa_1_1diem_1_1oop_1_1controller_1_1_prenotazione_controller_test.html", null ],
     [ "it.unisa.diem.oop.model.PrenotazioneTest", "classit_1_1unisa_1_1diem_1_1oop_1_1model_1_1_prenotazione_test.html", null ],
+    [ "it.unisa.diem.oop.service.PrestazioniTest", "classit_1_1unisa_1_1diem_1_1oop_1_1service_1_1_prestazioni_test.html", null ],
     [ "it.unisa.diem.oop.controller.SceltaCancellazioneSerie", "enumit_1_1unisa_1_1diem_1_1oop_1_1controller_1_1_scelta_cancellazione_serie.html", null ],
     [ "Serializable", null, [
       [ "it.unisa.diem.oop.model.Aula", "classit_1_1unisa_1_1diem_1_1oop_1_1model_1_1_aula.html", null ],
